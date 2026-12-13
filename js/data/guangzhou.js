@@ -52,7 +52,7 @@ window.TRIP.cities.guangzhou = {
     "Jan 1: what time does everyone get to The Protons?",
     "Yongqingfang + Lychee Bay (from your list): they were on Dec 31. Where should they go now?",
     "Jan 4 night: The Protons ends Jan 4. Is that the 24 hour spa night? Which spa?",
-    "Addresses for: Kairong, Huimei, Kano, Nonradical mens, the DJI store",
+    "Addresses still needed: Kimbo Fashion City, the DJI store",
   ],
 
   places: {
@@ -71,6 +71,8 @@ window.TRIP.cities.guangzhou = {
     baiyunleather: { name: "Baiyun Leather Mall", zh: "白云世界皮具贸易中心", emoji: "👜", blurb: "Bags. Don't shop the 1st floor (lower quality). Go to 2nd and 3rd, and ask: the good items are in the back rooms, not on display.", maps: "白云世界皮具贸易中心", ll: [23.162, 113.26] },
     baima: { name: "apM + Baima", zh: "apM · 白马服装市场", emoji: "🧥", blurb: "apM is like P Mall, where you can haggle. Nos. 26 to 28 Zhanqian 1st St, next to Baima Clothing Market, near Guangzhou Railway Station.", maps: "站前一横路26号", address: "广州市站前路站前一横路26-28号", ll: [23.1478, 113.2505] },
     kimbo: { name: "Kimbo Fashion City", zh: "Kimbo", emoji: "🕶️", blurb: "Clothes, shoes, jewelry, bags. Closes at 19:00. Start at B1 (the best stuff) and work up to 3F. Gate 2 for sunglasses. Need the address.", maps: "Kimbo Fashion City 广州" },
+    kairongdu: { name: "Kairongdu Fashion Wholesale", zh: "凯荣都服装批发中心", emoji: "👗", blurb: "Mid to high end women's clothing and export clothing, 7 floors (B1 to 6F). Zhanxi Plaza, 57 Zhanxi Rd, 3 min from Guangzhou Railway Station exit G. 09:00 to 18:00.", maps: "凯荣都服装批发中心", address: "广州市越秀区站西路57号站西广场", ll: [23.1512, 113.2468] },
+    huimei: { name: "Huimei clothing", zh: "惠美 地一大道", emoji: "🧶", blurb: "Chinese and Korean designer clothes, shoes and bags at good prices. Reviews say the 4th floor is the best. Inside the 地一大道 underground mall on Zhanqian Rd (D12-1).", maps: "地一大道 站前路", address: "广州市越秀区站前路 地一大道 D区D12-1", ll: [23.1482, 113.2518] },
     baiyunmtn: { name: "Baiyun Mountain summit", zh: "白云山", emoji: "🌄", blurb: "Night views over the city. ¥5, open 06:00 to 22:00. Take the bus up from the Yuntai Garden terminal.", maps: "白云山 云台花园", ll: [23.15656, 113.28784] },
     grandview: { name: "Grandview Mall", zh: "正佳广场", emoji: "🎢", blurb: "Huge mall with an indoor amusement park feel. 228 Tianhe Rd. Line 1 Tiyu Zhongxin, exit A.", maps: "正佳广场", ll: [23.13464, 113.3216] },
     tiyuxilu: { name: "Tiyu Xilu", zh: "体育西路", emoji: "🏙️", blurb: "Tianhe's shopping and food hub around the metro station.", maps: "体育西路 广州", ll: [23.13381, 113.31652] },
@@ -102,6 +104,8 @@ window.TRIP.cities.guangzhou = {
           { name: "Puki Puki", zh: "Puki Puki", what: "Chinese brand.", maps: "Puki Puki 东山口" },
           { name: "A Famous Club", zh: "A Famous Club", what: "Chinese brand.", maps: "A Famous Club 东山口" },
           { name: "FPA Store", zh: "FPA", what: "Chinese brand.", maps: "FPA 东山口" },
+          { name: "KANO", zh: "KANO你好卡农 庙前西街38号", what: "Korean style women's wear, a popular photo spot with a big mirror out front. 38 Miaoqian West St, 10:00 to 22:00.", maps: "KANO你好卡农" },
+          { name: "NONRADICAL", zh: "NONRADICAL服饰 庙前直街53号", what: "Clothing, shoes and bags. 53 Miaoqian Zhi St, 10:00 to 22:00.", maps: "NONRADICAL服饰 东山口" },
         ] },
         { t: "13:30", title: "To Beijing Road", go: [{ line: "6", text: "Dongshankou → Beijing Rd, 3 stops" }] },
         { t: "14:00", end: "15:15", meal: "Lunch", area: "on Beijing Road", food: [
@@ -145,18 +149,20 @@ window.TRIP.cities.guangzhou = {
     {
       n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Wholesale day → Baiyun Mountain",
       vibe: "Bags, clothes and haggling around Guangzhou Railway Station, then night views from the mountain.",
-      highlights: ["baiyunleather", "baima", "kimbo", "baiyunmtn"],
+      highlights: ["baiyunleather", "baima", "huimei", "kairongdu", "kimbo", "baiyunmtn"],
       tips: [
-        "Kimbo closes at 19:00, so don't leave it to last.",
+        "Everything after the leather mall is in one cluster around Guangzhou Railway Station. Kairongdu closes 18:00, Kimbo 19:00.",
         "Bring cash and haggle. Skip the 1st floors.",
       ],
       schedule: [
         { t: "08:30", title: "Hotel breakfast", place: "hotel", note: "Included." },
         { t: "09:30", title: "To Baiyun Leather Mall", go: [{ taxi: "Didi about 30 min" }] },
-        { t: "10:00", end: "12:00", title: "Baiyun Leather Mall", place: "baiyunleather", note: "2nd and 3rd floors. Ask about the back rooms." },
-        { t: "12:00", end: "13:00", meal: "Lunch", area: "around Guangzhou Railway Station" },
-        { t: "13:00", end: "15:00", title: "apM + Baima", place: "baima", note: "Haggle at apM." },
-        { t: "15:00", end: "17:00", title: "Kimbo Fashion City", place: "kimbo", note: "Start at B1, Gate 2 for sunglasses. Closes 19:00." },
+        { t: "10:00", end: "11:30", title: "Baiyun Leather Mall", place: "baiyunleather", note: "2nd and 3rd floors. Ask about the back rooms." },
+        { t: "11:30", end: "12:30", meal: "Lunch", area: "around Guangzhou Railway Station" },
+        { t: "12:30", end: "14:00", title: "apM + Baima", place: "baima", note: "Haggle at apM.", go: [{ taxi: "Didi about 10 min" }] },
+        { t: "14:00", end: "14:45", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "On Zhanqian Rd, a few minutes away" }] },
+        { t: "14:45", end: "15:45", title: "Kairongdu Fashion Wholesale", place: "kairongdu", note: "Closes 18:00.", go: [{ walk: "Across to Zhanxi Rd, about 10 min" }] },
+        { t: "15:45", end: "17:00", title: "Kimbo Fashion City", place: "kimbo", note: "Start at B1, Gate 2 for sunglasses. Closes 19:00." },
         { t: "17:30", end: "20:00", title: "Baiyun Mountain summit", place: "baiyunmtn", note: "Sunset is around 18:00, then the city lights.", go: [{ taxi: "Didi to the Yuntai Garden terminal, then the bus up" }] },
         { t: "20:00", end: "21:30", meal: "Dinner", area: "on the way home", food: [
           { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串" },
