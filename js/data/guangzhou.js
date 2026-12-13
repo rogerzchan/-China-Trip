@@ -40,7 +40,7 @@ window.TRIP.cities.guangzhou = {
   essentials: [
     { icon: "📱", title: "Alipay + WeChat Pay", text: "Same as Shanghai. Alipay's metro QR code works in Guangzhou too: search 'Guangzhou Metro' in Alipay." },
     { icon: "🚕", title: "Didi is cheap here", text: "Often easier than the metro from Pazhou. 📋 Copy puts the Chinese name on your clipboard for Didi." },
-    { icon: "💵", title: "Wholesale malls", text: "Bring some cash and haggle at apM and the leather malls. Prices on the first floor are usually the worst." },
+    { icon: "💵", title: "Wholesale malls", text: "Bring some cash and haggle at apM, Kinbo and the leather malls. Prices on the first floor are usually the worst." },
   ],
 
   cut: [
@@ -52,7 +52,7 @@ window.TRIP.cities.guangzhou = {
     "Jan 1: what time does everyone get to The Protons?",
     "Yongqingfang + Lychee Bay (from your list): they were on Dec 31. Where should they go now?",
     "Jan 4 night: The Protons ends Jan 4. Is that the 24 hour spa night? Which spa?",
-    "Addresses still needed: Kimbo Fashion City, the DJI store",
+    "Address still needed: the DJI store",
   ],
 
   places: {
@@ -70,7 +70,7 @@ window.TRIP.cities.guangzhou = {
     yingxi: { name: "Yingxi Fenglin day trip", zh: "英西峰林", emoji: "⛰️", blurb: "The 10 km scooter loop through karst peaks from the video. Full plan, map and photos are in the day trip PDF.", maps: "英德芸居度假酒店", ll: [24.2068, 112.8989] },
     baiyunleather: { name: "Baiyun Leather Mall", zh: "白云世界皮具贸易中心", emoji: "👜", blurb: "Bags. Don't shop the 1st floor (lower quality). Go to 2nd and 3rd, and ask: the good items are in the back rooms, not on display.", maps: "白云世界皮具贸易中心", ll: [23.162, 113.26] },
     baima: { name: "apM + Baima", zh: "apM · 白马服装市场", emoji: "🧥", blurb: "apM is like P Mall, where you can haggle. Nos. 26 to 28 Zhanqian 1st St, next to Baima Clothing Market, near Guangzhou Railway Station.", maps: "站前一横路26号", address: "广州市站前路站前一横路26-28号", ll: [23.1478, 113.2505] },
-    kimbo: { name: "Kimbo Fashion City", zh: "Kimbo", emoji: "🕶️", blurb: "Clothes, shoes, jewelry, bags. Closes at 19:00. Start at B1 (the best stuff) and work up to 3F. Gate 2 for sunglasses. Need the address.", maps: "Kimbo Fashion City 广州" },
+    kimbo: { name: "Kinbo Fashion City", zh: "金宝外贸服装城", emoji: "🕶️", blurb: "8 floors, about 800 stalls: streetwear, shoes, jewelry, bags. Building 9, 57 Zhanxi Rd, the same complex as Kairongdu. Start at B1 (the best stuff) and work up. Gate 2 for sunglasses. Around 09:30 to 18:00.", maps: "金宝外贸服装城", address: "广州市越秀区站西路57号9号楼", ll: [23.1514, 113.2462] },
     kairongdu: { name: "Kairongdu Fashion Wholesale", zh: "凯荣都服装批发中心", emoji: "👗", blurb: "Mid to high end women's clothing and export clothing, 7 floors (B1 to 6F). Zhanxi Plaza, 57 Zhanxi Rd, 3 min from Guangzhou Railway Station exit G. 09:00 to 18:00.", maps: "凯荣都服装批发中心", address: "广州市越秀区站西路57号站西广场", ll: [23.1512, 113.2468] },
     huimei: { name: "Huimei clothing", zh: "惠美 地一大道", emoji: "🧶", blurb: "Chinese and Korean designer clothes, shoes and bags at good prices. Reviews say the 4th floor is the best. Inside the 地一大道 underground mall on Zhanqian Rd (D12-1).", maps: "地一大道 站前路", address: "广州市越秀区站前路 地一大道 D区D12-1", ll: [23.1482, 113.2518] },
     baiyunmtn: { name: "Baiyun Mountain summit", zh: "白云山", emoji: "🌄", blurb: "Night views over the city. ¥5, open 06:00 to 22:00. Take the bus up from the Yuntai Garden terminal.", maps: "白云山 云台花园", ll: [23.15656, 113.28784] },
@@ -151,7 +151,7 @@ window.TRIP.cities.guangzhou = {
       vibe: "Bags, clothes and haggling around Guangzhou Railway Station, then night views from the mountain.",
       highlights: ["baiyunleather", "baima", "huimei", "kairongdu", "kimbo", "baiyunmtn"],
       tips: [
-        "Everything after the leather mall is in one cluster around Guangzhou Railway Station. Kairongdu closes 18:00, Kimbo 19:00.",
+        "Everything after the leather mall is in one cluster around Guangzhou Railway Station. Kairongdu and Kinbo both close around 18:00.",
         "Bring cash and haggle. Skip the 1st floors.",
       ],
       schedule: [
@@ -162,8 +162,8 @@ window.TRIP.cities.guangzhou = {
         { t: "12:30", end: "14:00", title: "apM + Baima", place: "baima", note: "Haggle at apM.", go: [{ taxi: "Didi about 10 min" }] },
         { t: "14:00", end: "14:45", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "On Zhanqian Rd, a few minutes away" }] },
         { t: "14:45", end: "15:45", title: "Kairongdu Fashion Wholesale", place: "kairongdu", note: "Closes 18:00.", go: [{ walk: "Across to Zhanxi Rd, about 10 min" }] },
-        { t: "15:45", end: "17:00", title: "Kimbo Fashion City", place: "kimbo", note: "Start at B1, Gate 2 for sunglasses. Closes 19:00." },
-        { t: "17:30", end: "20:00", title: "Baiyun Mountain summit", place: "baiyunmtn", note: "Sunset is around 18:00, then the city lights.", go: [{ taxi: "Didi to the Yuntai Garden terminal, then the bus up" }] },
+        { t: "15:45", end: "17:30", title: "Kinbo Fashion City", place: "kimbo", note: "Same complex as Kairongdu. Start at B1, Gate 2 for sunglasses. Closes around 18:00.", go: [{ walk: "Next door, Building 9" }] },
+        { t: "18:00", end: "20:00", title: "Baiyun Mountain summit", place: "baiyunmtn", note: "You'll arrive around sunset, then the city lights come on.", go: [{ taxi: "Didi to the Yuntai Garden terminal, then the bus up" }] },
         { t: "20:00", end: "21:30", meal: "Dinner", area: "on the way home", food: [
           { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串" },
           { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list.", maps: "费大厨辣椒炒肉" },
