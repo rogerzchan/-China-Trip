@@ -8,8 +8,8 @@ window.TRIP.people = ["Roger", "Helen", "Kody", "Cindy"];
 window.TRIP.route = [
   { id: "taiwan", name: "Taiwan", zh: "台灣", emoji: "🏮", dates: "Dec 22 to 25", who: "Everyone", stay: "Hotel Cloud Zhongshan" },
   { id: "shanghai", name: "Shanghai", zh: "上海", emoji: "🌃", dates: "Dec 25 to 29", who: "Everyone", stay: "Century Asia Island Hotel" },
-  { id: "foshan", name: "Foshan / Fuzhou", zh: "佛山 · 福州", emoji: "👵", dates: "Dec 29 to 31", who: "Split: Roger + Helen in Foshan, Kody + Cindy in Fuzhou", stay: "Family" },
-  { id: "guangzhou", name: "Guangzhou + Shenzhen", zh: "广州 · 深圳", emoji: "🗼", dates: "Dec 31 to Jan 5", who: "Everyone", stay: "The Protons Guangzhou (Jan 1 to 4)" },
+  { id: "foshan", name: "Family time", zh: "佛山 · 福州", emoji: "👵", dates: "Dec 29 to 31", who: "Roger + Helen in Foshan, Kody + Cindy in Fuzhou", stay: "Family organizes" },
+  { id: "guangzhou", name: "Guangzhou", zh: "广州", emoji: "🗼", dates: "Dec 31 to Jan 5", who: "Everyone. Day trip to Yingxi Fenglin on Jan 2", stay: "The Protons Guangzhou (Jan 1 to 4)" },
 ];
 
 window.TRIP.flights = [
@@ -23,6 +23,5 @@ window.TRIP.flights = [
 window.TRIP.gaps = [
   "Kody + Cindy: Shanghai → Fuzhou transport on Dec 29",
   "Dec 31 night (New Year's Eve): Guangzhou hotel starts Jan 1",
-  "Jan 4 night: Guangzhou hotel ends Jan 4, flight is Jan 5",
-  "Shenzhen days: not booked yet",
+  "Jan 4 night: Guangzhou hotel ends Jan 4, flight is Jan 5 (24 hour spa night?)",
 ];

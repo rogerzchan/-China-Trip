@@ -138,7 +138,7 @@ code { font-size: 12px; background: #f0ede8; padding: 1px 5px; border-radius: 6p
 .glance { list-style: none; margin: 0; padding: 6px 16px; }
 .glance li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .glance li:last-child { border-bottom: 0; }
-.gTime { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); width: 44px; flex: none; }
+.gTime { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); min-width: 44px; flex: none; }
 .tips p { margin: 6px 0; font-size: 15px; }
 
 .btn { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; padding: 12px 18px; border-radius: 12px; margin-top: 18px; text-align: center; }
@@ -271,3 +271,5 @@ code { font-size: 12px; background: #f0ede8; padding: 1px 5px; border-radius: 6p
 .leaflet-popup-content { margin: 12px 14px; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFang SC", sans-serif; }
 .pop .actions { margin-top: 8px; }
 .pop .act.primary { color: #fff; }
+
+.tTime.word { font-size: 11px; line-height: 1.2; padding-top: 12px; word-break: break-word; }

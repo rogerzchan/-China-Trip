@@ -214,13 +214,14 @@
 
   function renderOverview(city, day) {
     // Short "the day in one glance" list from the schedule
-    const glance = day.schedule
-      .filter((s) => s.meal || (s.place && !["hotel", "airport"].includes(s.place)) || s.optional)
+    const picked = day.schedule.filter((s) => s.meal || (s.place && !["hotel", "airport"].includes(s.place)) || s.optional);
+    const glance = (picked.length ? picked : day.schedule)
+      
       .map((s) => `<li><span class="gTime">${esc(s.t)}</span><span>${s.meal ? "🍽️ " : ""}${esc(s.title || s.meal + " time")}${s.optional ? ' <em class="opt">optional</em>' : ""}</span></li>`)
       .join("");
     return `
-      <h2 class="section-h">Where we're going <span class="hint">tap for photos</span></h2>
-      <div class="placeGrid">${day.highlights.map((id) => placeCard(city, id)).join("")}</div>
+      ${day.highlights.length ? `<h2 class="section-h">Where we're going <span class="hint">tap for photos</span></h2>
+      <div class="placeGrid">${day.highlights.map((id) => placeCard(city, id)).join("")}</div>` : ""}
 
       <h2 class="section-h">The day at a glance</h2>
       <ul class="card glance">${glance}</ul>
@@ -281,6 +282,7 @@
 
   function renderMapTab(city, day) {
     const stops = dayStops(city, day);
+    if (!stops.length) return `<div class="card empty small" style="margin-top:12px;padding:30px 16px">No map for this day. The family organizes.</div>`;
     const list = stops
       .map((st, i) => `<li><button class="mapRow" data-stop="${i}">
           <span class="pin small${st.home ? " home" : ""}${st.optional ? " opt" : ""}">${st.home ? "🏨" : st.n}</span>
@@ -297,6 +299,7 @@
     const el = document.getElementById("dayMap");
     if (!el || !window.L) return;
     const stops = dayStops(city, day);
+    if (!stops.length) return;
     mapInst = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
     L.control.zoom({ position: "bottomright" }).addTo(mapInst);
     const esri = (name) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${name}/MapServer/tile/{z}/{y}/{x}`;
@@ -353,7 +356,7 @@
           : "";
         const also = (s.also || []).map((id) => city.places[id]).filter(Boolean);
         return `<li class="tItem${s.meal ? " meal" : ""}${done ? " done" : ""}${i === currentIdx ? " now" : ""}${s.optional ? " optional" : ""}">
-          <div class="tTime">${esc(s.t)}${s.end ? `<span class="tEnd">${esc(s.end)}</span>` : ""}</div>
+          <div class="tTime${/^\d/.test(s.t) ? "" : " word"}">${esc(s.t)}${s.end ? `<span class="tEnd">${esc(s.end)}</span>` : ""}</div>
           <div class="tCard">
             <div class="tTop">
               <div class="tTitle">${s.meal ? "🍽️ " : ""}${esc(s.title || s.meal + " time")}${s.optional ? ' <em class="opt">optional</em>' : ""}${i === currentIdx ? ' <em class="nowTag">now</em>' : ""}</div>
@@ -365,6 +368,7 @@
             ${also.length ? `<div class="tNote">Also: ${also.map((a) => `<button class="link" data-place="${Object.keys(city.places).find((k) => city.places[k] === a)}">${esc(a.name)}</button>`).join(", ")}</div>` : ""}
             ${s.go ? `<div class="go">${s.go.map((g) => goStep(g, city)).join("")}</div>` : ""}
             ${s.food ? foodBlock(city, s) : ""}
+            ${s.link ? `<div class="actions"><a class="act primary" target="_blank" rel="noopener" href="${esc(s.link.href)}">${esc(s.link.label)}</a></div>` : ""}
             ${actions}
           </div>
         </li>`;
@@ -377,11 +381,8 @@
 
   function renderInfo(city) {
     const h = city.hotel;
-    return `
-      <section class="dayHead"><div class="dayKicker">${esc(city.name)} essentials</div><h1>Info</h1></section>
-
-      <h2 class="section-h">Hotel</h2>
-      <div class="card hotel">
+    const sec = (title, body) => (body ? `<h2 class="section-h">${title}</h2>${body}` : "");
+    const hotel = h ? `<div class="card hotel">
         <div class="hotelName">${esc(h.name)} <span class="muted">${esc(h.zh)}</span></div>
         <div class="small">${esc(h.addressEn)}</div>
         <div class="small zhAddr">${esc(h.address)}</div>
@@ -392,22 +393,22 @@
           ${rideBtn(city, { zh: h.zh, address: h.address, maps: h.address }, h.name)}
           <button class="act" data-driver="hotel">🀄 Show driver</button>
         </div>
-      </div>
-
-      <h2 class="section-h">Flights</h2>
-      <div class="card list">${city.flights.map((f) => `<div class="listRow"><div class="listMain"><b>${esc(f.label)}: ${esc(f.code)}</b><div class="small">${esc(f.route)}</div></div><div class="listSide">${esc(f.when)}</div></div>`).join("")}</div>
-
-      <h2 class="section-h">Getting around</h2>
-      <div class="essentials">${city.essentials.map((e) => `<div class="card ess"><div class="essIcon">${e.icon}</div><div><b>${esc(e.title)}</b><p class="small">${esc(e.text)}</p></div></div>`).join("")}</div>
-
-      <h2 class="section-h">${esc(city.metroWord || "MRT")} lines on this trip</h2>
-      <div class="card legend">${(city.legend || ["R", "G", "BL", "A"]).map((k) => { const L = lineOf(city, k); return `<span class="lineChip${L.dark ? " dark" : ""}" style="background:${L.color}">${esc(k === "A" ? "Airport" : city.lines ? L.name : L.name + " " + k)}</span>`; }).join("")}</div>
-
-      <h2 class="section-h">Still to decide</h2>
-      <div class="card list">${city.decide.map((d) => `<div class="listRow"><div class="listMain">🤔 ${esc(d)}</div></div>`).join("")}</div>
-
-      <h2 class="section-h">Cut from the list</h2>
-      <div class="card list">${city.cut.map((c) => `<div class="listRow"><div class="listMain"><s>${esc(c.name)}</s><div class="small">${esc(c.why)}</div></div></div>`).join("")}</div>
+      </div>` : "";
+    const split = (city.split || []).map((x) => `<div class="card ess"><div class="essIcon">👪</div><div><b>${esc(x.who)} · ${esc(x.where)}</b><p class="small">${esc(x.text)}</p></div></div>`).join("");
+    const flights = (city.flights || []).map((f) => `<div class="listRow"><div class="listMain"><b>${esc(f.label)}: ${esc(f.code)}</b><div class="small">${esc(f.route)}</div></div><div class="listSide">${esc(f.when)}</div></div>`).join("");
+    const ess = (city.essentials || []).map((e) => `<div class="card ess"><div class="essIcon">${e.icon}</div><div><b>${esc(e.title)}</b><p class="small">${esc(e.text)}</p></div></div>`).join("");
+    const legend = (city.legend || ["R", "G", "BL", "A"]).map((k) => { const L = lineOf(city, k); return `<span class="lineChip${L.dark ? " dark" : ""}" style="background:${L.color}">${esc(k === "A" ? "Airport" : city.lines ? L.name : L.name + " " + k)}</span>`; }).join("");
+    const decide = (city.decide || []).map((d) => `<div class="listRow"><div class="listMain">🤔 ${esc(d)}</div></div>`).join("");
+    const cut = (city.cut || []).map((c) => `<div class="listRow"><div class="listMain"><s>${esc(c.name)}</s><div class="small">${esc(c.why)}</div></div></div>`).join("");
+    return `
+      <section class="dayHead"><div class="dayKicker">${esc(city.name)} essentials</div><h1>Info</h1></section>
+      ${sec("Who's where", split ? `<div class="essentials">${split}</div>` : "")}
+      ${sec("Hotel", hotel)}
+      ${sec("Flights", flights ? `<div class="card list">${flights}</div>` : "")}
+      ${sec("Getting around", ess ? `<div class="essentials">${ess}</div>` : "")}
+      ${sec(`${esc(city.metroWord || "MRT")} lines on this trip`, legend ? `<div class="card legend">${legend}</div>` : "")}
+      ${sec("Still to decide", decide ? `<div class="card list">${decide}</div>` : "")}
+      ${sec("Cut from the list", cut ? `<div class="card list">${cut}</div>` : "")}
       <div class="footer-space"></div>`;
   }
 
