@@ -299,10 +299,9 @@
     const stops = dayStops(city, day);
     mapInst = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
     L.control.zoom({ position: "bottomright" }).addTo(mapInst);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19,
-      attribution: "Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors",
-    }).addTo(mapInst);
+    const esri = (name) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${name}/MapServer/tile/{z}/{y}/{x}`;
+    L.tileLayer(esri("World_Light_Gray_Base"), { maxZoom: 16, attribution: "Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors" }).addTo(mapInst);
+    L.tileLayer(esri("World_Light_Gray_Reference"), { maxZoom: 16 }).addTo(mapInst);
 
     const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#d9483b";
     const path = stops.map((st) => st.p.ll);
@@ -322,6 +321,7 @@
       markers[key] = m;
     });
 
+    mapInst.setMaxZoom(16);
     if (path.length === 1) mapInst.setView(path[0], 15);
     else mapInst.fitBounds(L.latLngBounds(path), { padding: [30, 30] });
 
