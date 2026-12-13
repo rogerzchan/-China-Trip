@@ -16,8 +16,8 @@ window.TRIP.cities.foshan = {
   legend: [],
 
   split: [
-    { who: "Roger + Helen", where: "Foshan 佛山", text: "With grandparents. Fly Shanghai Hongqiao → Guangzhou Baiyun (HO 1867, lands 19:05 on Dec 29), then to Foshan." },
-    { who: "Kody + Cindy", where: "Fuzhou 福州", text: "Family time in Fuzhou. Shanghai → Fuzhou transport still to book." },
+    { who: "Roger + Helen", where: "Foshan 佛山", text: "With grandparents. Fly Shanghai Hongqiao → Guangzhou Baiyun (HO 1867, lands 19:05 on Dec 29), then to Foshan. To Guangzhou on Jan 1." },
+    { who: "Kody + Cindy", where: "Fuzhou 福州", text: "Family time in Fuzhou. Shanghai → Fuzhou transport still to book. Fly to Guangzhou on Jan 1." },
   ],
 
   places: {
@@ -45,13 +45,13 @@ window.TRIP.cities.foshan = {
       ],
     },
     {
-      n: 3, date: "2026-12-31", label: "Thu Dec 31", title: "Everyone to Guangzhou",
-      vibe: "Family in the morning, then everyone meets in Guangzhou for New Year's Eve.",
+      n: 3, date: "2026-12-31", label: "Thu Dec 31", title: "New Year's Eve with family",
+      vibe: "Family time. The family organizes.",
       highlights: [],
       tips: [],
       schedule: [
-        { t: "Morning", title: "Family time", note: "Family organizes." },
-        { t: "Afternoon", title: "Travel to Guangzhou", note: "See the Guangzhou tab for the rest of the day." },
+        { t: "All day", title: "Family time + New Year's Eve", note: "Family organizes." },
+        { t: "Jan 1", title: "Everyone to Guangzhou", note: "See the Guangzhou tab. Meet at The Protons in the morning." },
       ],
     },
   ],

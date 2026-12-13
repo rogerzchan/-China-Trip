@@ -1,11 +1,11 @@
-// Guangzhou: Thu Dec 31, 2026 to Tue Jan 5, 2027. No Shenzhen. Day trip to Yingxi Fenglin on Jan 2.
+// Guangzhou: Fri Jan 1 to Tue Jan 5, 2027. No Shenzhen. Day trip to Yingxi Fenglin on Jan 2.
 window.TRIP = window.TRIP || { cities: {} };
 
 window.TRIP.cities.guangzhou = {
   id: "guangzhou",
   name: "Guangzhou",
   zh: "广州",
-  dates: "Dec 31 to Jan 5",
+  dates: "Jan 1 to 5",
   tz: "Asia/Shanghai",
   emoji: "🗼",
   accent: "#0f8a6c",
@@ -41,7 +41,6 @@ window.TRIP.cities.guangzhou = {
     { icon: "📱", title: "Alipay + WeChat Pay", text: "Same as Shanghai. Alipay's metro QR code works in Guangzhou too: search 'Guangzhou Metro' in Alipay." },
     { icon: "🚕", title: "Didi is cheap here", text: "Often easier than the metro from Pazhou. 📋 Copy puts the Chinese name on your clipboard for Didi." },
     { icon: "💵", title: "Wholesale malls", text: "Bring some cash and haggle at apM and the leather malls. Prices on the first floor are usually the worst." },
-    { icon: "🎆", title: "New Year's Eve", text: "Huge crowds by the river and Canton Tower. Metro stations near the tower can close for crowd control, so plan to walk or Didi." },
   ],
 
   cut: [
@@ -50,11 +49,10 @@ window.TRIP.cities.guangzhou = {
   ],
 
   decide: [
-    "Dec 31 night: where is everyone sleeping? The Protons starts Jan 1",
+    "Jan 1: what time does everyone get to The Protons?",
+    "Yongqingfang + Lychee Bay (from your list): they were on Dec 31. Where should they go now?",
     "Jan 4 night: The Protons ends Jan 4. Is that the 24 hour spa night? Which spa?",
-    "Kody + Cindy: Fuzhou → Guangzhou on Dec 31, what time do you land?",
-    "New Year's Eve: Party Pier (bars, near the hotel) or the Canton Tower riverside crowd?",
-    "Addresses for: Kimbo Fashion City, Kairong, Huimei, Kano, Nonradical mens, the DJI store",
+    "Addresses for: Kairong, Huimei, Kano, Nonradical mens, the DJI store",
   ],
 
   places: {
@@ -83,32 +81,15 @@ window.TRIP.cities.guangzhou = {
 
   days: [
     {
-      n: 1, date: "2026-12-31", label: "Thu Dec 31", title: "Yongqingfang → New Year's Eve",
-      vibe: "Everyone meets up in old Guangzhou, then counts down to 2027 by the river.",
-      highlights: ["yongqingfang", "lychee", "partypier", "cantontower"],
-      tips: [
-        "Where you sleep tonight isn't booked yet. The Protons starts Jan 1.",
-        "Metro stations near Canton Tower can close on New Year's Eve. Plan to walk or Didi.",
-      ],
-      schedule: [
-        { t: "Afternoon", title: "Everyone gets to Guangzhou", note: "Roger + Helen from Foshan (Didi about 1 hour, or the Guangfo metro). Kody + Cindy fly in from Fuzhou." },
-        { t: "16:00", end: "18:00", title: "Yongqingfang + Lychee Bay", place: "yongqingfang", also: ["lychee"], go: [{ line: "1", text: "or Line 6 to Huangsha, exit B" }, { walk: "About 570 m" }] },
-        { t: "18:00", end: "19:30", meal: "Dinner", area: "around Yongqingfang", food: [
-          { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list. Hunan chain famous for chili fried pork.", maps: "费大厨辣椒炒肉" },
-          { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list. Skewers and big beers.", maps: "很久以前羊肉串" },
-        ] },
-        { t: "20:30", end: "00:30", title: "New Year's Eve countdown", place: "partypier", also: ["cantontower"], note: "Party Pier has bars and Canton Tower views across the water. Or join the big crowd on the Canton Tower riverside.", go: [{ taxi: "Didi about 30 min. Go early, roads close later" }] },
-      ],
-    },
-    {
-      n: 2, date: "2027-01-01", label: "Fri Jan 1", title: "Dongshankou → Beijing Rd → river at night",
+      n: 1, date: "2027-01-01", label: "Fri Jan 1", title: "Dongshankou → Beijing Rd → river at night",
       vibe: "New Year's Day: slow start, Chinese brands, dim sum, the Spirited Away temple and the river cruise.",
       highlights: ["dongshankou", "taotaoju", "beijingrd", "gaodi", "dafo", "cruise"],
       tips: [
         "Beijing Road is best after 15:00.",
-        "Drop your bags at The Protons in the morning. Check in is from 15:00.",
+        "Everyone meets at The Protons in the morning. Check in is from 15:00, so drop bags first.",
       ],
       schedule: [
+        { t: "Morning", title: "Everyone gets to Guangzhou", note: "Roger + Helen from Foshan, Kody + Cindy from Fuzhou. Meet at The Protons." },
         { t: "10:30", title: "Drop bags at The Protons", place: "hotel", note: "Check in properly tonight." },
         { t: "11:30", title: "To Dongshankou", go: [{ line: "8", text: "Modiesha → Kecun, 1 stop" }, { line: "3", text: "Kecun → Tiyu Xilu, 3 stops" }, { line: "1", text: "Tiyu Xilu → Dongshankou, 2 stops" }, { taxi: "Or Didi about 20 min" }] },
         { t: "12:00", end: "13:30", title: "Dongshankou brand shopping", place: "dongshankou", foodLabel: "Chinese brands from your list", foodIcon: "🛍️", food: [
@@ -137,7 +118,7 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 3, date: "2027-01-02", label: "Sat Jan 2", title: "Day trip: Yingxi Fenglin",
+      n: 2, date: "2027-01-02", label: "Sat Jan 2", title: "Day trip: Yingxi Fenglin",
       plan: { title: "Yingxi Fenglin day trip plan", pdf: "docs/yingxi-day-trip.pdf", pages: [1, 2, 3, 4, 5, 6, 7].map((n) => `docs/yingxi/page-${n}.jpg`) },
       vibe: "The karst peaks and scooter loop from the video. Out at 8:00, back around 20:00.",
       highlights: ["yingxi", "gzsouth"],
@@ -147,10 +128,10 @@ window.TRIP.cities.guangzhou = {
       ],
       schedule: [
         { t: "07:30", title: "Quick hotel breakfast", place: "hotel", note: "Included." },
-        { t: "08:00", title: "Didi to Guangzhou South", place: "gzsouth", go: [{ taxi: "About 35 min, roughly ¥60 to 80" }], link: { label: "📄 Open the day trip plan", href: "#/guangzhou/3/plan" } },
+        { t: "08:00", title: "Didi to Guangzhou South", place: "gzsouth", go: [{ taxi: "About 35 min, roughly ¥60 to 80" }], link: { label: "📄 Open the day trip plan", href: "#/guangzhou/2/plan" } },
         { t: "09:00", title: "Train to Yingde West", go: [{ line: "T", text: "广州南 → 英德西, 30 to 40 min" }] },
         { t: "09:45", title: "Didi to the loop start", note: "英德芸居度假酒店, 40 to 50 min. Book it while still on the train." },
-        { t: "10:45", end: "14:00", title: "Scooter loop through the peaks", place: "yingxi", note: "Rent scooters at the hotel door, turn right. Every stop is in the PDF.", link: { label: "📄 Loop map + stops", href: "#/guangzhou/3/plan?page=3" } },
+        { t: "10:45", end: "14:00", title: "Scooter loop through the peaks", place: "yingxi", note: "Rent scooters at the hotel door, turn right. Every stop is in the PDF.", link: { label: "📄 Loop map + stops", href: "#/guangzhou/2/plan?page=3" } },
         { t: "14:00", end: "15:00", meal: "Lunch", area: "at the loop start", food: [
           { name: "Bao Ma Chicken Pot", zh: "宝妈鸡煲", what: "From the video. Near the hotel where the loop ends.", maps: "宝妈鸡煲 英德" },
         ] },
@@ -162,7 +143,7 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 4, date: "2027-01-03", label: "Sun Jan 3", title: "Wholesale day → Baiyun Mountain",
+      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Wholesale day → Baiyun Mountain",
       vibe: "Bags, clothes and haggling around Guangzhou Railway Station, then night views from the mountain.",
       highlights: ["baiyunleather", "baima", "kimbo", "baiyunmtn"],
       tips: [
@@ -185,7 +166,7 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 5, date: "2027-01-04", label: "Mon Jan 4", title: "Tianhe → Canton Tower → Party Pier → spa",
+      n: 4, date: "2027-01-04", label: "Mon Jan 4", title: "Tianhe → Canton Tower → Party Pier → spa",
       vibe: "Malls in Tianhe, the tower at sunset, the riverside, then the 24 hour spa on the last night.",
       highlights: ["tiyuxilu", "grandview", "huacheng", "cantontower", "partypier"],
       tips: [
@@ -208,7 +189,7 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 6, date: "2027-01-05", label: "Tue Jan 5", title: "Fly home",
+      n: 5, date: "2027-01-05", label: "Tue Jan 5", title: "Fly home",
       vibe: "Slow morning, last dim sum, airport by 14:30.",
       highlights: ["can"],
       tips: [
