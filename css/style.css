@@ -104,7 +104,7 @@ code { font-size: 12px; background: #f0ede8; padding: 1px 5px; border-radius: 6p
   display: flex; flex-direction: column; transition: transform .15s ease;
 }
 .dayChip:active { transform: scale(.97); }
-.dayChip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(217,72,59,.25); }
+.dayChip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
 .dayN { font-weight: 700; font-size: 15px; }
 .dayDate { font-size: 13px; opacity: .8; }
 .todayDot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); vertical-align: middle; margin-left: 3px; }
@@ -250,3 +250,6 @@ code { font-size: 12px; background: #f0ede8; padding: 1px 5px; border-radius: 6p
 .foodText { min-width: 0; }
 .foodName { font-weight: 650; font-size: 14.5px; }
 .act.mini { display: inline-block; margin-top: 6px; font-size: 12.5px; padding: 5px 9px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: all .2s ease; z-index: 70; max-width: 90vw; text-align: center; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

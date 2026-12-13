@@ -27,6 +27,16 @@
     images: (q) => `https://www.google.com/search?tbm=isch&q=${enc(q)}`,
   };
 
+  // Directions + ride buttons depend on the city (Google/Uber in Taiwan, Amap/Didi in mainland China)
+  const dir = (city, q) => city.mapsApp === "amap"
+    ? `https://uri.amap.com/search?keyword=${enc(q)}&city=${enc(city.amapCity || "")}&callnative=1`
+    : links.maps(q);
+  const mapLink = (city, q) => city.mapsApp === "amap" ? dir(city, q) : links.mapsSearch(q);
+  const rideBtn = (city, p, name) => city.mapsApp === "amap"
+    ? `<button class="act" data-copy="${esc(p.zh || name)}">📋 Copy for Didi</button>`
+    : `<a class="act" target="_blank" rel="noopener" href="${links.uber(p.address || p.maps, name)}">🚕 Uber</a>`;
+  const lineOf = (city, k) => (city && city.lines && city.lines[k]) || LINES[k] || { name: k, color: "#555" };
+
   function nowIn(tz) {
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
     const get = (t) => parts.find((p) => p.type === t).value;
@@ -79,6 +89,8 @@
 
   // ---------- home ----------
   function renderHome() {
+    document.documentElement.style.setProperty("--accent", "#d9483b");
+    document.documentElement.style.setProperty("--accent-soft", "#fbe9e6");
     app.innerHTML = `
       <section class="hero">
         <div class="hero-kicker">${esc(T.subtitle)}</div>
@@ -139,6 +151,8 @@
 
   // ---------- city ----------
   function renderCity(city, dayN, tab) {
+    document.documentElement.style.setProperty("--accent", city.accent || "#d9483b");
+    document.documentElement.style.setProperty("--accent-soft", (city.accent || "#d9483b") + "1f");
     const today = nowIn(city.tz).date;
     const strip = `
       <div class="dayStrip" id="dayStrip">
@@ -212,9 +226,9 @@
       <a class="btn wide" href="#/${city.id}/${day.n}/schedule">See the hour by hour →</a>`;
   }
 
-  function goStep(g) {
+  function goStep(g, city) {
     if (g.line) {
-      const L = LINES[g.line] || { name: g.line, color: "#555" };
+      const L = lineOf(city, g.line);
       return `<div class="goStep"><span class="lineChip${L.dark ? " dark" : ""}" style="background:${L.color}">${esc(g.line === "A" ? "Airport" : L.name)}</span><span>${esc(g.text)}</span></div>`;
     }
     if (g.walk) return `<div class="goStep"><span class="modeChip">🚶 Walk</span><span>${esc(g.walk)}</span></div>`;
@@ -225,15 +239,15 @@
   function foodBlock(city, s) {
     const label = s.foodLabel || "Good food nearby";
     return `<details class="food"${s.meal ? "" : ""}>
-      <summary><span>${esc(label)}</span><span class="foodCount">${s.food.length} spots</span></summary>
+      <summary><span>${esc(label)}</span><span class="foodCount">${s.food.length} ${s.food.length === 1 ? "spot" : "spots"}</span></summary>
       <ul>${s.food
         .map(
           (f) => `<li class="foodItem">
-            <div class="foodThumb">${f.photo ? `<img loading="lazy" alt="" src="photos/${city.id}/${f.photo}.jpg" onerror="this.remove()">` : ""}<span>🍜</span></div>
+            <div class="foodThumb">${f.photo ? `<img loading="lazy" alt="" src="photos/${city.id}/${f.photo}.jpg" onerror="this.remove()">` : ""}<span>${s.foodIcon || "🍜"}</span></div>
             <div class="foodText">
               <div class="foodName">${esc(f.name)} <span class="muted">${esc(f.zh)}</span></div>
               <div class="small">${esc(f.what)}</div>
-              <a class="act mini" target="_blank" rel="noopener" href="${links.maps(f.maps)}">🧭 Directions</a>
+              <a class="act mini" target="_blank" rel="noopener" href="${dir(city, f.maps)}">🧭 Directions</a>
             </div>
           </li>`
         )
@@ -252,7 +266,7 @@
         const done = isDone(city.id, day.n, i);
         const actions = p
           ? `<div class="actions">
-              <a class="act primary" target="_blank" rel="noopener" href="${links.maps(p.maps)}">🧭 Directions</a>
+              <a class="act primary" target="_blank" rel="noopener" href="${dir(city, p.maps)}">🧭 Directions</a>
               <button class="act" data-place="${s.place}">📷 Photos &amp; more</button>
             </div>`
           : "";
@@ -268,7 +282,7 @@
             ${s.area ? `<div class="tPlace">${esc(s.area)}</div>` : ""}
             ${s.note ? `<div class="tNote">${esc(s.note)}</div>` : ""}
             ${also.length ? `<div class="tNote">Also: ${also.map((a) => `<button class="link" data-place="${Object.keys(city.places).find((k) => city.places[k] === a)}">${esc(a.name)}</button>`).join(", ")}</div>` : ""}
-            ${s.go ? `<div class="go">${s.go.map(goStep).join("")}</div>` : ""}
+            ${s.go ? `<div class="go">${s.go.map((g) => goStep(g, city)).join("")}</div>` : ""}
             ${s.food ? foodBlock(city, s) : ""}
             ${actions}
           </div>
@@ -293,8 +307,8 @@
         <p class="small">🚇 ${esc(h.nearest)}</p>
         <p class="small">${esc(h.notes)}</p>
         <div class="actions">
-          <a class="act" target="_blank" rel="noopener" href="${links.maps(h.address)}">🧭 Directions</a>
-          <a class="act" target="_blank" rel="noopener" href="${links.uber(h.address, h.name)}">🚕 Uber</a>
+          <a class="act" target="_blank" rel="noopener" href="${dir(city, h.address)}">🧭 Directions</a>
+          ${rideBtn(city, { zh: h.zh, address: h.address, maps: h.address }, h.name)}
           <button class="act" data-driver="hotel">🀄 Show driver</button>
         </div>
       </div>
@@ -305,8 +319,8 @@
       <h2 class="section-h">Getting around</h2>
       <div class="essentials">${city.essentials.map((e) => `<div class="card ess"><div class="essIcon">${e.icon}</div><div><b>${esc(e.title)}</b><p class="small">${esc(e.text)}</p></div></div>`).join("")}</div>
 
-      <h2 class="section-h">MRT lines on this trip</h2>
-      <div class="card legend">${["R", "G", "BL", "A"].map((k) => `<span class="lineChip${LINES[k].dark ? " dark" : ""}" style="background:${LINES[k].color}">${k === "A" ? "Airport" : LINES[k].name} ${k === "A" ? "" : k}</span>`).join("")}</div>
+      <h2 class="section-h">${esc(city.metroWord || "MRT")} lines on this trip</h2>
+      <div class="card legend">${(city.legend || ["R", "G", "BL", "A"]).map((k) => { const L = lineOf(city, k); return `<span class="lineChip${L.dark ? " dark" : ""}" style="background:${L.color}">${esc(k === "A" ? "Airport" : city.lines ? L.name : L.name + " " + k)}</span>`; }).join("")}</div>
 
       <h2 class="section-h">Still to decide</h2>
       <div class="card list">${city.decide.map((d) => `<div class="listRow"><div class="listMain">🤔 ${esc(d)}</div></div>`).join("")}</div>
@@ -362,9 +376,9 @@
         <p>${esc(p.blurb)}</p>
         ${p.address ? `<p class="small zhAddr">📍 ${esc(p.address)}</p>` : ""}
         <div class="actions">
-          <a class="act" target="_blank" rel="noopener" href="${links.maps(p.maps)}">🧭 Directions</a>
-          <a class="act" target="_blank" rel="noopener" href="${links.mapsSearch(p.maps)}">🗺️ Map</a>
-          <a class="act" target="_blank" rel="noopener" href="${links.uber(p.address || p.maps, p.name)}">🚕 Uber</a>
+          <a class="act" target="_blank" rel="noopener" href="${dir(city, p.maps)}">🧭 Directions</a>
+          ${city.mapsApp === "amap" ? "" : `<a class="act" target="_blank" rel="noopener" href="${mapLink(city, p.maps)}">🗺️ Map</a>`}
+          ${rideBtn(city, p, p.name)}
           <button class="act" data-driver="${esc(id)}">🀄 Show driver</button>
           <a class="act" target="_blank" rel="noopener" href="${links.images(p.zh + " " + p.name)}">🔎 More photos</a>
         </div>
@@ -433,7 +447,7 @@
     const p = id === "hotel" ? { ...city.places.hotel, address: city.hotel.address } : city.places[id];
     if (!p) return;
     document.getElementById("driver-body").innerHTML = `
-      <div class="driverAsk">請帶我們去</div>
+      <div class="driverAsk">${city.mapsApp === "amap" ? "请带我们去" : "請帶我們去"}</div>
       <div class="driverName">${esc(p.zh)}</div>
       ${p.address ? `<div class="driverAddr">${esc(p.address)}</div>` : ""}
       <div class="driverEn">${esc(p.name)} · "Please take us here"</div>`;
@@ -441,6 +455,23 @@
   }
   document.getElementById("driver-close").addEventListener("click", () => (driver.hidden = true));
   driver.addEventListener("click", (e) => { if (e.target === driver) driver.hidden = true; });
+
+  // Copy Chinese name for Didi
+  function toast(msg) {
+    let t = document.getElementById("toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1600);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    const text = b.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+      () => toast("Copied: " + text + ". Paste it into Didi"),
+      () => toast(text)
+    );
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { closeSheet(); driver.hidden = true; }
