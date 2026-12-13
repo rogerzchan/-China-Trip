@@ -299,9 +299,9 @@
     const stops = dayStops(city, day);
     mapInst = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
     L.control.zoom({ position: "bottomright" }).addTo(mapInst);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      attribution: "Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors",
     }).addTo(mapInst);
 
     const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#d9483b";
