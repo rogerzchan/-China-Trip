@@ -28,10 +28,11 @@
   };
 
   // Directions + ride buttons depend on the city (Google/Uber in Taiwan, Amap/Didi in mainland China)
-  const dir = (city, q) => city.mapsApp === "amap"
-    ? `https://uri.amap.com/search?keyword=${enc(q)}&city=${enc(city.amapCity || "")}&callnative=1`
-    : links.maps(q);
-  const mapLink = (city, q) => city.mapsApp === "amap" ? dir(city, q) : links.mapsSearch(q);
+  // Directions open Apple Maps everywhere (transit mode). In mainland China Apple Maps runs on Amap data.
+  const dir = (city, q) => `https://maps.apple.com/?daddr=${enc(q)}&dirflg=r`;
+  const altMap = (city, q) => city.mapsApp === "amap"
+    ? { label: "Amap", href: `https://uri.amap.com/search?keyword=${enc(q)}&city=${enc(city.amapCity || "")}&callnative=1` }
+    : { label: "Google Maps", href: links.maps(q) };
   const rideBtn = (city, p, name) => city.mapsApp === "amap"
     ? `<button class="act" data-copy="${esc(p.zh || name)}">📋 Copy for Didi</button>`
     : `<a class="act" target="_blank" rel="noopener" href="${links.uber(p.address || p.maps, name)}">🚕 Uber</a>`;
@@ -57,6 +58,7 @@
   }
 
   function render() {
+    if (mapInst) { mapInst.remove(); mapInst = null; }
     const r = parse();
     renderNav(r.city);
     closeSheet(true);
@@ -70,7 +72,7 @@
       const match = city.days.find((d) => d.date === today);
       dayN = match ? match.n : 1;
     }
-    renderCity(city, dayN, r.tab === "schedule" ? "schedule" : "overview");
+    renderCity(city, dayN, ["schedule", "map"].includes(r.tab) ? r.tab : "overview");
     if (r.place) openSheet(city, r.place);
   }
 
@@ -158,7 +160,7 @@
       <div class="dayStrip" id="dayStrip">
         ${city.days
           .map(
-            (d) => `<a class="dayChip${d.n === dayN ? " active" : ""}" href="#/${city.id}/${d.n}${tab === "schedule" ? "/schedule" : ""}">
+            (d) => `<a class="dayChip${d.n === dayN ? " active" : ""}" href="#/${city.id}/${d.n}${tab && tab !== "overview" ? "/" + tab : ""}">
               <span class="dayN">Day ${d.n}${d.date === today ? ' <i class="todayDot"></i>' : ""}</span>
               <span class="dayDate">${esc(d.label)}</span>
             </a>`
@@ -182,11 +184,13 @@
         <div class="seg" role="tablist">
           <a role="tab" class="${tab === "overview" ? "on" : ""}" href="#/${city.id}/${day.n}">Overview</a>
           <a role="tab" class="${tab === "schedule" ? "on" : ""}" href="#/${city.id}/${day.n}/schedule">Schedule</a>
+          <a role="tab" class="${tab === "map" ? "on" : ""}" href="#/${city.id}/${day.n}/map">Map</a>
         </div>
-        ${tab === "schedule" ? renderSchedule(city, day) : renderOverview(city, day)}
+        ${tab === "schedule" ? renderSchedule(city, day) : tab === "map" ? renderMapTab(city, day) : renderOverview(city, day)}
         <div class="footer-space"></div>`;
     }
 
+    if (tab === "map" && dayN !== "info") initMap(city, city.days.find((d) => d.n === dayN) || city.days[0]);
     const active = $("#dayStrip .active");
     if (active) active.scrollIntoView({ inline: "center", block: "nearest" });
     bindCity(city);
@@ -253,6 +257,83 @@
         )
         .join("")}</ul>
     </details>`;
+  }
+
+  // ---------- day map ----------
+  let mapInst = null;
+
+  function dayStops(city, day) {
+    // Ordered stops with a place that has coordinates. The hotel is "home", everything else is numbered.
+    const stops = [];
+    let n = 0;
+    day.schedule.forEach((s) => {
+      const id = s.place;
+      const p = id && city.places[id];
+      if (!p || !p.ll) return;
+      const prev = stops[stops.length - 1];
+      if (prev && prev.id === id) { prev.end = s.end || s.t; return; }
+      const home = id === "hotel";
+      const already = !home && stops.find((x) => x.id === id);
+      stops.push({ id, p, t: s.t, end: s.end, title: s.title || p.name, home, n: home ? null : already ? already.n : ++n, optional: !!s.optional });
+    });
+    return stops;
+  }
+
+  function renderMapTab(city, day) {
+    const stops = dayStops(city, day);
+    const list = stops
+      .map((st, i) => `<li><button class="mapRow" data-stop="${i}">
+          <span class="pin small${st.home ? " home" : ""}${st.optional ? " opt" : ""}">${st.home ? "🏨" : st.n}</span>
+          <span class="mapRowText"><b>${esc(st.title)}</b><span class="small">${esc(st.t)}${st.end ? " to " + esc(st.end) : ""} · ${esc(st.p.zh)}</span></span>
+        </button></li>`)
+      .join("");
+    return `
+      <div class="mapWrap"><div id="dayMap" class="dayMap"></div></div>
+      <p class="small mapHint">The line shows the order you go in, not the exact streets. Tap a stop for directions.</p>
+      <ol class="card mapList">${list}</ol>`;
+  }
+
+  function initMap(city, day) {
+    const el = document.getElementById("dayMap");
+    if (!el || !window.L) return;
+    const stops = dayStops(city, day);
+    mapInst = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
+    L.control.zoom({ position: "bottomright" }).addTo(mapInst);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(mapInst);
+
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#d9483b";
+    const path = stops.map((st) => st.p.ll);
+    if (path.length > 1) L.polyline(path, { color: accent, weight: 3, opacity: 0.75, dashArray: "6 8" }).addTo(mapInst);
+
+    const markers = {};
+    stops.forEach((st, i) => {
+      const key = st.home ? "home" : st.id;
+      if (markers[key]) { markers[key].stopIdx.push(i); return; }
+      const icon = L.divIcon({ className: "", html: `<span class="pin${st.home ? " home" : ""}${st.optional ? " opt" : ""}">${st.home ? "🏨" : st.n}</span>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
+      const m = L.marker(st.p.ll, { icon }).addTo(mapInst);
+      m.stopIdx = [i];
+      m.bindPopup(`<div class="pop"><b>${esc(st.p.name)}</b><div class="small">${esc(st.p.zh)}</div>
+        <div class="small">${esc(st.t)}${st.end ? " to " + esc(st.end) : ""}</div>
+        <div class="actions"><a class="act primary" target="_blank" rel="noopener" href="${dir(city, st.p.maps)}">🧭 Directions</a>
+        ${st.home ? "" : `<button class="act" data-place="${st.id}">📷 Photos</button>`}</div></div>`, { closeButton: false });
+      markers[key] = m;
+    });
+
+    if (path.length === 1) mapInst.setView(path[0], 15);
+    else mapInst.fitBounds(L.latLngBounds(path), { padding: [30, 30] });
+
+    document.querySelectorAll(".mapRow").forEach((row) => {
+      row.addEventListener("click", () => {
+        const st = stops[+row.dataset.stop];
+        const m = markers[st.home ? "home" : st.id];
+        mapInst.flyTo(st.p.ll, Math.max(mapInst.getZoom(), 15), { duration: 0.6 });
+        setTimeout(() => m.openPopup(), 650);
+        document.getElementById("dayMap").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
   }
 
   function renderSchedule(city, day) {
@@ -377,7 +458,7 @@
         ${p.address ? `<p class="small zhAddr">📍 ${esc(p.address)}</p>` : ""}
         <div class="actions">
           <a class="act" target="_blank" rel="noopener" href="${dir(city, p.maps)}">🧭 Directions</a>
-          ${city.mapsApp === "amap" ? "" : `<a class="act" target="_blank" rel="noopener" href="${mapLink(city, p.maps)}">🗺️ Map</a>`}
+          <a class="act" target="_blank" rel="noopener" href="${altMap(city, p.maps).href}">🗺️ ${altMap(city, p.maps).label}</a>
           ${rideBtn(city, p, p.name)}
           <button class="act" data-driver="${esc(id)}">🀄 Show driver</button>
           <a class="act" target="_blank" rel="noopener" href="${links.images(p.zh + " " + p.name)}">🔎 More photos</a>
