@@ -73,7 +73,6 @@ window.TRIP.cities.shanghai = {
     xintiandi: { name: "Xintiandi", zh: "新天地", emoji: "🍸", blurb: "Upscale district of old stone houses, designer shops and restaurants. Like Yorkville.", maps: "上海新天地", ll: [31.22193, 121.47044] },
     wuyouxian: { name: "Wu You Xian", zh: "茂名南路7号", emoji: "🍽️", blurb: "Restaurant from your list. Room 103, No. 7 Maoming South Rd.", maps: "茂名南路7号", address: "上海市黄浦区茂名南路7号103室", ll: [31.2245, 121.4588] },
     tianzifang: { name: "Tianzifang", zh: "田子坊", emoji: "🧭", blurb: "Smaller, more local lanes of cafes and little boutiques. Wander around.", maps: "田子坊", ll: [31.21034, 121.4641] },
-    peoplespark: { name: "People's Park marriage market", zh: "人民公园 相亲角", emoji: "💍", blurb: "Parents advertise their kids for marriage on umbrellas. Weekends 12:00 to 17:00. 10 min walk from the hotel.", maps: "人民公园 相亲角", ll: [31.23401, 121.4688] },
     cruise: { name: "Huangpu River night cruise", zh: "黄浦江游船", emoji: "🛳️", blurb: "45 to 60 min on the river past the Bund and Pudong lights. About ¥100.", maps: "十六铺码头", ll: [31.22756, 121.4963] },
     insland: { name: "INS Land", zh: "INS新乐园", emoji: "🪩", blurb: "The 7 floor club complex. Friday and Saturday are peak.", maps: "INS新乐园 复兴公园", ll: [31.21866, 121.46465] },
     jingan: { name: "Jing'an Temple", zh: "静安寺", emoji: "🛕", blurb: "Golden Buddhist temple among the skyscrapers. Throw a coin at the big wishing urn in the middle.", maps: "静安寺", ll: [31.22521, 121.44079] },
@@ -101,8 +100,8 @@ window.TRIP.cities.shanghai = {
 
   days: [
     {
-      n: 1, date: "2026-12-25", label: "Fri Dec 25", title: "Arrive → Nanjing Road → the Bund",
-      vibe: "Christmas night. Land, drop bags, and walk the neon to the river.",
+      n: 1, date: "2026-12-25", label: "Fri Dec 25", title: "Arrive → the Bund at night",
+      vibe: "Christmas night. Land, drop bags, and walk the neon down to the Bund lights.",
       highlights: ["nanjingroad", "huawei", "bund"],
       tips: [
         "Fill in the China arrival card before landing.",
@@ -113,10 +112,10 @@ window.TRIP.cities.shanghai = {
         { t: "18:35", end: "20:00", title: "Immigration and bags", note: "First entry into China, so allow time. Set up the Alipay metro code while you wait." },
         { t: "20:00", title: "Didi to the hotel", go: [{ taxi: "6 seater Didi, about 60 min, roughly ¥200 to 250" }] },
         { t: "21:00", title: "Check in", place: "hotel" },
-        { t: "21:30", end: "22:30", title: "Nanjing Road night walk + Huawei", place: "nanjingroad", also: ["huawei"], go: [{ walk: "5 min from the hotel" }], foodLabel: "Also on Nanjing Road", foodIcon: "🛍️", food: [
-          { name: "W Management flagship", zh: "w.management 第一百货 B1", what: "B1 of Shanghai No.1 Department Store. The store may close around 22:00, and there are more branches on Days 3 and 4.", maps: "上海市第一百货商店" },
+        { t: "21:15", end: "21:45", title: "Walk Nanjing Road to the river + Huawei", place: "nanjingroad", also: ["huawei"], note: "Huawei and most shops close around 22:00, so pop in on the way.", go: [{ walk: "5 min from the hotel to Nanjing Road" }], foodLabel: "Also on Nanjing Road", foodIcon: "🛍️", food: [
+          { name: "W Management flagship", zh: "w.management 第一百货 B1", what: "B1 of Shanghai No.1 Department Store. May close around 22:00. More branches on Days 3 and 4.", maps: "上海市第一百货商店" },
         ] },
-        { t: "22:30", title: "The Bund at night", place: "bund", note: "Walk to the end of Nanjing Road. The skyline lights can switch off late at night, so go straight there.", go: [{ walk: "10 min along Nanjing Road" }] },
+        { t: "21:45", end: "22:45", title: "The Bund at night", place: "bund", note: "Go straight to the river first: the skyline lights switch off late in the evening.", go: [{ walk: "End of Nanjing Road" }] },
         { t: "23:00", meal: "Late dinner", area: "near the hotel", food: [
           { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list. Viral skewers and 1 litre beers. Open late.", maps: "很久以前羊肉串 人民广场" },
           { name: "Yang's Fried Dumplings", zh: "小杨生煎", what: "From your list. Pan fried soup buns.", maps: "小杨生煎 黄河路" },
@@ -126,12 +125,12 @@ window.TRIP.cities.shanghai = {
       ],
     },
     {
-      n: 2, date: "2026-12-26", label: "Sat Dec 26", title: "Yu Garden → Xintiandi → river cruise → INS",
+      n: 2, date: "2026-12-26", label: "Sat Dec 26", title: "Yu Garden → Xintiandi → cruise → INS",
       vibe: "Old Shanghai in the morning, the river at night, and the big club night.",
-      highlights: ["yugarden", "xintiandi", "hai550", "tianzifang", "peoplespark", "cruise", "insland"],
+      highlights: ["yugarden", "xintiandi", "hai550", "tianzifang", "cruise", "insland"],
       tips: [
         "Yu Garden tickets: book ahead on Trip.com or WeChat with your passport.",
-        "The marriage market only runs on weekends, 12:00 to 17:00.",
+        "Matcha Wang queues can hit an hour on a Saturday. Skip it if the line is huge.",
       ],
       schedule: [
         { t: "07:30", title: "Go to Yu Garden", go: [{ line: "10", text: "East Nanjing Rd → Yuyuan Garden, 1 stop" }, { walk: "Or walk 20 min" }] },
@@ -147,8 +146,7 @@ window.TRIP.cities.shanghai = {
           { name: "A Niang Mian Guan", zh: "阿娘面馆", what: "From your list. Michelin listed noodle shop on Sinan Rd.", maps: "阿娘面馆 思南路" },
         ] },
         { t: "13:45", end: "15:00", title: "Tianzifang + Liyuan Road", place: "tianzifang", also: ["liyuan"], go: [{ taxi: "Didi about 10 min" }] },
-        { t: "15:15", end: "16:15", title: "People's Park marriage market", place: "peoplespark", go: [{ taxi: "Didi about 15 min, then it's 10 min from the hotel" }] },
-        { t: "16:15", end: "18:00", title: "Rest at the hotel", place: "hotel" },
+        { t: "15:15", end: "18:00", title: "Rest at the hotel", place: "hotel", note: "Recharge before the cruise and INS.", go: [{ taxi: "Didi about 15 min" }] },
         { t: "18:00", end: "19:15", meal: "Dinner", area: "near the hotel / People's Square", food: [
           { name: "Jia Jia Tang Bao", zh: "佳家汤包", what: "From your list. Famous soup dumplings on Huanghe Rd.", maps: "佳家汤包 黄河路" },
           { name: "YuXingJi crab roe noodles", zh: "裕兴记 蟹黄面", what: "From your list.", maps: "裕兴记 蟹黄面" },
@@ -158,46 +156,45 @@ window.TRIP.cities.shanghai = {
       ],
     },
     {
-      n: 3, date: "2026-12-27", label: "Sun Dec 27", title: "Jing'an → LV ship → Xinle + Anfu + Wukang",
-      vibe: "West side shopping day, then night views from the river ferry.",
-      highlights: ["zhuanzhuan", "jingan", "lvship", "roastery", "xinle", "anfu", "wukang", "northbund"],
+      n: 3, date: "2026-12-27", label: "Sun Dec 27", title: "Jing'an → LV ship → Anfu + Wukang",
+      vibe: "Slow start after INS, then the west side shopping day.",
+      highlights: ["zhuanzhuan", "jingan", "lvship", "roastery", "anfu", "wukang"],
       tips: [
         "Super Zhuanzhuan, Jing'an Temple, the LV ship, the Roastery and Wujiang Road are all walkable from each other.",
-        "Xinle Road and Anfu Road are a 15 min walk apart, and Anfu runs into Wukang Road.",
+        "Late start on purpose: it's the morning after INS.",
       ],
       schedule: [
-        { t: "09:00", meal: "Breakfast", area: "near the hotel", food: [
+        { t: "10:00", meal: "Breakfast", area: "near the hotel", food: [
           { name: "Ding Xing Lu dan bing", zh: "定兴路蛋饼摊 定兴路6号", what: "From your list. Famous egg pancake stall at 6 Dingxing Rd, 05:30 to 13:00. About 15 min walk.", maps: "定兴路6号" },
           { name: "Shu Cai Ji", zh: "云南中路142号", what: "From your list. Hole in the wall at 142 to 146 Yunnan Middle Rd, from 06:30. 10 min walk.", maps: "云南中路142号" },
         ] },
-        { t: "10:00", title: "To Super Zhuanzhuan", go: [{ line: "2", text: "East Nanjing Rd → Jing'an Temple, 3 stops" }, { walk: "About 8 min west along Nanjing West Rd" }] },
-        { t: "10:15", end: "11:00", title: "Super Zhuanzhuan", place: "zhuanzhuan", note: "Second hand flagship. Opens at 10:00." },
-        { t: "11:00", end: "11:45", title: "Jing'an Temple", place: "jingan", go: [{ walk: "About 8 min back east" }] },
-        { t: "11:45", end: "12:30", title: "The Louis, LV ship", place: "lvship", go: [{ walk: "About 15 min east along Nanjing West Rd" }] },
-        { t: "12:30", end: "13:00", title: "Starbucks Reserve Roastery", place: "roastery", go: [{ walk: "About 10 min" }] },
-        { t: "13:00", end: "14:00", meal: "Lunch", area: "on Wujiang Road", food: [
+        { t: "11:00", title: "To Super Zhuanzhuan", go: [{ line: "2", text: "East Nanjing Rd → Jing'an Temple, 3 stops" }, { walk: "About 8 min west along Nanjing West Rd" }] },
+        { t: "11:15", end: "12:00", title: "Super Zhuanzhuan", place: "zhuanzhuan", note: "Second hand flagship." },
+        { t: "12:00", end: "12:30", title: "Jing'an Temple", place: "jingan", go: [{ walk: "About 8 min back east" }] },
+        { t: "12:30", end: "13:15", title: "The Louis, LV ship", place: "lvship", go: [{ walk: "About 15 min east along Nanjing West Rd" }] },
+        { t: "13:15", end: "13:45", title: "Starbucks Reserve Roastery", place: "roastery", go: [{ walk: "About 10 min" }] },
+        { t: "13:45", end: "14:45", meal: "Lunch", area: "on Wujiang Road", food: [
           { name: "Yang's Fried Dumplings", zh: "小杨生煎 吴江路", what: "From your list. The Wujiang Rd shop.", maps: "小杨生煎 吴江路" },
         ], also: ["wujiang"] },
-        { t: "14:00", title: "To Xinle Road", go: [{ taxi: "Didi about 10 min" }] },
-        { t: "14:15", end: "15:15", title: "Basement FG + W Management", place: "xinle" },
-        { t: "15:15", end: "17:00", title: "Anfu Road shopping", place: "anfu", go: [{ walk: "About 15 min west" }], foodLabel: "Shops from your list", foodIcon: "🛍️", food: [
+        { t: "14:45", title: "To Anfu Road", go: [{ line: "2", text: "West Nanjing Rd → Jing'an Temple, 1 stop" }, { line: "7", text: "Jing'an Temple → Changshu Rd, 1 stop" }] },
+        { t: "15:00", end: "16:45", title: "Anfu Road shopping", place: "anfu", foodLabel: "Shops from your list", foodIcon: "🛍️", food: [
           { name: "Harmay", zh: "话梅 安福路", what: "Skincare and perfume, the Anfu Rd flagship.", maps: "话梅 安福路" },
           { name: "Haus Nowhere", zh: "HAUS NOWHERE", what: "Sunglasses (Gentle Monster's concept store).", maps: "HAUS NOWHERE 上海" },
           { name: "To Summer", zh: "观夏", what: "Chinese fragrance brand.", maps: "观夏 上海" },
           { name: "Urban Revivo", zh: "UR", what: "Clothing.", maps: "Urban Revivo 上海" },
         ] },
-        { t: "17:00", end: "17:45", title: "Wukang Road", place: "wukang", go: [{ walk: "Anfu Rd runs into it" }] },
+        { t: "16:45", end: "17:30", title: "Wukang Road", place: "wukang", go: [{ walk: "Anfu Rd runs into it" }] },
         { t: "18:00", end: "19:30", meal: "Dinner", area: "on the way back", food: [
-          { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list, if you didn't go Friday.", maps: "很久以前羊肉串" },
+          { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串" },
           { name: "Shu Cai Ji", zh: "云南中路142号", what: "From your list. Near the hotel, open until 20:00.", maps: "云南中路142号" },
         ] },
-        { t: "20:30", end: "21:30", title: "Night ferry across the river", place: "northbund", note: "Ride across and back for the views. Check the last ferry time at the pier.", go: [{ walk: "15 min from the hotel to Jinling East Rd pier" }] },
+        { t: "20:30", end: "21:30", title: "Night ferry across the river", place: "northbund", optional: true, note: "Only if you still have energy. Ride across and back for the views. Check the last ferry time at the pier.", go: [{ walk: "15 min from the hotel to Jinling East Rd pier" }] },
       ],
     },
     {
-      n: 4, date: "2026-12-28", label: "Mon Dec 28", title: "Lujiazui → Hengshan Rd → spa",
+      n: 4, date: "2026-12-28", label: "Mon Dec 28", title: "Lujiazui → Xinle Rd → spa",
       vibe: "Skyscrapers and malls, Cindy's selling stop, then the spa and a nice dinner.",
-      highlights: ["shanghaitower", "ifc", "superbrand", "hengshan", "yuhealth", "eight"],
+      highlights: ["shanghaitower", "ifc", "superbrand", "xinle", "hengshan", "yuhealth", "eight"],
       tips: [
         "Book Shanghai Tower observation deck tickets on Trip.com.",
         "Bring Cindy's items for 吉嘉 Luxury.",
@@ -212,11 +209,12 @@ window.TRIP.cities.shanghai = {
         { t: "10:15", end: "11:45", title: "Shanghai Tower", place: "shanghaitower" },
         { t: "11:45", end: "13:15", title: "IFC Mall + lunch", place: "ifc", note: "Eat in the mall." },
         { t: "13:15", end: "14:00", title: "Super Brand Mall: WOW-Beauty", place: "superbrand", also: ["pearl"], note: "WOW-Beauty is on 3F. The Oriental Pearl is right outside for photos.", go: [{ walk: "5 min" }] },
-        { t: "14:00", title: "To Hengshan Rd", go: [{ line: "2", text: "Lujiazui → People's Square" }, { line: "1", text: "People's Square → Hengshan Rd, 4 stops" }] },
-        { t: "14:45", end: "16:00", title: "吉嘉 Luxury: sell Cindy's items", place: "hengshan" },
-        { t: "16:15", end: "18:30", title: "Yu Health spa", place: "yuhealth", note: "Huashan Rd branch, the closest to Hengshan Rd and dinner. Book ahead.", go: [{ taxi: "Didi about 10 min" }] },
-        { t: "19:00", end: "21:00", title: "Dinner at 8eight", place: "eight", go: [{ taxi: "Didi about 10 min" }] },
-        { t: "21:00", title: "Home", place: "hotel", go: [{ taxi: "Didi about 15 min" }] },
+        { t: "14:00", title: "To Xinle Road", go: [{ line: "2", text: "Lujiazui → People's Square" }, { line: "1", text: "People's Square → South Shaanxi Rd, 2 stops" }, { walk: "About 10 min" }] },
+        { t: "14:30", end: "15:30", title: "Basement FG + W Management", place: "xinle" },
+        { t: "15:45", end: "16:45", title: "吉嘉 Luxury: sell Cindy's items", place: "hengshan", go: [{ taxi: "Didi about 10 min" }] },
+        { t: "17:00", end: "19:00", title: "Yu Health spa", place: "yuhealth", note: "Huashan Rd branch, the closest to Hengshan Rd and dinner. Book ahead.", go: [{ taxi: "Didi about 10 min" }] },
+        { t: "19:30", end: "21:30", title: "Dinner at 8eight", place: "eight", go: [{ taxi: "Didi about 10 min" }] },
+        { t: "21:30", title: "Home", place: "hotel", go: [{ taxi: "Didi about 15 min" }] },
       ],
     },
     {
