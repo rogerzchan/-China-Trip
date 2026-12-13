@@ -273,3 +273,19 @@ code { font-size: 12px; background: #f0ede8; padding: 1px 5px; border-radius: 6p
 .pop .act.primary { color: #fff; }
 
 .tTime.word { font-size: 11px; line-height: 1.2; padding-top: 12px; word-break: break-word; }
+
+/* Plan tab */
+.seg.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.seg.four a { font-size: 14px; }
+.planBar { display: flex; gap: 8px; margin: 14px 0 10px; }
+.planBar .act { font-size: 14.5px; padding: 9px 14px; }
+.planPages { display: flex; flex-direction: column; gap: 12px; }
+.planPage { position: relative; display: block; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); scroll-margin-top: 120px; }
+.planPage img { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; }
+.pageNo { position: absolute; right: 8px; bottom: 8px; font-size: 12px; font-weight: 600; background: rgba(0,0,0,.55); color: #fff; padding: 2px 8px; border-radius: 8px; }
+
+.viewer { position: fixed; inset: 0; z-index: 80; background: #1a1a1a; display: flex; flex-direction: column; }
+.viewer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 10px 16px; color: #fff; font-weight: 600; font-size: 15px; background: #111; }
+.viewer-close { background: #fff; color: #111; font-weight: 700; font-size: 15px; padding: 9px 14px; border-radius: 999px; white-space: nowrap; }
+.viewer-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 8px 8px calc(20px + var(--safe-b)); display: flex; flex-direction: column; gap: 8px; touch-action: pan-x pan-y pinch-zoom; }
+.viewer-body img { width: 100%; max-width: 900px; margin: 0 auto; display: block; border-radius: 4px; }

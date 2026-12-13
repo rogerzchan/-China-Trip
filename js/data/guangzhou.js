@@ -138,6 +138,7 @@ window.TRIP.cities.guangzhou = {
     },
     {
       n: 3, date: "2027-01-02", label: "Sat Jan 2", title: "Day trip: Yingxi Fenglin",
+      plan: { title: "Yingxi Fenglin day trip plan", pdf: "docs/yingxi-day-trip.pdf", pages: [1, 2, 3, 4, 5, 6, 7].map((n) => `docs/yingxi/page-${n}.jpg`) },
       vibe: "The karst peaks and scooter loop from the video. Out at 8:00, back around 20:00.",
       highlights: ["yingxi", "gzsouth"],
       tips: [
@@ -146,10 +147,10 @@ window.TRIP.cities.guangzhou = {
       ],
       schedule: [
         { t: "07:30", title: "Quick hotel breakfast", place: "hotel", note: "Included." },
-        { t: "08:00", title: "Didi to Guangzhou South", place: "gzsouth", go: [{ taxi: "About 35 min, roughly ¥60 to 80" }], link: { label: "📄 Open the day trip plan", href: "docs/yingxi-day-trip.pdf" } },
+        { t: "08:00", title: "Didi to Guangzhou South", place: "gzsouth", go: [{ taxi: "About 35 min, roughly ¥60 to 80" }], link: { label: "📄 Open the day trip plan", href: "#/guangzhou/3/plan" } },
         { t: "09:00", title: "Train to Yingde West", go: [{ line: "T", text: "广州南 → 英德西, 30 to 40 min" }] },
         { t: "09:45", title: "Didi to the loop start", note: "英德芸居度假酒店, 40 to 50 min. Book it while still on the train." },
-        { t: "10:45", end: "14:00", title: "Scooter loop through the peaks", place: "yingxi", note: "Rent scooters at the hotel door, turn right. Every stop is in the PDF.", link: { label: "📄 Loop map + stops", href: "docs/yingxi-day-trip.pdf" } },
+        { t: "10:45", end: "14:00", title: "Scooter loop through the peaks", place: "yingxi", note: "Rent scooters at the hotel door, turn right. Every stop is in the PDF.", link: { label: "📄 Loop map + stops", href: "#/guangzhou/3/plan?page=3" } },
         { t: "14:00", end: "15:00", meal: "Lunch", area: "at the loop start", food: [
           { name: "Bao Ma Chicken Pot", zh: "宝妈鸡煲", what: "From the video. Near the hotel where the loop ends.", maps: "宝妈鸡煲 英德" },
         ] },

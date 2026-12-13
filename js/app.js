@@ -53,8 +53,9 @@
   function parse() {
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
     const parts = path.split("/").filter(Boolean);
-    const place = new URLSearchParams(query || "").get("place");
-    return { city: parts[0] || null, day: parts[1] || null, tab: parts[2] || "overview", place };
+    const qp = new URLSearchParams(query || "");
+    const place = qp.get("place"), page = qp.get("page");
+    return { city: parts[0] || null, day: parts[1] || null, tab: parts[2] || "overview", place, page };
   }
 
   function render() {
@@ -72,8 +73,9 @@
       const match = city.days.find((d) => d.date === today);
       dayN = match ? match.n : 1;
     }
-    renderCity(city, dayN, ["schedule", "map"].includes(r.tab) ? r.tab : "overview");
+    renderCity(city, dayN, ["schedule", "map", "plan"].includes(r.tab) ? r.tab : "overview");
     if (r.place) openSheet(city, r.place);
+    if (r.page) { const el = document.getElementById(`planPage${r.page}`); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 50); }
   }
 
   // ---------- top nav ----------
@@ -181,12 +183,13 @@
           <h1>${esc(day.title)}</h1>
           <p class="muted">${esc(day.vibe)}</p>
         </section>
-        <div class="seg" role="tablist">
+        <div class="seg${day.plan ? " four" : ""}" role="tablist">
           <a role="tab" class="${tab === "overview" ? "on" : ""}" href="#/${city.id}/${day.n}">Overview</a>
           <a role="tab" class="${tab === "schedule" ? "on" : ""}" href="#/${city.id}/${day.n}/schedule">Schedule</a>
           <a role="tab" class="${tab === "map" ? "on" : ""}" href="#/${city.id}/${day.n}/map">Map</a>
+          ${day.plan ? `<a role="tab" class="${tab === "plan" ? "on" : ""}" href="#/${city.id}/${day.n}/plan">📄 Plan</a>` : ""}
         </div>
-        ${tab === "schedule" ? renderSchedule(city, day) : tab === "map" ? renderMapTab(city, day) : renderOverview(city, day)}
+        ${tab === "schedule" ? renderSchedule(city, day) : tab === "map" ? renderMapTab(city, day) : tab === "plan" && day.plan ? renderPlan(day) : renderOverview(city, day)}
         <div class="footer-space"></div>`;
     }
 
@@ -339,6 +342,34 @@
     });
   }
 
+  // ---------- day plan (PDF as page images) ----------
+  function renderPlan(day) {
+    const pl = day.plan;
+    return `
+      <div class="planBar">
+        <button class="act primary" data-viewer="0">⛶ Full screen</button>
+        <a class="act" target="_blank" rel="noopener" href="${esc(pl.pdf)}">⬇️ PDF</a>
+      </div>
+      <div class="planPages">${pl.pages.map((src, i) => `<button class="planPage" id="planPage${i + 1}" data-viewer="${i}"><img loading="${i < 2 ? "eager" : "lazy"}" alt="Page ${i + 1}" src="${esc(src)}"><span class="pageNo">${i + 1} / ${pl.pages.length}</span></button>`).join("")}</div>`;
+  }
+
+  function openViewer(day, start) {
+    const v = document.getElementById("viewer");
+    const pl = day.plan;
+    document.getElementById("viewer-title").textContent = pl.title;
+    const body = document.getElementById("viewer-body");
+    body.innerHTML = pl.pages.map((src, i) => `<img id="vPage${i}" alt="Page ${i + 1}" src="${esc(src)}">`).join("");
+    v.hidden = false;
+    document.body.classList.add("noscroll");
+    requestAnimationFrame(() => { const el = document.getElementById(`vPage${start}`); if (el) body.scrollTop = el.offsetTop - 8; });
+  }
+  function closeViewer() {
+    const v = document.getElementById("viewer");
+    if (v.hidden) return;
+    v.hidden = true;
+    document.body.classList.remove("noscroll");
+  }
+
   function renderSchedule(city, day) {
     const now = nowIn(city.tz);
     let currentIdx = -1;
@@ -415,6 +446,8 @@
   // ---------- interactions ----------
   function bindCity(city) {
     app.onclick = (e) => {
+      const vb = e.target.closest("[data-viewer]");
+      if (vb) { const d = city.days.find((x) => x.n === parseInt(parse().day, 10)); if (d && d.plan) openViewer(d, +vb.dataset.viewer); return; }
       const placeBtn = e.target.closest("[data-place]");
       if (placeBtn) return openSheet(city, placeBtn.dataset.place);
       const drv = e.target.closest("[data-driver]");
@@ -556,9 +589,10 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeSheet(); driver.hidden = true; }
+    if (e.key === "Escape") { closeSheet(); driver.hidden = true; closeViewer(); }
   });
 
-  window.addEventListener("hashchange", render);
+  document.getElementById("viewer-close").addEventListener("click", closeViewer);
+  window.addEventListener("hashchange", () => { closeViewer(); render(); });
   render();
 })();
