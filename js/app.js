@@ -197,8 +197,8 @@
   function renderOverview(city, day) {
     // Short "the day in one glance" list from the schedule
     const glance = day.schedule
-      .filter((s) => s.place && !["hotel", "airport"].includes(s.place) || s.optional)
-      .map((s) => `<li><span class="gTime">${esc(s.t)}</span><span>${esc(s.title)}${s.optional ? ' <em class="opt">optional</em>' : ""}</span></li>`)
+      .filter((s) => s.meal || (s.place && !["hotel", "airport"].includes(s.place)) || s.optional)
+      .map((s) => `<li><span class="gTime">${esc(s.t)}</span><span>${s.meal ? "🍽️ " : ""}${esc(s.title || s.meal + " time")}${s.optional ? ' <em class="opt">optional</em>' : ""}</span></li>`)
       .join("");
     return `
       <h2 class="section-h">Where we're going <span class="hint">tap for photos</span></h2>
@@ -222,6 +222,25 @@
     return "";
   }
 
+  function foodBlock(city, s) {
+    const label = s.foodLabel || "Good food nearby";
+    return `<details class="food"${s.meal ? "" : ""}>
+      <summary><span>${esc(label)}</span><span class="foodCount">${s.food.length} spots</span></summary>
+      <ul>${s.food
+        .map(
+          (f) => `<li class="foodItem">
+            <div class="foodThumb">${f.photo ? `<img loading="lazy" alt="" src="photos/${city.id}/${f.photo}.jpg" onerror="this.remove()">` : ""}<span>🍜</span></div>
+            <div class="foodText">
+              <div class="foodName">${esc(f.name)} <span class="muted">${esc(f.zh)}</span></div>
+              <div class="small">${esc(f.what)}</div>
+              <a class="act mini" target="_blank" rel="noopener" href="${links.maps(f.maps)}">🧭 Directions</a>
+            </div>
+          </li>`
+        )
+        .join("")}</ul>
+    </details>`;
+  }
+
   function renderSchedule(city, day) {
     const now = nowIn(city.tz);
     let currentIdx = -1;
@@ -238,17 +257,19 @@
             </div>`
           : "";
         const also = (s.also || []).map((id) => city.places[id]).filter(Boolean);
-        return `<li class="tItem${done ? " done" : ""}${i === currentIdx ? " now" : ""}${s.optional ? " optional" : ""}">
+        return `<li class="tItem${s.meal ? " meal" : ""}${done ? " done" : ""}${i === currentIdx ? " now" : ""}${s.optional ? " optional" : ""}">
           <div class="tTime">${esc(s.t)}${s.end ? `<span class="tEnd">${esc(s.end)}</span>` : ""}</div>
           <div class="tCard">
             <div class="tTop">
-              <div class="tTitle">${esc(s.title)}${s.optional ? ' <em class="opt">optional</em>' : ""}${i === currentIdx ? ' <em class="nowTag">now</em>' : ""}</div>
+              <div class="tTitle">${s.meal ? "🍽️ " : ""}${esc(s.title || s.meal + " time")}${s.optional ? ' <em class="opt">optional</em>' : ""}${i === currentIdx ? ' <em class="nowTag">now</em>' : ""}</div>
               <button class="check" data-check="${i}" aria-label="Mark done">${done ? "✓" : ""}</button>
             </div>
             ${p ? `<div class="tPlace">${esc(p.zh)}</div>` : ""}
+            ${s.area ? `<div class="tPlace">${esc(s.area)}</div>` : ""}
             ${s.note ? `<div class="tNote">${esc(s.note)}</div>` : ""}
             ${also.length ? `<div class="tNote">Also: ${also.map((a) => `<button class="link" data-place="${Object.keys(city.places).find((k) => city.places[k] === a)}">${esc(a.name)}</button>`).join(", ")}</div>` : ""}
             ${s.go ? `<div class="go">${s.go.map(goStep).join("")}</div>` : ""}
+            ${s.food ? foodBlock(city, s) : ""}
             ${actions}
           </div>
         </li>`;
