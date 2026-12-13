@@ -1,0 +1,430 @@
+(function () {
+  "use strict";
+
+  const T = window.TRIP;
+  const app = document.getElementById("app");
+  const PHOTO_SLOTS = 4;
+
+  const LINES = {
+    R: { name: "Red", color: "#e3002c" },
+    G: { name: "Green", color: "#008659" },
+    BL: { name: "Blue", color: "#0070bd" },
+    O: { name: "Orange", color: "#f5a800", dark: true },
+    BR: { name: "Brown", color: "#c48c31" },
+    Y: { name: "Yellow", color: "#ffdb00", dark: true },
+    A: { name: "Airport", color: "#8246af" },
+  };
+
+  // ---------- helpers ----------
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const enc = encodeURIComponent;
+  const $ = (sel, root = document) => root.querySelector(sel);
+
+  const links = {
+    maps: (q) => `https://www.google.com/maps/dir/?api=1&destination=${enc(q)}&travelmode=transit`,
+    mapsSearch: (q) => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`,
+    uber: (q, name) => `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[nickname]=${enc(name)}&dropoff[formatted_address]=${enc(q)}`,
+    images: (q) => `https://www.google.com/search?tbm=isch&q=${enc(q)}`,
+  };
+
+  function nowIn(tz) {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t).value;
+    return { date: `${get("year")}-${get("month")}-${get("day")}`, time: `${get("hour").replace("24", "00")}:${get("minute")}` };
+  }
+
+  const photoUrl = (cityId, placeId, i) => `photos/${cityId}/${placeId}-${i}.jpg`;
+
+  const doneKey = (city, day, i) => `trip:done:${city}:${day}:${i}`;
+  const isDone = (city, day, i) => localStorage.getItem(doneKey(city, day, i)) === "1";
+
+  // ---------- routing ----------
+  function parse() {
+    const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
+    const parts = path.split("/").filter(Boolean);
+    const place = new URLSearchParams(query || "").get("place");
+    return { city: parts[0] || null, day: parts[1] || null, tab: parts[2] || "overview", place };
+  }
+
+  function render() {
+    const r = parse();
+    renderNav(r.city);
+    closeSheet(true);
+    if (!r.city) return renderHome();
+    const city = T.cities[r.city];
+    if (!city) return renderPlanning(r.city);
+    if (r.day === "info") return renderCity(city, "info");
+    let dayN = parseInt(r.day, 10);
+    if (!dayN) {
+      const today = nowIn(city.tz).date;
+      const match = city.days.find((d) => d.date === today);
+      dayN = match ? match.n : 1;
+    }
+    renderCity(city, dayN, r.tab === "schedule" ? "schedule" : "overview");
+    if (r.place) openSheet(city, r.place);
+  }
+
+  // ---------- top nav ----------
+  function renderNav(active) {
+    const nav = document.getElementById("citynav");
+    nav.innerHTML = T.route
+      .map((c) => {
+        const ready = !!T.cities[c.id];
+        return `<a class="cityPill${c.id === active ? " active" : ""}${ready ? "" : " soon"}" href="#/${c.id}">${c.emoji} ${esc(c.name.split(" ")[0])}</a>`;
+      })
+      .join("");
+    const act = nav.querySelector(".active");
+    if (act) act.scrollIntoView({ inline: "center", block: "nearest" });
+  }
+
+  // ---------- home ----------
+  function renderHome() {
+    app.innerHTML = `
+      <section class="hero">
+        <div class="hero-kicker">${esc(T.subtitle)}</div>
+        <h1>${esc(T.title)}</h1>
+        <p class="hero-sub">${T.people.map(esc).join(" · ")}</p>
+      </section>
+
+      <h2 class="section-h">The route</h2>
+      <div class="route">
+        ${T.route
+          .map((c, i) => {
+            const ready = !!T.cities[c.id];
+            return `
+          <a class="routeCard${ready ? "" : " is-soon"}" href="#/${c.id}">
+            <div class="routeDot">${c.emoji}</div>
+            <div class="routeBody">
+              <div class="routeTop"><span class="routeName">${esc(c.name)}</span><span class="routeZh">${esc(c.zh)}</span></div>
+              <div class="routeDates">${esc(c.dates)}</div>
+              <div class="routeMeta">${esc(c.who)}</div>
+              <div class="routeMeta">🛏 ${esc(c.stay)}</div>
+            </div>
+            <span class="routeBadge">${ready ? "Planned →" : "Planning"}</span>
+          </a>${i < T.route.length - 1 ? '<div class="routeLine"></div>' : ""}`;
+          })
+          .join("")}
+      </div>
+
+      <h2 class="section-h">Flights</h2>
+      <div class="card list">
+        ${T.flights
+          .map(
+            (f) => `<div class="listRow">
+              <div class="listMain"><b>${esc(f.code)}</b> <span class="muted">· ${esc(f.who)}</span><div class="small">${esc(f.route)}</div></div>
+              <div class="listSide">${esc(f.when)}</div>
+            </div>`
+          )
+          .join("")}
+      </div>
+
+      <h2 class="section-h">Still to sort out</h2>
+      <div class="card list">
+        ${T.gaps.map((g) => `<div class="listRow"><div class="listMain">⚠️ ${esc(g)}</div></div>`).join("")}
+      </div>
+      <div class="footer-space"></div>`;
+    window.scrollTo(0, 0);
+  }
+
+  function renderPlanning(id) {
+    const c = T.route.find((x) => x.id === id);
+    app.innerHTML = `
+      <section class="empty">
+        <div class="empty-emoji">${c ? c.emoji : "🗺️"}</div>
+        <h1>${esc(c ? c.name : "Not found")}</h1>
+        <p class="muted">${c ? esc(c.dates) + ". The hour by hour plan is coming next." : ""}</p>
+        <a class="btn" href="#/">Back to the trip</a>
+      </section>`;
+  }
+
+  // ---------- city ----------
+  function renderCity(city, dayN, tab) {
+    const today = nowIn(city.tz).date;
+    const strip = `
+      <div class="dayStrip" id="dayStrip">
+        ${city.days
+          .map(
+            (d) => `<a class="dayChip${d.n === dayN ? " active" : ""}" href="#/${city.id}/${d.n}${tab === "schedule" ? "/schedule" : ""}">
+              <span class="dayN">Day ${d.n}${d.date === today ? ' <i class="todayDot"></i>' : ""}</span>
+              <span class="dayDate">${esc(d.label)}</span>
+            </a>`
+          )
+          .join("")}
+        <a class="dayChip info${dayN === "info" ? " active" : ""}" href="#/${city.id}/info"><span class="dayN">ℹ️ Info</span><span class="dayDate">Hotel, tips</span></a>
+      </div>`;
+
+    if (dayN === "info") {
+      app.innerHTML = cityHeader(city) + strip + renderInfo(city);
+    } else {
+      const day = city.days.find((d) => d.n === dayN) || city.days[0];
+      app.innerHTML =
+        cityHeader(city) +
+        strip +
+        `<section class="dayHead">
+          <div class="dayKicker">Day ${day.n} · ${esc(day.label)}</div>
+          <h1>${esc(day.title)}</h1>
+          <p class="muted">${esc(day.vibe)}</p>
+        </section>
+        <div class="seg" role="tablist">
+          <a role="tab" class="${tab === "overview" ? "on" : ""}" href="#/${city.id}/${day.n}">Overview</a>
+          <a role="tab" class="${tab === "schedule" ? "on" : ""}" href="#/${city.id}/${day.n}/schedule">Schedule</a>
+        </div>
+        ${tab === "schedule" ? renderSchedule(city, day) : renderOverview(city, day)}
+        <div class="footer-space"></div>`;
+    }
+
+    const active = $("#dayStrip .active");
+    if (active) active.scrollIntoView({ inline: "center", block: "nearest" });
+    bindCity(city);
+    window.scrollTo(0, 0);
+  }
+
+  function cityHeader(city) {
+    return `<section class="cityHead" style="--accent:${city.accent}">
+      <div><span class="cityEmoji">${city.emoji}</span> <b>${esc(city.name)}</b> <span class="muted">${esc(city.zh)} · ${esc(city.dates)}</span></div>
+    </section>`;
+  }
+
+  function placeCard(city, id) {
+    const p = city.places[id];
+    if (!p) return "";
+    return `<button class="placeCard" data-place="${id}">
+      <div class="placeImg"><span class="placeEmoji">${p.emoji || "📍"}</span><img loading="lazy" alt="" src="${photoUrl(city.id, id, 1)}" onerror="this.remove()"></div>
+      <div class="placeText"><div class="placeName">${esc(p.name)}</div><div class="placeZh">${esc(p.zh)}</div></div>
+    </button>`;
+  }
+
+  function renderOverview(city, day) {
+    // Short "the day in one glance" list from the schedule
+    const glance = day.schedule
+      .filter((s) => s.place && !["hotel", "airport"].includes(s.place) || s.optional)
+      .map((s) => `<li><span class="gTime">${esc(s.t)}</span><span>${esc(s.title)}${s.optional ? ' <em class="opt">optional</em>' : ""}</span></li>`)
+      .join("");
+    return `
+      <h2 class="section-h">Where we're going <span class="hint">tap for photos</span></h2>
+      <div class="placeGrid">${day.highlights.map((id) => placeCard(city, id)).join("")}</div>
+
+      <h2 class="section-h">The day at a glance</h2>
+      <ul class="card glance">${glance}</ul>
+
+      ${day.tips && day.tips.length ? `<h2 class="section-h">Good to know</h2><div class="card tips">${day.tips.map((t) => `<p>💡 ${esc(t)}</p>`).join("")}</div>` : ""}
+
+      <a class="btn wide" href="#/${city.id}/${day.n}/schedule">See the hour by hour →</a>`;
+  }
+
+  function goStep(g) {
+    if (g.line) {
+      const L = LINES[g.line] || { name: g.line, color: "#555" };
+      return `<div class="goStep"><span class="lineChip${L.dark ? " dark" : ""}" style="background:${L.color}">${esc(g.line === "A" ? "Airport" : L.name)}</span><span>${esc(g.text)}</span></div>`;
+    }
+    if (g.walk) return `<div class="goStep"><span class="modeChip">🚶 Walk</span><span>${esc(g.walk)}</span></div>`;
+    if (g.taxi) return `<div class="goStep"><span class="modeChip">🚕 Car</span><span>${esc(g.taxi)}</span></div>`;
+    return "";
+  }
+
+  function renderSchedule(city, day) {
+    const now = nowIn(city.tz);
+    let currentIdx = -1;
+    if (now.date === day.date) day.schedule.forEach((s, i) => { if (s.t <= now.time) currentIdx = i; });
+
+    const items = day.schedule
+      .map((s, i) => {
+        const p = s.place ? city.places[s.place] : null;
+        const done = isDone(city.id, day.n, i);
+        const actions = p
+          ? `<div class="actions">
+              <a class="act primary" target="_blank" rel="noopener" href="${links.maps(p.maps)}">🧭 Directions</a>
+              <button class="act" data-place="${s.place}">📷 Photos &amp; more</button>
+            </div>`
+          : "";
+        const also = (s.also || []).map((id) => city.places[id]).filter(Boolean);
+        return `<li class="tItem${done ? " done" : ""}${i === currentIdx ? " now" : ""}${s.optional ? " optional" : ""}">
+          <div class="tTime">${esc(s.t)}${s.end ? `<span class="tEnd">${esc(s.end)}</span>` : ""}</div>
+          <div class="tCard">
+            <div class="tTop">
+              <div class="tTitle">${esc(s.title)}${s.optional ? ' <em class="opt">optional</em>' : ""}${i === currentIdx ? ' <em class="nowTag">now</em>' : ""}</div>
+              <button class="check" data-check="${i}" aria-label="Mark done">${done ? "✓" : ""}</button>
+            </div>
+            ${p ? `<div class="tPlace">${esc(p.zh)}</div>` : ""}
+            ${s.note ? `<div class="tNote">${esc(s.note)}</div>` : ""}
+            ${also.length ? `<div class="tNote">Also: ${also.map((a) => `<button class="link" data-place="${Object.keys(city.places).find((k) => city.places[k] === a)}">${esc(a.name)}</button>`).join(", ")}</div>` : ""}
+            ${s.go ? `<div class="go">${s.go.map(goStep).join("")}</div>` : ""}
+            ${actions}
+          </div>
+        </li>`;
+      })
+      .join("");
+
+    return `<ol class="timeline" data-day="${day.n}">${items}</ol>
+      <button class="btn ghost wide" id="resetDone">Clear checkmarks for this day</button>`;
+  }
+
+  function renderInfo(city) {
+    const h = city.hotel;
+    return `
+      <section class="dayHead"><div class="dayKicker">${esc(city.name)} essentials</div><h1>Info</h1></section>
+
+      <h2 class="section-h">Hotel</h2>
+      <div class="card hotel">
+        <div class="hotelName">${esc(h.name)} <span class="muted">${esc(h.zh)}</span></div>
+        <div class="small">${esc(h.addressEn)}</div>
+        <div class="small zhAddr">${esc(h.address)}</div>
+        <p class="small">🚇 ${esc(h.nearest)}</p>
+        <p class="small">${esc(h.notes)}</p>
+        <div class="actions">
+          <a class="act" target="_blank" rel="noopener" href="${links.maps(h.address)}">🧭 Directions</a>
+          <a class="act" target="_blank" rel="noopener" href="${links.uber(h.address, h.name)}">🚕 Uber</a>
+          <button class="act" data-driver="hotel">🀄 Show driver</button>
+        </div>
+      </div>
+
+      <h2 class="section-h">Flights</h2>
+      <div class="card list">${city.flights.map((f) => `<div class="listRow"><div class="listMain"><b>${esc(f.label)}: ${esc(f.code)}</b><div class="small">${esc(f.route)}</div></div><div class="listSide">${esc(f.when)}</div></div>`).join("")}</div>
+
+      <h2 class="section-h">Getting around</h2>
+      <div class="essentials">${city.essentials.map((e) => `<div class="card ess"><div class="essIcon">${e.icon}</div><div><b>${esc(e.title)}</b><p class="small">${esc(e.text)}</p></div></div>`).join("")}</div>
+
+      <h2 class="section-h">MRT lines on this trip</h2>
+      <div class="card legend">${["R", "G", "BL", "A"].map((k) => `<span class="lineChip${LINES[k].dark ? " dark" : ""}" style="background:${LINES[k].color}">${k === "A" ? "Airport" : LINES[k].name} ${k === "A" ? "" : k}</span>`).join("")}</div>
+
+      <h2 class="section-h">Still to decide</h2>
+      <div class="card list">${city.decide.map((d) => `<div class="listRow"><div class="listMain">🤔 ${esc(d)}</div></div>`).join("")}</div>
+
+      <h2 class="section-h">Cut from the list</h2>
+      <div class="card list">${city.cut.map((c) => `<div class="listRow"><div class="listMain"><s>${esc(c.name)}</s><div class="small">${esc(c.why)}</div></div></div>`).join("")}</div>
+      <div class="footer-space"></div>`;
+  }
+
+  // ---------- interactions ----------
+  function bindCity(city) {
+    app.onclick = (e) => {
+      const placeBtn = e.target.closest("[data-place]");
+      if (placeBtn) return openSheet(city, placeBtn.dataset.place);
+      const drv = e.target.closest("[data-driver]");
+      if (drv) return openDriver(city, drv.dataset.driver);
+      const chk = e.target.closest("[data-check]");
+      if (chk) {
+        const dayN = chk.closest(".timeline").dataset.day;
+        const k = doneKey(city.id, dayN, chk.dataset.check);
+        const next = localStorage.getItem(k) !== "1";
+        next ? localStorage.setItem(k, "1") : localStorage.removeItem(k);
+        chk.textContent = next ? "✓" : "";
+        chk.closest(".tItem").classList.toggle("done", next);
+        return;
+      }
+      if (e.target.id === "resetDone") {
+        const dayN = $(".timeline").dataset.day;
+        Object.keys(localStorage).filter((k) => k.startsWith(`trip:done:${city.id}:${dayN}:`)).forEach((k) => localStorage.removeItem(k));
+        render();
+      }
+    };
+  }
+
+  // Sheet with photo carousel
+  const sheet = document.getElementById("sheet");
+  const backdrop = document.getElementById("sheet-backdrop");
+
+  let sheetCity = null;
+  function openSheet(city, id) {
+    const p = city.places[id];
+    if (!p) return;
+    sheetCity = city;
+    const slides = Array.from({ length: PHOTO_SLOTS }, (_, i) => `<img class="slide" alt="" src="${photoUrl(city.id, id, i + 1)}" onerror="this.remove()">`).join("");
+    document.getElementById("sheet-body").innerHTML = `
+      <div class="carousel" id="carousel">${slides}
+        <div class="slide placeholder"><span>${p.emoji || "📍"}</span><small>No photos yet. Add them to<br><code>photos/${esc(city.id)}/${esc(id)}-1.jpg</code></small></div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="sheetText">
+        <h3>${esc(p.name)}</h3>
+        <div class="placeZh big">${esc(p.zh)}</div>
+        <p>${esc(p.blurb)}</p>
+        ${p.address ? `<p class="small zhAddr">📍 ${esc(p.address)}</p>` : ""}
+        <div class="actions">
+          <a class="act" target="_blank" rel="noopener" href="${links.maps(p.maps)}">🧭 Directions</a>
+          <a class="act" target="_blank" rel="noopener" href="${links.mapsSearch(p.maps)}">🗺️ Map</a>
+          <a class="act" target="_blank" rel="noopener" href="${links.uber(p.address || p.maps, p.name)}">🚕 Uber</a>
+          <button class="act" data-driver="${esc(id)}">🀄 Show driver</button>
+          <a class="act" target="_blank" rel="noopener" href="${links.images(p.zh + " " + p.name)}">🔎 More photos</a>
+        </div>
+      </div>`;
+    backdrop.hidden = false;
+    requestAnimationFrame(() => { sheet.classList.add("open"); backdrop.classList.add("open"); });
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.classList.add("noscroll");
+    setupCarousel();
+  }
+
+  function setupCarousel() {
+    const car = document.getElementById("carousel");
+    const dots = document.getElementById("dots");
+    const refresh = () => {
+      const real = car.querySelectorAll("img.slide");
+      const ph = car.querySelector(".placeholder");
+      if (ph) ph.style.display = real.length ? "none" : "";
+      const n = real.length;
+      dots.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("") : "";
+    };
+    car.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("load", refresh);
+      img.addEventListener("error", () => setTimeout(refresh, 0));
+    });
+    car.addEventListener("scroll", () => {
+      const i = Math.round(car.scrollLeft / car.clientWidth);
+      dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === i));
+    }, { passive: true });
+    refresh();
+  }
+
+  function closeSheet(instant) {
+    sheet.classList.remove("open");
+    backdrop.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("noscroll");
+    if (instant) backdrop.hidden = true;
+    else setTimeout(() => (backdrop.hidden = true), 250);
+  }
+  backdrop.addEventListener("click", () => closeSheet());
+  sheet.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-driver]");
+    if (d && sheetCity) openDriver(sheetCity, d.dataset.driver);
+  });
+
+  // Drag the sheet down to close
+  let startY = null;
+  sheet.addEventListener("touchstart", (e) => { if (sheet.scrollTop <= 0) startY = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener("touchmove", (e) => {
+    if (startY === null) return;
+    const dy = e.touches[0].clientY - startY;
+    if (dy > 0) sheet.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  sheet.addEventListener("touchend", (e) => {
+    if (startY === null) return;
+    const dy = e.changedTouches[0].clientY - startY;
+    sheet.style.transform = "";
+    startY = null;
+    if (dy > 90) closeSheet();
+  });
+
+  // Show the driver
+  const driver = document.getElementById("driver");
+  function openDriver(city, id) {
+    const p = id === "hotel" ? { ...city.places.hotel, address: city.hotel.address } : city.places[id];
+    if (!p) return;
+    document.getElementById("driver-body").innerHTML = `
+      <div class="driverAsk">請帶我們去</div>
+      <div class="driverName">${esc(p.zh)}</div>
+      ${p.address ? `<div class="driverAddr">${esc(p.address)}</div>` : ""}
+      <div class="driverEn">${esc(p.name)} · "Please take us here"</div>`;
+    driver.hidden = false;
+  }
+  document.getElementById("driver-close").addEventListener("click", () => (driver.hidden = true));
+  driver.addEventListener("click", (e) => { if (e.target === driver) driver.hidden = true; });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeSheet(); driver.hidden = true; }
+  });
+
+  window.addEventListener("hashchange", render);
+  render();
+})();

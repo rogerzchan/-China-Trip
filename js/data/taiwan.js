@@ -1,0 +1,187 @@
+// Taiwan: Tue Dec 22 to Fri Dec 25, 2026
+// Places are referenced by id from the schedule. Photos: drop files into
+// photos/taiwan/<place-id>-1.jpg, -2.jpg, -3.jpg, -4.jpg (see photos/README.md).
+
+window.TRIP = window.TRIP || { cities: {} };
+
+window.TRIP.cities.taiwan = {
+  id: "taiwan",
+  name: "Taiwan",
+  zh: "台灣",
+  dates: "Dec 22 to 25",
+  tz: "Asia/Taipei",
+  emoji: "🏮",
+  accent: "#d9483b",
+
+  hotel: {
+    name: "Hotel Cloud Zhongshan",
+    zh: "雲富大飯店",
+    address: "台北市中山區長春路24號",
+    addressEn: "24 Changchun Rd, Zhongshan District, Taipei",
+    nearest: "MRT Zhongshan 中山 (R11 / G14), underground mall exit R9, about 7 min walk",
+    notes: "Quad room for 4. Breakfast included. Check in 15:00, early luggage drop requested.",
+  },
+
+  flights: [
+    { label: "Arrive", code: "CI 31", when: "Tue Dec 22, 05:40", route: "Vancouver → Taoyuan T2" },
+    { label: "Leave", code: "CI 503", when: "Fri Dec 25, 16:35", route: "Taoyuan T2 → Shanghai Pudong T1 (lands 18:35)" },
+  ],
+
+  essentials: [
+    { icon: "💳", title: "EasyCard 悠遊卡", text: "Buy one each at the airport 7-Eleven, load NT$500. Works on MRT, buses, 7-Eleven and some taxis." },
+    { icon: "🚇", title: "Your station: Zhongshan 中山", text: "Red line R11 and Green line G14. Use exit R9 of the underground mall, then walk up to Changchun Rd." },
+    { icon: "💵", title: "Bring cash", text: "Night markets, Fuhang Soy Milk and Wufenpu are mostly cash only. ATMs in any 7-Eleven." },
+    { icon: "🚕", title: "Taxi or Uber", text: "Cheap split 4 ways. A normal taxi fits 4 people, not 4 big suitcases." },
+    { icon: "🗺️", title: "Apps", text: "Google Maps works great in Taiwan (transit directions included). Uber works too." },
+    { icon: "☔", title: "December weather", text: "Around 15 to 20°C, often drizzly in the north (Jiufen especially). Pack a light jacket and umbrella." },
+  ],
+
+  cut: [
+    { name: "Shilin Night Market", why: "Too similar to Raohe and Ningxia, and further away" },
+    { name: "Nanjichang Night Market", why: "Same reason" },
+    { name: "Tamsui and Beitou", why: "Each needs half a day. Beitou hot springs is first to add back if time frees up" },
+    { name: "Taipei 101 observatory", why: "Elephant Mountain gives the better view of 101, for free" },
+    { name: "Extra hike on Day 3", why: "Elephant Mountain covers the hike" },
+  ],
+
+  decide: [
+    "Master Kim Beef Noodle: what's the Chinese name or area? It slots in as a lunch",
+    "Ai Nightclub on Wednesday night: yes or no",
+    "Christmas Eve: Christmasland in Banqiao, or a sit down dinner back in Taipei",
+    "Book the Day 3 private driver on Klook or KKday",
+  ],
+
+  places: {
+    airport: { name: "Taoyuan Airport T2", zh: "桃園國際機場 第二航廈", emoji: "✈️", blurb: "Where you land and leave from." , maps: "桃園國際機場第二航廈" },
+    hotel: { name: "Hotel Cloud Zhongshan", zh: "雲富大飯店", emoji: "🏨", blurb: "Home base for 3 nights, 7 min from Zhongshan MRT.", maps: "台北市中山區長春路24號 雲富大飯店", address: "台北市中山區長春路24號" },
+    fuhang: { name: "Fuhang Soy Milk", zh: "阜杭豆漿", emoji: "🥛", blurb: "Taipei's most famous breakfast, Michelin listed. Salty soy milk, thick egg flatbread, youtiao. Cash only, closed Mondays, open until 12:30.", maps: "阜杭豆漿", address: "台北市中正區忠孝東路一段108號2樓 (華山市場)" },
+    dihua: { name: "Dihua Street", zh: "迪化街", emoji: "🏮", blurb: "Taipei's oldest street. A kilometre of old shophouses selling tea, dried goods and herbs, with cafes tucked inside.", maps: "迪化街一段 台北" },
+    xiahai: { name: "Xiahai City God Temple", zh: "臺北霞海城隍廟", emoji: "💘", blurb: "Small temple on Dihua Street, famous for the matchmaker god Yue Lao 月老. Couples come to pray for a good relationship.", maps: "臺北霞海城隍廟" },
+    cisheng: { name: "Ci Sheng Temple food stalls", zh: "大稻埕慈聖宮 小吃", emoji: "🍚", blurb: "Outdoor stalls in a temple courtyard. Locals' lunch spot for lu rou fan 滷肉飯 and pork rib soup.", maps: "大稻埕慈聖宮" },
+    chifeng: { name: "Zhongshan + Chifeng Street", zh: "中山 · 赤峰街", emoji: "☕", blurb: "Trendy lanes right by your hotel: cafes, small boutiques, vintage shops.", maps: "赤峰街 台北" },
+    ningxia: { name: "Ningxia Night Market", zh: "寧夏夜市", emoji: "🍢", blurb: "Compact and local, 15 min walk from the hotel. Oyster omelette, taro balls, grilled mochi.", maps: "寧夏夜市" },
+
+    ximending: { name: "Ximending", zh: "西門町", emoji: "🛍️", blurb: "Taipei's busiest youth neighbourhood. Shopping, anime and pop culture, street food. Most shops open around 11.", maps: "西門町 台北" },
+    donki: { name: "Don Don Donki Ximen", zh: "唐吉訶德 西門店", emoji: "🐧", blurb: "Japan's famous discount store, open 24 hours. Snacks, skincare, souvenirs.", maps: "DON DON DONKI 西門店" },
+    aychung: { name: "Ay Chung Flour Rice Noodle", zh: "阿宗麵線", emoji: "🍜", blurb: "Ximending's famous bowl of mian xian. Standing only and fast.", maps: "阿宗麵線 西門町" },
+    songshan: { name: "Songshan Cultural & Creative Park", zh: "松山文創園區", emoji: "🎨", blurb: "Old tobacco factory turned design park. Taiwanese designer brands, plus Eslite next door.", maps: "松山文創園區" },
+    taipei101: { name: "Taipei 101 + Xinyi", zh: "台北101 · 信義區", emoji: "🏙️", blurb: "The landmark tower and the luxury malls around it. Quick walk through and photos.", maps: "台北101" },
+    elephant: { name: "Elephant Mountain", zh: "象山步道", emoji: "🌇", blurb: "20 to 25 min of steep stairs to the Six Giant Rocks, the classic sunset view of Taipei 101. Sunset is about 17:10.", maps: "象山步道 登山口" },
+    wufenpu: { name: "Wufenpu", zh: "五分埔商圈", emoji: "👕", blurb: "Wholesale clothing alleys, the cheapest shopping in Taipei. Bring cash.", maps: "五分埔商圈" },
+    raohe: { name: "Raohe Night Market", zh: "饒河街觀光夜市", emoji: "🌶️", blurb: "The best night market. Start with the pepper bun 福州世祖胡椒餅 at the entrance by Ciyou Temple.", maps: "饒河街觀光夜市" },
+    ai: { name: "Ai Nightclub", zh: "Ai 夜店", emoji: "🪩", blurb: "Big Xinyi club. Its site lists Wednesday as an all you can drink night. Check before going.", maps: "台北市信義區松壽路12號", address: "台北市信義區松壽路12號7樓" },
+
+    shifenfalls: { name: "Shifen Waterfall", zh: "十分瀑布", emoji: "💧", blurb: "Wide curtain waterfall, short walk from the car park.", maps: "十分瀑布" },
+    shifen: { name: "Shifen Old Street lanterns", zh: "十分老街 · 天燈", emoji: "🏮", blurb: "Write your wishes on a sky lantern and release it right on the train tracks. About NT$250 to 300 for a 4 colour lantern.", maps: "十分老街" },
+    jiufen: { name: "Jiufen Old Street", zh: "九份老街", emoji: "⛰️", blurb: "Gold rush mountain town of narrow lanes. Snack on taro balls 芋圓 and peanut ice cream rolls.", maps: "九份老街" },
+    amei: { name: "A-Mei Teahouse", zh: "阿妹茶樓", emoji: "🍵", blurb: "The red lantern teahouse people call the Spirited Away building. Tea with a view as the lanterns come on.", maps: "阿妹茶樓" },
+    christmasland: { name: "Christmasland, Banqiao", zh: "新北歡樂耶誕城", emoji: "🎄", blurb: "Huge free Christmas lights at New Taipei City Hall. 17:30 to 23:00, light show every half hour, runs until Dec 27.", maps: "新北市政府 歡樂耶誕城" },
+
+    taipeimain: { name: "Taipei Main A1 check-in", zh: "機場捷運 台北車站 A1", emoji: "🧳", blurb: "Check your bags for the flight here in the city, then spend the morning luggage free.", maps: "機場捷運台北車站 A1" },
+    dingyuan: { name: "Ding Yuan Soy Milk", zh: "鼎元豆漿", emoji: "🥟", blurb: "Classic Taiwanese breakfast near CKS Memorial Hall. Compare it with Fuhang.", maps: "鼎元豆漿 金華街" },
+    cks: { name: "CKS Memorial Hall", zh: "中正紀念堂", emoji: "🏛️", blurb: "The big white hall and plaza. Guard changing every hour on the hour.", maps: "中正紀念堂" },
+    chunshui: { name: "Chun Shui Tang", zh: "春水堂", emoji: "🧋", blurb: "The teahouse that claims to have invented bubble tea.", maps: "春水堂 中正紀念堂" },
+    dtf: { name: "Original Din Tai Fung", zh: "鼎泰豐 信義店", emoji: "🥢", blurb: "The original location. Get there before it opens for an early queue number.", maps: "鼎泰豐 信義店", address: "台北市大安區信義路二段194號" },
+    yongkang: { name: "Yongkang Street", zh: "永康街", emoji: "🍧", blurb: "Food street right by Din Tai Fung. Wander while you wait for your number.", maps: "永康街 台北" },
+  },
+
+  days: [
+    {
+      n: 1, date: "2026-12-22", label: "Tue Dec 22", title: "Old Taipei + Zhongshan",
+      vibe: "Jet lag day. Stay close to the hotel, eat well, nap, early night.",
+      highlights: ["fuhang", "dihua", "xiahai", "cisheng", "chifeng", "ningxia"],
+      tips: [
+        "Fill in the Taiwan arrival card online a few days before you fly.",
+        "Set an alarm for the nap. Sleeping past 18:00 wrecks your jet lag.",
+      ],
+      schedule: [
+        { t: "05:40", title: "Land at Taoyuan T2", place: "airport" },
+        { t: "05:40", end: "07:00", title: "Immigration, bags, 7-Eleven", note: "Buy 4 EasyCards, grab an eSIM or SIM, take cash from the ATM." },
+        { t: "07:10", title: "Airport MRT to the city", note: "Express train, about 40 min, NT$150. Plenty of room for bags.",
+          go: [{ line: "A", text: "A13 Airport T2 → A1 Taipei Main" }] },
+        { t: "07:55", title: "Transfer to the hotel", note: "About 10 min walk underground to the Red line at Taipei Main.",
+          go: [{ line: "R", text: "R10 Taipei Main → R11 Zhongshan, 1 stop" }, { walk: "Exit R9, 7 min to the hotel" }] },
+        { t: "08:15", title: "Drop bags at Hotel Cloud", place: "hotel", note: "Freshen up. Check in proper is at 15:00." },
+        { t: "08:45", title: "Head to breakfast", go: [{ line: "R", text: "R11 Zhongshan → R10 Taipei Main" }, { line: "BL", text: "BL12 Taipei Main → BL13 Shandao Temple, exit 5" }] },
+        { t: "09:00", end: "10:15", title: "Fuhang Soy Milk", place: "fuhang", note: "Queue, then eat. Cash only." },
+        { t: "10:15", title: "Taxi to Dihua Street", go: [{ taxi: "About 10 min, ~NT$150" }] },
+        { t: "10:30", end: "12:30", title: "Dihua Street + City God Temple", place: "dihua", also: ["xiahai"] },
+        { t: "12:30", end: "13:30", title: "Lunch at Ci Sheng Temple stalls", place: "cisheng", note: "Lu rou fan and pork rib soup." },
+        { t: "13:30", title: "Back towards the hotel", go: [{ taxi: "About 10 min" }] },
+        { t: "14:00", end: "15:00", title: "Zhongshan + Chifeng Street", place: "chifeng", note: "Cafes and boutiques, all walkable." },
+        { t: "15:00", end: "17:30", title: "Check in and nap", place: "hotel" },
+        { t: "18:30", end: "20:30", title: "Ningxia Night Market", place: "ningxia", go: [{ walk: "15 min walk from the hotel" }] },
+        { t: "21:00", title: "Back to the hotel, early night", place: "hotel" },
+      ],
+    },
+    {
+      n: 2, date: "2026-12-23", label: "Wed Dec 23", title: "Ximending → Taipei 101 → Raohe",
+      vibe: "Big day across the city: shopping, the sunset hike, and the best night market.",
+      highlights: ["ximending", "songshan", "taipei101", "elephant", "wufenpu", "raohe"],
+      tips: [
+        "Be at the bottom of Elephant Mountain by 16:20 for the 17:10 sunset.",
+        "Wufenpu and Raohe are next to each other, and the Green line goes straight home from there.",
+      ],
+      schedule: [
+        { t: "08:30", title: "Hotel breakfast", place: "hotel", note: "Included." },
+        { t: "10:00", title: "Go to Ximending", go: [{ line: "G", text: "G14 Zhongshan → G12 Ximen, 2 stops" }] },
+        { t: "10:15", end: "12:30", title: "Ximending + Don Don Donki", place: "ximending", also: ["donki"] },
+        { t: "12:30", end: "13:15", title: "Lunch: Ay Chung noodles", place: "aychung" },
+        { t: "13:15", title: "Head east", go: [{ line: "BL", text: "BL11 Ximen → BL16 Sun Yat-sen Memorial Hall, ~12 min" }, { walk: "Exit 5, 10 min walk" }] },
+        { t: "13:30", end: "14:45", title: "Songshan Cultural & Creative Park", place: "songshan" },
+        { t: "14:45", end: "16:00", title: "Taipei 101 + Xinyi malls", place: "taipei101", go: [{ taxi: "Taxi ~10 min, or walk 20 min" }] },
+        { t: "16:00", title: "To the Elephant Mountain trailhead", go: [{ line: "R", text: "R03 Taipei 101 → R02 Xiangshan, exit 2" }, { walk: "Or walk 15 min from 101" }] },
+        { t: "16:20", end: "17:40", title: "Elephant Mountain sunset", place: "elephant", note: "Sunset about 17:10, then 101 lights up. Bring water." },
+        { t: "17:40", title: "Down, then taxi to Wufenpu", go: [{ taxi: "About 15 min" }] },
+        { t: "18:00", end: "19:15", title: "Wufenpu clothing alleys", place: "wufenpu", note: "Bring cash." },
+        { t: "19:15", end: "21:00", title: "Raohe Night Market", place: "raohe", note: "Queue for the pepper bun first.", go: [{ walk: "5 min walk from Wufenpu" }] },
+        { t: "21:00", title: "Home", place: "hotel", go: [{ line: "G", text: "G19 Songshan → G14 Zhongshan, direct, ~20 min" }] },
+        { t: "23:00", title: "Ai Nightclub", place: "ai", optional: true, go: [{ taxi: "About 20 min" }] },
+      ],
+    },
+    {
+      n: 3, date: "2026-12-24", label: "Thu Dec 24", title: "Shifen + Jiufen",
+      vibe: "Christmas Eve. Private driver to the waterfall, sky lanterns and the lantern town, then Christmas lights.",
+      highlights: ["shifenfalls", "shifen", "jiufen", "amei", "christmasland"],
+      tips: [
+        "Book a private driver on Klook or KKday for about 10 hours, for 4 people. Expect roughly US$220 to 320.",
+        "Jiufen is often rainy in December. Bring umbrellas.",
+      ],
+      schedule: [
+        { t: "07:45", title: "Hotel breakfast", place: "hotel", note: "Included." },
+        { t: "09:00", title: "Driver pickup at the hotel", place: "hotel" },
+        { t: "10:00", end: "10:45", title: "Shifen Waterfall", place: "shifenfalls" },
+        { t: "11:00", end: "12:00", title: "Release sky lanterns", place: "shifen" },
+        { t: "12:00", end: "13:00", title: "Lunch on Shifen Old Street", place: "shifen", note: "Chicken wing stuffed with fried rice 雞翅包飯." },
+        { t: "13:00", title: "Drive to Jiufen", go: [{ taxi: "Driver, about 40 min" }] },
+        { t: "13:45", end: "16:00", title: "Jiufen Old Street snack crawl", place: "jiufen", note: "Taro balls at Ah Gan Yi 阿柑姨, peanut ice cream roll." },
+        { t: "16:00", end: "17:00", title: "Tea at A-Mei Teahouse", place: "amei" },
+        { t: "17:00", end: "17:45", title: "Lanterns light up", place: "jiufen", note: "Photos on the Shuqi Road steps 豎崎路." },
+        { t: "17:45", title: "Drive back", go: [{ taxi: "Driver, about 1 hour. Allow extra for Christmas Eve traffic" }] },
+        { t: "19:00", end: "21:30", title: "Christmas Eve dinner + Christmasland", place: "christmasland", note: "Ask the driver to drop you in Banqiao. Eat nearby. Or skip and have a sit down dinner in Taipei." },
+        { t: "21:30", title: "Home", place: "hotel", go: [{ line: "BL", text: "BL07 Banqiao → BL12 Taipei Main" }, { line: "R", text: "R10 Taipei Main → R11 Zhongshan" }] },
+      ],
+    },
+    {
+      n: 4, date: "2026-12-25", label: "Fri Dec 25", title: "Last morning → Shanghai",
+      vibe: "Check bags in the city, two breakfasts' worth of classics, then fly at 16:35.",
+      highlights: ["taipeimain", "dingyuan", "cks", "chunshui", "dtf", "yongkang"],
+      tips: [
+        "China Airlines in-town check-in at A1 closes 3 hours before departure. Confirm at the counter.",
+        "Fill in the China arrival card before landing in Shanghai.",
+      ],
+      schedule: [
+        { t: "07:30", title: "Check out with bags", place: "hotel" },
+        { t: "07:45", title: "Check bags at A1 Taipei Main", place: "taipeimain", go: [{ line: "R", text: "R11 Zhongshan → R10 Taipei Main" }, { walk: "Follow the Airport MRT signs" }] },
+        { t: "08:15", title: "To breakfast", go: [{ line: "R", text: "R10 Taipei Main → R07 Dongmen, ~5 min" }] },
+        { t: "08:30", end: "09:15", title: "Ding Yuan Soy Milk", place: "dingyuan" },
+        { t: "09:15", end: "10:15", title: "CKS Memorial Hall", place: "cks", note: "Guard changing on the hour." },
+        { t: "10:15", end: "10:45", title: "Bubble tea at Chun Shui Tang", place: "chunshui" },
+        { t: "10:45", end: "12:00", title: "Original Din Tai Fung", place: "dtf", also: ["yongkang"], note: "Get a queue number, wander Yongkang Street while you wait.", go: [{ walk: "Dongmen exit 5" }] },
+        { t: "12:15", title: "To the airport", go: [{ line: "R", text: "R07 Dongmen → R10 Taipei Main" }, { line: "A", text: "A1 Taipei Main → A13 Airport T2, ~40 min" }] },
+        { t: "13:30", title: "Security and immigration at T2", place: "airport" },
+        { t: "16:35", title: "CI 503 to Shanghai Pudong", note: "Lands 18:35 at Pudong T1." },
+      ],
+    },
+  ],
+};
