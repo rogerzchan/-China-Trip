@@ -17,11 +17,12 @@ window.TRIP.flights = [
   { when: "Mon Dec 21, 01:35", code: "CI 31", route: "Vancouver → Taipei T2, lands Tue Dec 22 05:40", who: "All" },
   { when: "Fri Dec 25, 16:35", code: "CI 503", route: "Taipei T2 → Shanghai Pudong T1, lands 18:35", who: "All" },
   { when: "Tue Dec 29, 16:35", code: "HO 1867", route: "Shanghai Hongqiao → Guangzhou Baiyun, lands 19:05", who: "Roger, Helen" },
+  { when: "Tue Dec 29, 19:00", code: "To confirm", route: "Shanghai → Fuzhou", who: "Kody, Cindy" },
+  { when: "Fri Jan 1, lands 17:10", code: "To confirm", route: "Fuzhou → Guangzhou", who: "Kody, Cindy" },
   { when: "Tue Jan 5, 17:30", code: "CI 522 · CI 32 · WS 736", route: "Guangzhou T2 → Taipei → Vancouver → Toronto T3, lands Jan 6 05:45", who: "All" },
 ];
 
 window.TRIP.gaps = [
-  "Kody + Cindy: Fuzhou → Guangzhou on Jan 1",
-  "Kody + Cindy: Shanghai → Fuzhou transport on Dec 29",
+  "Kody + Cindy: which Shanghai airport for the 19:00 Fuzhou flight?",
   "Jan 4 night: Guangzhou hotel ends Jan 4, flight is Jan 5 (24 hour spa night?)",
 ];

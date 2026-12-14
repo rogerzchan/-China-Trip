@@ -45,11 +45,11 @@ window.TRIP.cities.guangzhou = {
 
   cut: [
     { name: "Shenzhen", why: "Not going. The day trip to Yingxi Fenglin takes that day" },
+    { name: "Canton Tower bubble tram + Huacheng Square", why: "Taken out (Helen's notes). You still see the tower from Party Pier" },
     { name: "Sunac Snow Park", why: "From your first list. It's far out in Huadu, so it's off the plan unless you want it" },
   ],
 
   decide: [
-    "Jan 1: what time does everyone get to The Protons?",
     "Yongqingfang + Lychee Bay (from your list): they were on Dec 31. Where should they go now?",
     "Jan 4 night: The Protons ends Jan 4. Is that the 24 hour spa night? Which spa?",
     "Address still needed: the DJI store",
@@ -88,10 +88,10 @@ window.TRIP.cities.guangzhou = {
       highlights: ["dongshankou", "taotaoju", "beijingrd", "gaodi", "dafo", "cruise"],
       tips: [
         "Beijing Road is best after 15:00.",
-        "Everyone meets at The Protons in the morning. Check in is from 15:00, so drop bags first.",
+        "Kody + Cindy land at 17:10 and meet everyone for dinner around 19:00.",
       ],
       schedule: [
-        { t: "Morning", title: "Everyone gets to Guangzhou", note: "Roger + Helen from Foshan, Kody + Cindy from Fuzhou. Meet at The Protons." },
+        { t: "Morning", title: "Roger + Helen to Guangzhou", note: "From Foshan. Kody + Cindy land later, at 17:10." },
         { t: "10:30", title: "Drop bags at The Protons", place: "hotel", note: "Check in properly tonight." },
         { t: "11:30", title: "To Dongshankou", go: [{ line: "8", text: "Modiesha → Kecun, 1 stop" }, { line: "3", text: "Kecun → Tiyu Xilu, 3 stops" }, { line: "1", text: "Tiyu Xilu → Dongshankou, 2 stops" }, { taxi: "Or Didi about 20 min" }] },
         { t: "12:00", end: "13:30", title: "Dongshankou brand shopping", place: "dongshankou", foodLabel: "Chinese brands from your list", foodIcon: "🛍️", food: [
@@ -111,14 +111,15 @@ window.TRIP.cities.guangzhou = {
         { t: "14:00", end: "15:15", meal: "Lunch", area: "on Beijing Road", food: [
           { name: "Taotaoju", zh: "陶陶居 北京路", what: "From your list. Dim sum, and the red thing Cindy likes. Yuehai Yangzhonghui, 168 Beijing Rd.", maps: "陶陶居 北京路" },
         ], also: ["taotaoju"] },
-        { t: "15:15", end: "17:30", title: "Beijing Road + Gaodi Street", place: "beijingrd", also: ["gaodi"], note: "Gaodi Street for shoes." },
-        { t: "18:00", end: "19:15", meal: "Dinner", area: "near Beijing Road", food: [
-          { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list, if you didn't go last night.", maps: "费大厨辣椒炒肉 北京路" },
+        { t: "15:15", end: "18:45", title: "Beijing Road + Gaodi Street", place: "beijingrd", also: ["gaodi"], note: "Gaodi Street for shoes. Take your time: Kody + Cindy join for dinner." },
+        { t: "17:10", title: "Kody + Cindy land at Baiyun from Fuzhou", place: "can", note: "Didi to The Protons to drop bags (about 50 min), then Didi to Beijing Road (about 20 min). Should get there around 19:00." },
+        { t: "19:00", end: "20:15", meal: "Dinner together", area: "near Beijing Road", food: [
+          { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list. Hunan chain famous for chili fried pork.", maps: "费大厨辣椒炒肉 北京路" },
           { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串 北京路" },
         ] },
-        { t: "19:15", end: "20:00", title: "Dafo Temple at night", place: "dafo", go: [{ walk: "5 min from Beijing Road" }] },
-        { t: "20:30", end: "21:30", title: "Pearl River night cruise", place: "cruise", go: [{ walk: "About 10 min to Tianzi Pier" }] },
-        { t: "22:00", title: "Home, check in", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
+        { t: "20:15", end: "20:45", title: "Dafo Temple at night", place: "dafo", go: [{ walk: "5 min from Beijing Road" }] },
+        { t: "21:00", end: "22:00", title: "Pearl River night cruise", place: "cruise", note: "Check the last sailing time when you book. If it's gone, walk the riverfront instead.", go: [{ walk: "About 10 min to Tianzi Pier" }] },
+        { t: "22:15", title: "Home, check in", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
       ],
     },
     {
@@ -149,9 +150,9 @@ window.TRIP.cities.guangzhou = {
     {
       n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Wholesale day → Baiyun Mountain",
       vibe: "Bags, clothes and haggling around Guangzhou Railway Station, then night views from the mountain.",
-      highlights: ["baiyunleather", "baima", "huimei", "kairongdu", "kimbo", "baiyunmtn"],
+      highlights: ["baiyunleather", "baima", "huimei", "baiyunmtn"],
       tips: [
-        "Everything after the leather mall is in one cluster around Guangzhou Railway Station. Kairongdu and Kinbo both close around 18:00.",
+        "apM, Baima and Huimei are all on Zhanqian Rd, walkable from each other.",
         "Bring cash and haggle. Skip the 1st floors.",
       ],
       schedule: [
@@ -159,10 +160,9 @@ window.TRIP.cities.guangzhou = {
         { t: "09:30", title: "To Baiyun Leather Mall", go: [{ taxi: "Didi about 30 min" }] },
         { t: "10:00", end: "11:30", title: "Baiyun Leather Mall", place: "baiyunleather", note: "2nd and 3rd floors. Ask about the back rooms." },
         { t: "11:30", end: "12:30", meal: "Lunch", area: "around Guangzhou Railway Station" },
-        { t: "12:30", end: "14:00", title: "apM + Baima", place: "baima", note: "Haggle at apM.", go: [{ taxi: "Didi about 10 min" }] },
-        { t: "14:00", end: "14:45", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "On Zhanqian Rd, a few minutes away" }] },
-        { t: "14:45", end: "15:45", title: "Kairongdu Fashion Wholesale", place: "kairongdu", note: "Closes 18:00.", go: [{ walk: "Across to Zhanxi Rd, about 10 min" }] },
-        { t: "15:45", end: "17:30", title: "Kinbo Fashion City", place: "kimbo", note: "Same complex as Kairongdu. Start at B1, Gate 2 for sunglasses. Closes around 18:00.", go: [{ walk: "Next door, Building 9" }] },
+        { t: "12:30", end: "14:30", title: "apM + Baima", place: "baima", note: "Haggle at apM.", go: [{ taxi: "Didi about 10 min" }] },
+        { t: "14:30", end: "16:00", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "On Zhanqian Rd, a few minutes away" }] },
+        { t: "16:00", end: "17:30", title: "Free time", note: "Coffee, rest, or more shopping around Zhanqian Rd before the mountain." },
         { t: "18:00", end: "20:00", title: "Baiyun Mountain summit", place: "baiyunmtn", note: "You'll arrive around sunset, then the city lights come on.", go: [{ taxi: "Didi to the Yuntai Garden terminal, then the bus up" }] },
         { t: "20:00", end: "21:30", meal: "Dinner", area: "on the way home", food: [
           { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串" },
@@ -172,26 +172,27 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 4, date: "2027-01-04", label: "Mon Jan 4", title: "Tianhe → Canton Tower → Party Pier → spa",
-      vibe: "Malls in Tianhe, the tower at sunset, the riverside, then the 24 hour spa on the last night.",
-      highlights: ["tiyuxilu", "grandview", "huacheng", "cantontower", "partypier"],
+      n: 4, date: "2027-01-04", label: "Mon Jan 4", title: "Tianhe → Kinbo + Kairongdu → Party Pier → spa",
+      vibe: "Malls in Tianhe, the last wholesale run, the riverside, then the 24 hour spa on the last night.",
+      highlights: ["grandview", "kairongdu", "kimbo", "partypier"],
       tips: [
         "Check out by 12:00 and leave the bags with the front desk.",
-        "Book the Canton Tower bubble tram ahead for a sunset slot.",
+        "Kairongdu and Kinbo both close around 18:00.",
       ],
       schedule: [
         { t: "08:30", title: "Hotel breakfast", place: "hotel", note: "Included." },
         { t: "10:30", title: "Check out, leave bags at the front desk", place: "hotel" },
         { t: "10:45", title: "To Tianhe", go: [{ line: "8", text: "Modiesha → Kecun, 1 stop" }, { line: "3", text: "Kecun → Tiyu Xilu, 3 stops" }] },
-        { t: "11:15", end: "14:00", title: "Tiyu Xilu + Grandview Mall", place: "grandview", also: ["tiyuxilu"], note: "Eat lunch in the mall." },
-        { t: "14:00", end: "15:00", title: "Huacheng Square", place: "huacheng", go: [{ walk: "About 15 min south" }] },
-        { t: "15:00", end: "16:30", title: "Free time", note: "Open time. The DJI store could go here once we have its address." },
-        { t: "16:30", end: "18:30", title: "Canton Tower + bubble tram", place: "cantontower", note: "Sunset around 18:00.", go: [{ walk: "Across the river from Huacheng Square, or Didi 10 min" }] },
-        { t: "19:00", end: "20:30", meal: "Dinner", area: "at Party Pier", food: [
+        { t: "11:15", end: "13:30", title: "Tiyu Xilu + Grandview Mall", place: "grandview", also: ["tiyuxilu"], note: "Eat lunch in the mall." },
+        { t: "13:30", title: "To Zhanxi Rd", go: [{ taxi: "Didi about 25 min" }] },
+        { t: "14:00", end: "15:15", title: "Kairongdu Fashion Wholesale", place: "kairongdu", note: "Closes 18:00." },
+        { t: "15:15", end: "17:00", title: "Kinbo Fashion City", place: "kimbo", note: "Same complex as Kairongdu. Start at B1, Gate 2 for sunglasses. Closes around 18:00.", go: [{ walk: "Next door, Building 9" }] },
+        { t: "17:00", title: "Back towards the hotel", go: [{ taxi: "Didi about 35 min to Party Pier" }] },
+        { t: "18:00", end: "19:30", meal: "Dinner", area: "at Party Pier", food: [
           { name: "Party Pier restaurants", zh: "珠江琶醍", what: "Lots of riverside restaurants and bars.", maps: "珠江琶醍" },
         ] },
-        { t: "20:30", end: "22:00", title: "Party Pier at night", place: "partypier" },
-        { t: "22:00", title: "Pick up bags, then the 24 hour spa", place: "hotel", note: "Which spa is still to decide." },
+        { t: "19:30", end: "21:30", title: "Party Pier at night", place: "partypier", note: "Canton Tower is lit up across the water." },
+        { t: "21:30", title: "Pick up bags, then the 24 hour spa", place: "hotel", note: "Which spa is still to decide." },
       ],
     },
     {
