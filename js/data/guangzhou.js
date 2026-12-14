@@ -185,7 +185,7 @@ window.TRIP.cities.guangzhou = {
         { t: "10:45", title: "To Tianhe", go: [{ line: "8", text: "Modiesha → Kecun, 1 stop" }, { line: "3", text: "Kecun → Tiyu Xilu, 3 stops" }] },
         { t: "11:15", end: "14:00", title: "Tiyu Xilu + Grandview Mall", place: "grandview", also: ["tiyuxilu"], note: "Eat lunch in the mall." },
         { t: "14:00", end: "15:00", title: "Huacheng Square", place: "huacheng", go: [{ walk: "About 15 min south" }] },
-        { t: "15:00", end: "16:30", title: "Free time", note: "Kano, Nonradical or the DJI store if they're nearby (need addresses), or a coffee." },
+        { t: "15:00", end: "16:30", title: "Free time", note: "Open time. The DJI store could go here once we have its address." },
         { t: "16:30", end: "18:30", title: "Canton Tower + bubble tram", place: "cantontower", note: "Sunset around 18:00.", go: [{ walk: "Across the river from Huacheng Square, or Didi 10 min" }] },
         { t: "19:00", end: "20:30", meal: "Dinner", area: "at Party Pier", food: [
           { name: "Party Pier restaurants", zh: "珠江琶醍", what: "Lots of riverside restaurants and bars.", maps: "珠江琶醍" },
