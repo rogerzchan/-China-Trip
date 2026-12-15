@@ -46,10 +46,12 @@ window.TRIP.cities.guangzhou = {
   cut: [
     { name: "Shenzhen", why: "Not going. The day trip to Yingxi Fenglin takes that day" },
     { name: "Canton Tower bubble tram + Huacheng Square", why: "Taken out (Helen's notes). You still see the tower from Party Pier" },
+    { name: "Baiyun Mountain summit", why: "Taken out. Sun Jan 3 evening is Dongshankou shopping instead, so Kody + Cindy can come" },
     { name: "Sunac Snow Park", why: "From your first list. It's far out in Huadu, so it's off the plan unless you want it" },
   ],
 
   decide: [
+    "Fri Jan 1, 11:00 to 13:30: what Roger + Helen do before Kody + Cindy land",
     "Yongqingfang + Lychee Bay (from your list): they were on Dec 31. Where should they go now?",
     "Jan 4 night: The Protons ends Jan 4. Is that the 24 hour spa night? Which spa?",
     "Address still needed: the DJI store",
@@ -83,9 +85,9 @@ window.TRIP.cities.guangzhou = {
 
   days: [
     {
-      n: 1, date: "2027-01-01", label: "Fri Jan 1", title: "Dongshankou → Beijing Rd → river at night",
-      vibe: "New Year's Day: slow start, Chinese brands, dim sum, the Spirited Away temple and the river cruise.",
-      highlights: ["dongshankou", "taotaoju", "beijingrd", "gaodi", "dafo", "cruise"],
+      n: 1, date: "2027-01-01", label: "Fri Jan 1", title: "Beijing Rd → river at night",
+      vibe: "New Year's Day: slow start, dim sum, Beijing Road, the Spirited Away temple and the river cruise.",
+      highlights: ["taotaoju", "beijingrd", "gaodi", "dafo", "cruise"],
       tips: [
         "Beijing Road is best after 15:00.",
         "Kody + Cindy land at 17:10 and meet everyone for dinner around 19:00.",
@@ -93,21 +95,8 @@ window.TRIP.cities.guangzhou = {
       schedule: [
         { t: "Morning", title: "Roger + Helen to Guangzhou", note: "From Foshan. Kody + Cindy land later, at 17:10." },
         { t: "10:30", title: "Drop bags at The Protons", place: "hotel", note: "Check in properly tonight." },
-        { t: "11:30", title: "To Dongshankou", go: [{ line: "8", text: "Modiesha → Kecun, 1 stop" }, { line: "3", text: "Kecun → Tiyu Xilu, 3 stops" }, { line: "1", text: "Tiyu Xilu → Dongshankou, 2 stops" }, { taxi: "Or Didi about 20 min" }] },
-        { t: "12:00", end: "13:30", title: "Dongshankou brand shopping", place: "dongshankou", foodLabel: "Chinese brands from your list", foodIcon: "🛍️", food: [
-          { name: "Mason Prince", zh: "Mason Prince", what: "Chinese brand.", maps: "Mason Prince 东山口" },
-          { name: "Old Order", zh: "Old Order", what: "Chinese brand.", maps: "Old Order 东山口" },
-          { name: "Beer Bro", zh: "Beer Bro", what: "Chinese brand.", maps: "Beer Bro 东山口" },
-          { name: "MoroMoro", zh: "MoroMoro", what: "Chinese brand.", maps: "MoroMoro 东山口" },
-          { name: "LostCtrl", zh: "LostCtrl", what: "Chinese brand.", maps: "LostCtrl 东山口" },
-          { name: "MEDM", zh: "MEDM", what: "Chinese brand.", maps: "MEDM 东山口" },
-          { name: "Puki Puki", zh: "Puki Puki", what: "Chinese brand.", maps: "Puki Puki 东山口" },
-          { name: "A Famous Club", zh: "A Famous Club", what: "Chinese brand.", maps: "A Famous Club 东山口" },
-          { name: "FPA Store", zh: "FPA", what: "Chinese brand.", maps: "FPA 东山口" },
-          { name: "KANO", zh: "KANO你好卡农 庙前西街38号", what: "Korean style women's wear, a popular photo spot with a big mirror out front. 38 Miaoqian West St, 10:00 to 22:00.", maps: "KANO你好卡农" },
-          { name: "NONRADICAL", zh: "NONRADICAL服饰 庙前直街53号", what: "Clothing, shoes and bags. 53 Miaoqian Zhi St, 10:00 to 22:00.", maps: "NONRADICAL服饰 东山口" },
-        ] },
-        { t: "13:30", title: "To Beijing Road", go: [{ line: "6", text: "Dongshankou → Beijing Rd, 3 stops" }] },
+        { t: "11:00", end: "13:30", title: "Open: Roger + Helen", note: "To decide. Kody + Cindy don't land until 17:10." },
+        { t: "13:30", title: "To Beijing Road", go: [{ taxi: "Didi about 20 min from the hotel" }] },
         { t: "14:00", end: "15:15", meal: "Lunch", area: "on Beijing Road", food: [
           { name: "Taotaoju", zh: "陶陶居 北京路", what: "From your list. Dim sum, and the red thing Cindy likes. Yuehai Yangzhonghui, 168 Beijing Rd.", maps: "陶陶居 北京路" },
         ], also: ["taotaoju"] },
@@ -148,12 +137,13 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Wholesale day → Baiyun Mountain",
-      vibe: "Bags, clothes and haggling around Guangzhou Railway Station, then night views from the mountain.",
-      highlights: ["baiyunleather", "baima", "huimei", "baiyunmtn"],
+      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Wholesale day → Dongshankou",
+      vibe: "Bags, clothes and haggling around Guangzhou Railway Station, then Chinese brands in Dongshankou with all four of you.",
+      highlights: ["baiyunleather", "baima", "huimei", "dongshankou"],
       tips: [
         "apM, Baima and Huimei are all on Zhanqian Rd, walkable from each other.",
         "Bring cash and haggle. Skip the 1st floors.",
+        "Dongshankou runs late: KANO and NONRADICAL are open until 22:00.",
       ],
       schedule: [
         { t: "08:30", title: "Hotel breakfast", place: "hotel", note: "Included." },
@@ -162,13 +152,25 @@ window.TRIP.cities.guangzhou = {
         { t: "11:30", end: "12:30", meal: "Lunch", area: "around Guangzhou Railway Station" },
         { t: "12:30", end: "14:30", title: "apM + Baima", place: "baima", note: "Haggle at apM.", go: [{ taxi: "Didi about 10 min" }] },
         { t: "14:30", end: "16:00", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "On Zhanqian Rd, a few minutes away" }] },
-        { t: "16:00", end: "17:30", title: "Free time", note: "Coffee, rest, or more shopping around Zhanqian Rd before the mountain." },
-        { t: "18:00", end: "20:00", title: "Baiyun Mountain summit", place: "baiyunmtn", note: "You'll arrive around sunset, then the city lights come on.", go: [{ taxi: "Didi to the Yuntai Garden terminal, then the bus up" }] },
-        { t: "20:00", end: "21:30", meal: "Dinner", area: "on the way home", food: [
+        { t: "16:00", title: "To Dongshankou", go: [{ taxi: "Didi about 20 min from Zhanqian Rd" }] },
+        { t: "16:30", end: "19:30", title: "Dongshankou brand shopping", place: "dongshankou", foodLabel: "Chinese brands from your list", foodIcon: "🛍️", food: [
+          { name: "Mason Prince", zh: "Mason Prince", what: "Chinese brand.", maps: "Mason Prince 东山口" },
+          { name: "Old Order", zh: "Old Order", what: "Chinese brand.", maps: "Old Order 东山口" },
+          { name: "Beer Bro", zh: "Beer Bro", what: "Chinese brand.", maps: "Beer Bro 东山口" },
+          { name: "MoroMoro", zh: "MoroMoro", what: "Chinese brand.", maps: "MoroMoro 东山口" },
+          { name: "LostCtrl", zh: "LostCtrl", what: "Chinese brand.", maps: "LostCtrl 东山口" },
+          { name: "MEDM", zh: "MEDM", what: "Chinese brand.", maps: "MEDM 东山口" },
+          { name: "Puki Puki", zh: "Puki Puki", what: "Chinese brand.", maps: "Puki Puki 东山口" },
+          { name: "A Famous Club", zh: "A Famous Club", what: "Chinese brand.", maps: "A Famous Club 东山口" },
+          { name: "FPA Store", zh: "FPA", what: "Chinese brand.", maps: "FPA 东山口" },
+          { name: "KANO", zh: "KANO你好卡农 庙前西街38号", what: "Korean style women's wear, a popular photo spot with a big mirror out front. 38 Miaoqian West St, 10:00 to 22:00.", maps: "KANO你好卡农" },
+          { name: "NONRADICAL", zh: "NONRADICAL服饰 庙前直街53号", what: "Clothing, shoes and bags. 53 Miaoqian Zhi St, 10:00 to 22:00.", maps: "NONRADICAL服饰 东山口" },
+        ] },
+        { t: "19:30", end: "21:00", meal: "Dinner", area: "around Dongshankou", food: [
           { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串" },
           { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list.", maps: "费大厨辣椒炒肉" },
         ] },
-        { t: "21:30", title: "Home", place: "hotel" },
+        { t: "21:15", title: "Home", place: "hotel", go: [{ line: "1", text: "Dongshankou → Tiyu Xilu, 2 stops" }, { line: "3", text: "Tiyu Xilu → Kecun, 3 stops" }, { line: "8", text: "Kecun → Modiesha, 1 stop" }, { taxi: "Or Didi about 20 min" }] },
       ],
     },
     {
