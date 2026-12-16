@@ -159,11 +159,11 @@ window.TRIP.cities.shanghai = {
       ],
     },
     {
-      n: 3, date: "2026-12-27", label: "Sun Dec 27", title: "Jing'an → LV ship → Anfu + Wukang",
+      n: 3, date: "2026-12-27", label: "Sun Dec 27", title: "LV ship → Jing'an → Anfu + Wukang",
       vibe: "Slow start after INS, then the west side shopping day.",
-      highlights: ["zhuanzhuan", "jingan", "lvship", "roastery", "anfu", "wukang"],
+      highlights: ["lvship", "roastery", "jingan", "zhuanzhuan", "anfu", "wukang"],
       tips: [
-        "Super Zhuanzhuan, Jing'an Temple, the LV ship, the Roastery and Wujiang Road are all walkable from each other.",
+        "One direction all day: east to west along Nanjing West Rd (LV ship, Roastery, Wujiang Rd, Jing'an Temple, Zhuanzhuan), then south to Anfu and Wukang.",
         "Late start on purpose: it's the morning after INS.",
       ],
       schedule: [
@@ -171,15 +171,15 @@ window.TRIP.cities.shanghai = {
           { name: "Ding Xing Lu dan bing", zh: "定兴路蛋饼摊 定兴路6号", what: "From your list. Famous egg pancake stall at 6 Dingxing Rd, 05:30 to 13:00. About 15 min walk.", maps: "定兴路6号" },
           { name: "Shu Cai Ji", zh: "云南中路142号", what: "From your list. Hole in the wall at 142 to 146 Yunnan Middle Rd, from 06:30. 10 min walk.", maps: "云南中路142号" },
         ] },
-        { t: "11:00", title: "To Super Zhuanzhuan", go: [{ line: "2", text: "East Nanjing Rd → Jing'an Temple, 3 stops" }, { walk: "About 8 min west along Nanjing West Rd" }] },
-        { t: "11:15", end: "12:00", title: "Super Zhuanzhuan", place: "zhuanzhuan", note: "Big second hand flagship store on Nanjing West Rd." },
-        { t: "12:00", end: "12:30", title: "Jing'an Temple", note: "Golden Buddhist temple among the skyscrapers. Throw a coin at the wishing urn.", place: "jingan", go: [{ walk: "About 8 min back east" }] },
-        { t: "12:30", end: "13:15", title: "The Louis, LV ship", note: "Louis Vuitton's giant ship shaped store at Zhangyuan.", place: "lvship", go: [{ walk: "About 15 min east along Nanjing West Rd" }] },
-        { t: "13:15", end: "13:45", title: "Starbucks Reserve Roastery", note: "The huge Starbucks flagship roastery, near the LV ship.", place: "roastery", go: [{ walk: "About 10 min" }] },
-        { t: "13:45", end: "14:45", meal: "Lunch", area: "on Wujiang Road", food: [
+        { t: "11:00", title: "To the LV ship", go: [{ line: "2", text: "East Nanjing Rd → West Nanjing Rd, 2 stops" }, { walk: "A few minutes to Zhangyuan" }] },
+        { t: "11:15", end: "12:00", title: "The Louis, LV ship", note: "Louis Vuitton's giant ship shaped store at Zhangyuan.", place: "lvship" },
+        { t: "12:00", end: "12:30", title: "Starbucks Reserve Roastery", note: "The huge Starbucks flagship roastery, near the LV ship.", place: "roastery", go: [{ walk: "About 10 min" }] },
+        { t: "12:30", end: "13:30", meal: "Lunch", area: "on Wujiang Road", food: [
           { name: "Yang's Fried Dumplings", zh: "小杨生煎 吴江路", what: "From your list. The Wujiang Rd shop.", maps: "小杨生煎 吴江路" },
         ], also: ["wujiang"] },
-        { t: "14:45", title: "To Anfu Road", go: [{ line: "2", text: "West Nanjing Rd → Jing'an Temple, 1 stop" }, { line: "7", text: "Jing'an Temple → Changshu Rd, 1 stop" }] },
+        { t: "13:30", end: "14:00", title: "Jing'an Temple", note: "Golden Buddhist temple among the skyscrapers. Throw a coin at the wishing urn.", place: "jingan", go: [{ walk: "About 15 min west along Nanjing West Rd" }, { line: "2", text: "Or West Nanjing Rd → Jing'an Temple, 1 stop" }] },
+        { t: "14:00", end: "14:45", title: "Super Zhuanzhuan", place: "zhuanzhuan", note: "Big second hand flagship store on Nanjing West Rd.", go: [{ walk: "About 8 min further west" }] },
+        { t: "14:45", title: "To Anfu Road", go: [{ taxi: "Didi about 10 min south" }, { line: "7", text: "Or Jing'an Temple → Changshu Rd, 1 stop" }] },
         { t: "15:00", end: "16:45", title: "Anfu Road shopping", note: "Trendy shopping street: Harmay, cafes, local designer shops.", place: "anfu", foodLabel: "Shops from your list", foodIcon: "🛍️", food: [
           { name: "Harmay", zh: "话梅 安福路", what: "Skincare and perfume, the Anfu Rd flagship.", maps: "话梅 安福路" },
           { name: "Haus Nowhere", zh: "HAUS NOWHERE", what: "Sunglasses (Gentle Monster's concept store).", maps: "HAUS NOWHERE 上海" },
