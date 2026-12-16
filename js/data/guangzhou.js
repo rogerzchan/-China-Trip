@@ -46,13 +46,13 @@ window.TRIP.cities.guangzhou = {
   cut: [
     { name: "Shenzhen", why: "Not going. The day trip to Yingxi Fenglin takes that day" },
     { name: "Canton Tower bubble tram + Huacheng Square", why: "Taken out (Helen's notes). You still see the tower from Party Pier" },
-    { name: "Baiyun Mountain summit", why: "Taken out. Sun Jan 3 evening is Dongshankou shopping instead, so Kody + Cindy can come" },
+    { name: "Baiyun Mountain summit", why: "Taken out. Sun Jan 3 is Dongshankou and Beijing Road with all four of you instead" },
     { name: "Sunac Snow Park", why: "From your first list. It's far out in Huadu, so it's off the plan unless you want it" },
   ],
 
   decide: [
-    "Fri Jan 1, 11:00 to 13:30: what Roger + Helen do before Kody + Cindy land",
-    "Yongqingfang + Lychee Bay (from your list): they were on Dec 31. Where should they go now?",
+    "Fri Jan 1, 11:00 to 18:00: what Roger + Helen do before Kody + Cindy land. Yongqingfang + Lychee Bay (from your list) would fit here",
+    "Sat Jan 2 dinner after the day trip: Party Pier (also Mon night), or somewhere else near the hotel?",
     "Jan 4 night: The Protons ends Jan 4. Is that the 24 hour spa night? Which spa?",
     "Address still needed: the DJI store",
   ],
@@ -63,7 +63,7 @@ window.TRIP.cities.guangzhou = {
     lychee: { name: "Lychee Bay", zh: "荔枝湾涌", emoji: "🛶", blurb: "Canal next to Yongqingfang, pretty at night.", maps: "荔枝湾涌", ll: [23.1235, 113.232] },
     partypier: { name: "Party Pier", zh: "珠江琶醍", emoji: "🍻", blurb: "Riverside strip of bars, restaurants and markets with Canton Tower views. Free, open all day. Right by your hotel.", maps: "珠江琶醍", ll: [23.11043, 113.33423] },
     dongshankou: { name: "Dongshankou", zh: "东山口", emoji: "🛍️", blurb: "Shopping street of old villas turned into Chinese brand stores and cafes.", maps: "东山口 广州", ll: [23.12709, 113.29109] },
-    taotaoju: { name: "Taotaoju dim sum", zh: "陶陶居 北京路", emoji: "🥟", blurb: "Classic dim sum, with the red thing Cindy likes. Yuehai Yangzhonghui, 168 Beijing Rd.", maps: "陶陶居 北京路", address: "广州市越秀区北京路168号 越海仰忠汇", ll: [23.1265, 113.2686] },
+    taotaoju: { name: "Taotaoju dim sum", zh: "陶陶居 北京路", emoji: "🥟", blurb: "Classic dim sum, with the red thing Cindy likes. 7th floor of Beijing Road Tianhe City (the old Yuehai Yangzhonghui), 168 Beijing Rd. Dinner sitting about 17:00 to 21:30. Phone 020 8370 0622.", maps: "陶陶居 北京路", address: "广州市越秀区北京路168号 北京路天河城7楼", ll: [23.1265, 113.2686] },
     beijingrd: { name: "Beijing Road", zh: "北京路步行街", emoji: "🛍️", blurb: "The Times Square of Guangzhou. Best after 15:00.", maps: "北京路步行街", ll: [23.1253, 113.2685] },
     gaodi: { name: "Gaodi Street", zh: "高第街", emoji: "👟", blurb: "Old street known for shoes, right off Beijing Road.", maps: "高第街", ll: [23.12134, 113.26156] },
     dafo: { name: "Dafo Temple at night", zh: "大佛寺", emoji: "🛕", blurb: "1000 year old temple that looks like the bathhouse from Spirited Away when it's lit up at night. Free.", maps: "大佛寺 广州", ll: [23.12493, 113.26265] },
@@ -85,28 +85,23 @@ window.TRIP.cities.guangzhou = {
 
   days: [
     {
-      n: 1, date: "2027-01-01", label: "Fri Jan 1", title: "Beijing Rd → river at night",
-      vibe: "New Year's Day: slow start, dim sum, Beijing Road, the Spirited Away temple and the river cruise.",
-      highlights: ["taotaoju", "beijingrd", "gaodi", "dafo", "cruise"],
+      n: 1, date: "2027-01-01", label: "Fri Jan 1", title: "Dinner together → river cruise",
+      vibe: "New Year's Day: Roger + Helen have the day, then all four for dinner and the river cruise.",
+      highlights: ["cruise"],
       tips: [
-        "Beijing Road is best after 15:00.",
-        "Kody + Cindy land at 17:10 and meet everyone for dinner around 19:00.",
+        "Kody + Cindy land at 17:10 and drop their bags at The Protons around 18:00.",
+        "Taotaoju and Beijing Road are on Sun Jan 3, so Kody + Cindy are there for the dim sum.",
       ],
       schedule: [
         { t: "Morning", title: "Roger + Helen to Guangzhou", note: "From Foshan. Kody + Cindy land later, at 17:10." },
         { t: "10:30", title: "Drop bags at The Protons", place: "hotel", note: "Check in properly tonight." },
-        { t: "11:00", end: "13:30", title: "Open: Roger + Helen", note: "To decide. Kody + Cindy don't land until 17:10." },
-        { t: "13:30", title: "To Beijing Road", go: [{ taxi: "Didi about 20 min from the hotel" }] },
-        { t: "14:00", end: "15:15", meal: "Lunch", area: "on Beijing Road", food: [
-          { name: "Taotaoju", zh: "陶陶居 北京路", what: "From your list. Dim sum, and the red thing Cindy likes. Yuehai Yangzhonghui, 168 Beijing Rd.", maps: "陶陶居 北京路" },
-        ], also: ["taotaoju"] },
-        { t: "15:15", end: "18:45", title: "Beijing Road + Gaodi Street", place: "beijingrd", also: ["gaodi"], note: "Gaodi Street for shoes. Take your time: Kody + Cindy join for dinner." },
-        { t: "17:10", title: "Kody + Cindy land at Baiyun from Fuzhou", place: "can", note: "Didi to The Protons to drop bags (about 50 min), then Didi to Beijing Road (about 20 min). Should get there around 19:00." },
-        { t: "19:00", end: "20:15", meal: "Dinner together", area: "near Beijing Road", food: [
+        { t: "11:00", end: "18:00", title: "Open: Roger + Helen", note: "To decide. Yongqingfang + Lychee Bay would fit here. Kody + Cindy don't land until 17:10." },
+        { t: "17:10", title: "Kody + Cindy land at Baiyun from Fuzhou", place: "can", note: "Didi to The Protons to drop bags, about 50 min. Should be there around 18:00." },
+        { t: "18:30", title: "Everyone to dinner", go: [{ taxi: "Didi about 20 min from the hotel" }] },
+        { t: "19:00", end: "20:30", meal: "Dinner together", area: "near Beijing Road", food: [
           { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list. Hunan chain famous for chili fried pork.", maps: "费大厨辣椒炒肉 北京路" },
           { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串 北京路" },
         ] },
-        { t: "20:15", end: "20:45", title: "Dafo Temple at night", place: "dafo", go: [{ walk: "5 min from Beijing Road" }] },
         { t: "21:00", end: "22:00", title: "Pearl River night cruise", place: "cruise", note: "Check the last sailing time when you book. If it's gone, walk the riverfront instead.", go: [{ walk: "About 10 min to Tianzi Pier" }] },
         { t: "22:15", title: "Home, check in", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
       ],
@@ -132,28 +127,29 @@ window.TRIP.cities.guangzhou = {
         { t: "15:00", end: "17:15", title: "Free time and sunset", note: "Coffee, photos, or ride back to a favourite spot." },
         { t: "17:15", title: "Didi back to Yingde West" },
         { t: "18:30", title: "Train back", go: [{ line: "T", text: "英德西 → 广州南" }] },
-        { t: "19:15", title: "Didi to Party Pier for dinner", place: "partypier", go: [{ taxi: "About 35 min" }] },
-        { t: "21:00", title: "Home", place: "hotel", go: [{ walk: "Short walk or Didi" }] },
+        { t: "19:15", title: "Didi back towards the hotel", go: [{ taxi: "About 35 min" }] },
+        { t: "20:00", end: "21:15", meal: "Dinner", area: "near the hotel", food: [
+          { name: "Party Pier restaurants", zh: "珠江琶醍", what: "Closest and easiest after a long day. It's also Mon night's dinner, so swap this if you don't want it twice.", maps: "珠江琶醍" },
+        ] },
+        { t: "21:15", title: "Home", place: "hotel", go: [{ walk: "Short walk or Didi" }] },
       ],
     },
     {
-      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Wholesale day → Dongshankou",
-      vibe: "Bags, clothes and haggling around Guangzhou Railway Station, then Chinese brands in Dongshankou with all four of you.",
-      highlights: ["baiyunleather", "baima", "huimei", "dongshankou"],
+      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Taotaoju → Dongshankou → wholesale → Beijing Rd",
+      vibe: "Dim sum for breakfast with all four of you, Chinese brands in Dongshankou, the wholesale malls by Guangzhou Railway Station, then Beijing Road at night.",
+      highlights: ["taotaoju", "dongshankou", "baiyunleather", "baima", "huimei", "beijingrd", "gaodi", "dafo"],
       tips: [
-        "apM, Baima and Huimei are all on Zhanqian Rd, walkable from each other.",
+        "Skip the hotel breakfast today: Taotaoju is breakfast. Sunday morning dim sum is busy, so get there before it opens and take a number.",
+        "The wholesale malls close around 18:00 (Baiyun Leather and Baima 18:00, apM about 19:00), so they go in the afternoon and Beijing Road goes last.",
         "Bring cash and haggle. Skip the 1st floors.",
-        "Dongshankou runs late: KANO and NONRADICAL are open until 22:00.",
       ],
       schedule: [
-        { t: "08:30", title: "Hotel breakfast", place: "hotel", note: "Included." },
-        { t: "09:30", title: "To Baiyun Leather Mall", go: [{ taxi: "Didi about 30 min" }] },
-        { t: "10:00", end: "11:30", title: "Baiyun Leather Mall", place: "baiyunleather", note: "2nd and 3rd floors. Ask about the back rooms." },
-        { t: "11:30", end: "12:30", meal: "Lunch", area: "around Guangzhou Railway Station" },
-        { t: "12:30", end: "14:30", title: "apM + Baima", place: "baima", note: "Haggle at apM.", go: [{ taxi: "Didi about 10 min" }] },
-        { t: "14:30", end: "16:00", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "On Zhanqian Rd, a few minutes away" }] },
-        { t: "16:00", title: "To Dongshankou", go: [{ taxi: "Didi about 20 min from Zhanqian Rd" }] },
-        { t: "16:30", end: "19:30", title: "Dongshankou brand shopping", place: "dongshankou", foodLabel: "Chinese brands from your list", foodIcon: "🛍️", food: [
+        { t: "08:15", title: "To Taotaoju", go: [{ taxi: "Didi about 20 min from the hotel" }] },
+        { t: "08:45", end: "10:15", meal: "Breakfast together", area: "on Beijing Road", food: [
+          { name: "Taotaoju", zh: "陶陶居 北京路", what: "From your list. Morning dim sum with all four of you, and the red thing Cindy likes. 7F, Beijing Road Tianhe City, 168 Beijing Rd. Opens 08:00 or 09:00 (sources differ).", maps: "陶陶居 北京路" },
+        ], also: ["taotaoju"] },
+        { t: "10:15", title: "To Dongshankou", go: [{ line: "6", text: "Beijing Lu → Dongshankou, 2 stops" }, { taxi: "Or Didi about 10 min" }] },
+        { t: "10:30", end: "13:00", title: "Dongshankou brand shopping", place: "dongshankou", note: "Some shops only open around 10:30 or 11:00, so start with KANO (opens 10:00).", foodLabel: "Chinese brands from your list", foodIcon: "🛍️", food: [
           { name: "Mason Prince", zh: "Mason Prince", what: "Chinese brand.", maps: "Mason Prince 东山口" },
           { name: "Old Order", zh: "Old Order", what: "Chinese brand.", maps: "Old Order 东山口" },
           { name: "Beer Bro", zh: "Beer Bro", what: "Chinese brand.", maps: "Beer Bro 东山口" },
@@ -166,11 +162,19 @@ window.TRIP.cities.guangzhou = {
           { name: "KANO", zh: "KANO你好卡农 庙前西街38号", what: "Korean style women's wear, a popular photo spot with a big mirror out front. 38 Miaoqian West St, 10:00 to 22:00.", maps: "KANO你好卡农" },
           { name: "NONRADICAL", zh: "NONRADICAL服饰 庙前直街53号", what: "Clothing, shoes and bags. 53 Miaoqian Zhi St, 10:00 to 22:00.", maps: "NONRADICAL服饰 东山口" },
         ] },
-        { t: "19:30", end: "21:00", meal: "Dinner", area: "around Dongshankou", food: [
-          { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串" },
-          { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list.", maps: "费大厨辣椒炒肉" },
+        { t: "13:00", end: "13:45", meal: "Light lunch", area: "around Dongshankou", note: "Keep it small after the dim sum." },
+        { t: "13:45", title: "To Baiyun Leather Mall", go: [{ taxi: "Didi about 20 min" }] },
+        { t: "14:00", end: "15:15", title: "Baiyun Leather Mall", place: "baiyunleather", note: "2nd and 3rd floors. Ask about the back rooms. Closes around 18:00." },
+        { t: "15:15", end: "16:30", title: "apM + Baima", place: "baima", note: "Haggle at apM. Baima closes 18:00, apM about 19:00.", go: [{ taxi: "Didi about 10 min" }] },
+        { t: "16:30", end: "17:30", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "On Zhanqian Rd, a few minutes away" }] },
+        { t: "17:30", title: "To Beijing Road", go: [{ taxi: "Didi about 20 min from Zhanqian Rd" }] },
+        { t: "18:00", end: "19:15", title: "Beijing Road + Gaodi Street", place: "beijingrd", also: ["gaodi"], note: "Gaodi Street for shoes." },
+        { t: "19:15", end: "20:30", meal: "Dinner", area: "around Beijing Road", food: [
+          { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list.", maps: "很久以前羊肉串 北京路" },
+          { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list. If you didn't have it on Fri.", maps: "费大厨辣椒炒肉 北京路" },
         ] },
-        { t: "21:15", title: "Home", place: "hotel", go: [{ line: "1", text: "Dongshankou → Tiyu Xilu, 2 stops" }, { line: "3", text: "Tiyu Xilu → Kecun, 3 stops" }, { line: "8", text: "Kecun → Modiesha, 1 stop" }, { taxi: "Or Didi about 20 min" }] },
+        { t: "20:30", end: "21:00", title: "Dafo Temple at night", place: "dafo", go: [{ walk: "5 min from Beijing Road" }] },
+        { t: "21:15", title: "Home", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
       ],
     },
     {

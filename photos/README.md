@@ -17,7 +17,7 @@ Example: `photos/taiwan/elephant-1.jpg`, `photos/taiwan/elephant-2.jpg`
 | 1 | Zhongshan + Chifeng Street | `taiwan/chifeng-1.jpg` |
 | 1 | Ningxia Night Market | `taiwan/ningxia-1.jpg` |
 | 1 | Taoyuan Airport T2 | `taiwan/airport-1.jpg` |
-| 1 | Hotel Cloud Zhongshan | `taiwan/hotel-1.jpg` |
+| 1 | MAYERINN | `taiwan/hotel-1.jpg` |
 | 2 | Ximending | `taiwan/ximending-1.jpg` |
 | 2 | Songshan Cultural & Creative Park | `taiwan/songshan-1.jpg` |
 | 2 | Taipei 101 + Xinyi | `taiwan/taipei101-1.jpg` |
