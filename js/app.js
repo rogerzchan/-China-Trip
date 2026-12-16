@@ -64,6 +64,7 @@
     renderNav(r.city);
     closeSheet(true);
     if (!r.city) return renderHome();
+    if (r.city === "checklist") return renderChecklist();
     const city = T.cities[r.city];
     if (!city) return renderPlanning(r.city);
     if (r.day === "info") return renderCity(city, "info");
@@ -86,7 +87,8 @@
         const ready = !!T.cities[c.id];
         return `<a class="cityPill${c.id === active ? " active" : ""}${ready ? "" : " soon"}" href="#/${c.id}">${c.emoji} ${esc(c.name.split(" ")[0])}</a>`;
       })
-      .join("");
+      .join("") +
+      (T.checklist ? `<a class="cityPill${active === "checklist" ? " active" : ""}" href="#/checklist">✅ Checklist</a>` : "");
     const act = nav.querySelector(".active");
     if (act) act.scrollIntoView({ inline: "center", block: "nearest" });
   }
@@ -122,6 +124,8 @@
           .join("")}
       </div>
 
+      ${T.checklist ? `<a class="card ckLink" href="#/checklist">✅ <b>Packing + prep checklist</b> <span class="muted">→</span></a>` : ""}
+
       <h2 class="section-h">Flights</h2>
       <div class="card list">
         ${T.flights
@@ -139,6 +143,55 @@
         ${T.gaps.map((g) => `<div class="listRow"><div class="listMain">⚠️ ${esc(g)}</div></div>`).join("")}
       </div>
       <div class="footer-space"></div>`;
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- packing checklist ----------
+  const packKey = (id) => `trip:pack:${id}`;
+  function renderChecklist() {
+    document.documentElement.style.setProperty("--accent", "#d9483b");
+    document.documentElement.style.setProperty("--accent-soft", "#fbe9e6");
+    const all = T.checklist.flatMap((g) => g.items);
+    const done = all.filter((it) => localStorage.getItem(packKey(it.id)) === "1").length;
+    app.innerHTML = `
+      <section class="dayHead">
+        <div class="dayKicker">Before you fly · Dec 20</div>
+        <h1>Checklist</h1>
+        <p class="muted">Built from everything on the plan. Ticks save on this phone only, so everyone keeps their own.</p>
+        <div class="ckProgress"><div class="ckBar" style="width:${all.length ? Math.round((done / all.length) * 100) : 0}%"></div></div>
+        <p class="small muted" id="ckCount">${done} of ${all.length} done</p>
+      </section>
+      ${T.checklist.map((g) => `
+        <h2 class="section-h">${g.icon} ${esc(g.title)}</h2>
+        <div class="card list">
+          ${g.items.map((it) => {
+            const on = localStorage.getItem(packKey(it.id)) === "1";
+            return `<button class="ckRow${on ? " done" : ""}" data-pack="${esc(it.id)}">
+              <span class="check">${on ? "✓" : ""}</span>
+              <span class="ckText"><span class="ckTitle">${esc(it.text)}</span>${it.note ? `<span class="small muted ckNote">${esc(it.note)}</span>` : ""}</span>
+            </button>`;
+          }).join("")}
+        </div>`).join("")}
+      <p style="text-align:center;margin-top:22px"><button class="act" id="resetPack">Clear all ticks</button></p>
+      <div class="footer-space"></div>`;
+    app.onclick = (e) => {
+      const row = e.target.closest("[data-pack]");
+      if (row) {
+        const k = packKey(row.dataset.pack);
+        const next = localStorage.getItem(k) !== "1";
+        next ? localStorage.setItem(k, "1") : localStorage.removeItem(k);
+        row.classList.toggle("done", next);
+        row.querySelector(".check").textContent = next ? "✓" : "";
+        const n = all.filter((it) => localStorage.getItem(packKey(it.id)) === "1").length;
+        $("#ckCount").textContent = `${n} of ${all.length} done`;
+        $(".ckBar").style.width = `${Math.round((n / all.length) * 100)}%`;
+        return;
+      }
+      if (e.target.id === "resetPack" && confirm("Clear all ticks on this phone?")) {
+        all.forEach((it) => localStorage.removeItem(packKey(it.id)));
+        renderChecklist();
+      }
+    };
     window.scrollTo(0, 0);
   }
 
