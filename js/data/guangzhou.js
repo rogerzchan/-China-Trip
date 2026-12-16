@@ -1,4 +1,4 @@
-// Guangzhou: Fri Jan 1 to Tue Jan 5, 2027. No Shenzhen. Day trip to Yingxi Fenglin on Jan 2.
+// Guangzhou: Fri Jan 1 to Tue Jan 5, 2027. No Shenzhen. Day trip to Yingxi Fenglin on Jan 4.
 window.TRIP = window.TRIP || { cities: {} };
 
 window.TRIP.cities.guangzhou = {
@@ -90,7 +90,7 @@ window.TRIP.cities.guangzhou = {
       highlights: ["dafo", "cruise"],
       tips: [
         "Kody + Cindy land at 17:10 and drop their bags at The Protons around 18:00.",
-        "Taotaoju is Sun Jan 3 breakfast and Beijing Road shopping is Mon Jan 4, so all four of you get both.",
+        "Taotaoju is Sun Jan 3 breakfast and Beijing Road is Sat Jan 2 night, so all four of you get both.",
       ],
       schedule: [
         { t: "Morning", title: "Roger + Helen to Guangzhou", note: "From Foshan. Kody + Cindy land later, at 17:10." },
@@ -108,31 +108,30 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 2, date: "2027-01-02", label: "Sat Jan 2", title: "Day trip: Yingxi Fenglin",
-      plan: { title: "Yingxi Fenglin day trip plan", pdf: "docs/yingxi-day-trip.pdf", pages: [1, 2, 3, 4, 5, 6, 7].map((n) => `docs/yingxi/page-${n}.jpg`) },
-      vibe: "The karst peaks and scooter loop from the video. Out at 8:00, back around 20:00.",
-      highlights: ["yingxi", "gzsouth", "partypier"],
+      n: 2, date: "2027-01-02", label: "Sat Jan 2", title: "Kinbo + Huimei + apM → Beijing Rd",
+      vibe: "A long day at the wholesale malls around Guangzhou Railway Station, back to the room to drop the shopping, then dinner and Beijing Road at night.",
+      highlights: ["kimbo", "huimei", "baima", "beijingrd", "gaodi"],
       tips: [
-        "Book both trains ahead (Guangzhou South ↔ Yingde West). Both tickets should say 广州南.",
-        "Get the morning Didi driver's WeChat and book them for the 17:15 pickup.",
+        "West to east: Kinbo on Zhanxi Rd, then Huimei and apM on Zhanqian Rd, all walkable. apM goes last because it closes latest (about 19:00).",
+        "Kinbo and Baima close around 18:00. Bring cash, haggle, skip the 1st floors.",
+        "You still have the room, so the shopping goes upstairs before dinner. Pack it properly over the next two nights.",
       ],
       schedule: [
-        { t: "07:30", title: "Quick hotel breakfast", place: "hotel", note: "Included." },
-        { t: "08:00", title: "Didi to Guangzhou South", place: "gzsouth", go: [{ taxi: "About 35 min, roughly ¥60 to 80" }], link: { label: "📄 Open the day trip plan", href: "#/guangzhou/2/plan" } },
-        { t: "09:00", title: "Train to Yingde West", go: [{ line: "T", text: "广州南 → 英德西, 30 to 40 min" }] },
-        { t: "09:45", title: "Didi to the loop start", note: "英德芸居度假酒店, 40 to 50 min. Book it while still on the train." },
-        { t: "10:45", end: "14:00", title: "Scooter loop through the peaks", place: "yingxi", note: "Rent scooters at the hotel door, turn right. Every stop is in the PDF.", link: { label: "📄 Loop map + stops", href: "#/guangzhou/2/plan?page=3" } },
-        { t: "14:00", end: "15:00", meal: "Lunch", area: "at the loop start", food: [
-          { name: "Bao Ma Chicken Pot", zh: "宝妈鸡煲", what: "From the video. Near the hotel where the loop ends.", maps: "宝妈鸡煲 英德" },
+        { t: "08:15", title: "Hotel breakfast", place: "hotel", note: "Included. Late night yesterday, so no earlier than this." },
+        { t: "09:15", title: "To Kinbo", go: [{ taxi: "Didi about 35 min" }] },
+        { t: "09:50", end: "12:30", title: "Kinbo Fashion City", place: "kimbo", also: ["kairongdu"], note: "Opens around 09:30. Streetwear, shoes, jewelry, sunglasses. Start at B1, Gate 2 for sunglasses. Kairongdu next door is mostly women's clothing like apM: only pop in if Helen or Cindy want it." },
+        { t: "12:30", end: "13:15", meal: "Lunch", area: "around Guangzhou Railway Station" },
+        { t: "13:15", end: "15:30", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "About 10 min across the station square to Zhanqian Rd" }] },
+        { t: "15:30", end: "18:00", title: "apM", place: "baima", note: "Haggle. Baima is next door if you want a look (closes 18:00). apM stays open until about 19:00 if you need longer.", go: [{ walk: "A few minutes along Zhanqian Rd" }] },
+        { t: "18:00", title: "Back to the hotel", go: [{ taxi: "Didi about 35 min" }] },
+        { t: "18:35", end: "18:50", title: "Drop the shopping in the room", place: "hotel", note: "Quick freshen up." },
+        { t: "18:50", title: "To Beijing Road", go: [{ taxi: "Didi about 20 min" }] },
+        { t: "19:15", end: "20:30", meal: "Dinner", area: "around Beijing Road", food: [
+          { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list. Whichever you didn't have on Fri.", maps: "很久以前羊肉串 北京路" },
+          { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list.", maps: "费大厨辣椒炒肉 北京路" },
         ] },
-        { t: "15:00", end: "17:15", title: "Free time and sunset", note: "Coffee, photos, or ride back to a favourite spot." },
-        { t: "17:15", title: "Didi back to Yingde West" },
-        { t: "18:30", title: "Train back", go: [{ line: "T", text: "英德西 → 广州南" }] },
-        { t: "19:15", title: "Didi to Party Pier", go: [{ taxi: "About 35 min" }] },
-        { t: "20:00", end: "21:15", meal: "Dinner", area: "at Party Pier", food: [
-          { name: "Party Pier restaurants", zh: "珠江琶醍", what: "Lots of riverside restaurants and bars, a short walk from the hotel. Easiest after a long day, and the only Party Pier night now.", maps: "珠江琶醍" },
-        ] },
-        { t: "21:15", end: "22:00", title: "Party Pier at night", place: "partypier", note: "Canton Tower is lit up across the water. Walk home after." },
+        { t: "20:30", end: "21:40", title: "Beijing Road + Gaodi Street at night", place: "beijingrd", also: ["gaodi"], note: "Gaodi Street for shoes. Shops start closing around 22:00, so go for what you want first." },
+        { t: "21:45", title: "Home", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
       ],
     },
     {
@@ -174,33 +173,35 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 4, date: "2027-01-04", label: "Mon Jan 4", title: "Kinbo + Huimei + apM → Beijing Rd → spa",
-      vibe: "A long day at the wholesale malls around Guangzhou Railway Station, a stop at the hotel to drop the shopping, then Beijing Road at night and the 24 hour spa.",
-      highlights: ["kimbo", "huimei", "baima", "beijingrd", "gaodi"],
+      n: 4, date: "2027-01-04", label: "Mon Jan 4", title: "Check out → Yingxi Fenglin → Party Pier → spa",
+      plan: { title: "Yingxi Fenglin day trip plan", pdf: "docs/yingxi-day-trip.pdf", pages: [1, 2, 3, 4, 5, 6, 7].map((n) => `docs/yingxi/page-${n}.jpg`) },
+      vibe: "Check out and leave the bags, then the karst peaks and scooter loop from the video. Back around 20:00 for Party Pier, the bags and the 24 hour spa.",
+      highlights: ["yingxi", "gzsouth", "partypier"],
       tips: [
-        "Check out by 12:00 and leave the bags with the front desk.",
-        "West to east: Kinbo on Zhanxi Rd, then Huimei and apM on Zhanqian Rd, all walkable. apM goes last because it closes latest (about 19:00).",
-        "Kinbo and Baima close around 18:00. Bring cash, haggle, skip the 1st floors.",
-        "You've checked out, so the shopping goes to the front desk with your suitcases at 18:30. Pack it all properly when you pick everything up at 22:00.",
+        "Book both trains ahead (Guangzhou South ↔ Yingde West) for Mon Jan 4. Both tickets should say 广州南. Get ones you can change, in case of rain.",
+        "Weather: check the forecast around Dec 29. If Jan 4 looks rainy and Jan 2 looks dry, swap this day with Sat Jan 2.",
+        "Check out before you leave at 08:00 and leave the bags at the front desk. Nothing to carry today.",
+        "Get the morning Didi driver's WeChat and book them for the 17:15 pickup.",
       ],
       schedule: [
-        { t: "08:15", title: "Hotel breakfast", place: "hotel", note: "Included." },
-        { t: "09:00", title: "Check out, leave bags at the front desk", place: "hotel" },
-        { t: "09:15", title: "To Kinbo", go: [{ taxi: "Didi about 35 min" }] },
-        { t: "09:50", end: "12:30", title: "Kinbo Fashion City", place: "kimbo", also: ["kairongdu"], note: "Opens around 09:30. Streetwear, shoes, jewelry, sunglasses. Start at B1, Gate 2 for sunglasses. Kairongdu next door is mostly women's clothing like apM: only pop in if Helen or Cindy want it." },
-        { t: "12:30", end: "13:15", meal: "Lunch", area: "around Guangzhou Railway Station" },
-        { t: "13:15", end: "15:30", title: "Huimei, 地一大道", place: "huimei", note: "Head for the 4th floor.", go: [{ walk: "About 10 min across the station square to Zhanqian Rd" }] },
-        { t: "15:30", end: "18:00", title: "apM", place: "baima", note: "Haggle. Baima is next door if you want a look (closes 18:00). apM stays open until about 19:00 if you need longer.", go: [{ walk: "A few minutes along Zhanqian Rd" }] },
-        { t: "18:00", title: "Back to the hotel", go: [{ taxi: "Didi about 35 min" }] },
-        { t: "18:35", end: "18:50", title: "Leave the shopping at the front desk", place: "hotel", note: "With your suitcases." },
-        { t: "18:50", title: "To Beijing Road", go: [{ taxi: "Didi about 20 min" }] },
-        { t: "19:15", end: "20:30", meal: "Dinner", area: "around Beijing Road", food: [
-          { name: "Hen Jiu Yi Qian skewers", zh: "很久以前羊肉串", what: "From your list. Whichever you didn't have on Fri.", maps: "很久以前羊肉串 北京路" },
-          { name: "Fei Da Chu", zh: "费大厨辣椒炒肉", what: "From your list.", maps: "费大厨辣椒炒肉 北京路" },
+        { t: "07:15", title: "Quick hotel breakfast", place: "hotel", note: "Included." },
+        { t: "07:45", title: "Check out, leave bags at the front desk", place: "hotel" },
+        { t: "08:00", title: "Didi to Guangzhou South", place: "gzsouth", go: [{ taxi: "About 35 min, roughly ¥60 to 80" }], link: { label: "📄 Open the day trip plan", href: "#/guangzhou/4/plan" } },
+        { t: "09:00", title: "Train to Yingde West", go: [{ line: "T", text: "广州南 → 英德西, 30 to 40 min" }] },
+        { t: "09:45", title: "Didi to the loop start", note: "英德芸居度假酒店, 40 to 50 min. Book it while still on the train." },
+        { t: "10:45", end: "14:00", title: "Scooter loop through the peaks", place: "yingxi", note: "Rent scooters at the hotel door, turn right. Every stop is in the PDF.", link: { label: "📄 Loop map + stops", href: "#/guangzhou/4/plan?page=3" } },
+        { t: "14:00", end: "15:00", meal: "Lunch", area: "at the loop start", food: [
+          { name: "Bao Ma Chicken Pot", zh: "宝妈鸡煲", what: "From the video. Near the hotel where the loop ends.", maps: "宝妈鸡煲 英德" },
         ] },
-        { t: "20:30", end: "21:40", title: "Beijing Road + Gaodi Street at night", place: "beijingrd", also: ["gaodi"], note: "Gaodi Street for shoes. Shops start closing around 22:00, so go for what you want first." },
-        { t: "21:40", title: "Back to the hotel for everything", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
-        { t: "22:15", title: "Then the 24 hour spa", note: "Which spa is still to decide." },
+        { t: "15:00", end: "17:15", title: "Free time and sunset", note: "Coffee, photos, or ride back to a favourite spot." },
+        { t: "17:15", title: "Didi back to Yingde West" },
+        { t: "18:30", title: "Train back", go: [{ line: "T", text: "英德西 → 广州南" }] },
+        { t: "19:15", title: "Didi to Party Pier", go: [{ taxi: "About 35 min" }] },
+        { t: "20:00", end: "21:15", meal: "Dinner", area: "at Party Pier", food: [
+          { name: "Party Pier restaurants", zh: "珠江琶醍", what: "Lots of riverside restaurants and bars, a short walk from the hotel. Easiest after a long day, and the only Party Pier night now.", maps: "珠江琶醍" },
+        ] },
+        { t: "21:15", end: "21:45", title: "Party Pier at night", place: "partypier", note: "Canton Tower is lit up across the water." },
+        { t: "22:00", title: "Pick up the bags, then the 24 hour spa", place: "hotel", note: "Which spa is still to decide.", go: [{ walk: "Short walk or Didi to the hotel" }] },
       ],
     },
     {

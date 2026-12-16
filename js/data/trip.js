@@ -9,7 +9,7 @@ window.TRIP.route = [
   { id: "taiwan", name: "Taiwan", zh: "台灣", emoji: "🏮", dates: "Dec 22 to 25", who: "Everyone", stay: "MAYERINN, Taipei Main" },
   { id: "shanghai", name: "Shanghai", zh: "上海", emoji: "🌃", dates: "Dec 25 to 29", who: "Everyone", stay: "Century Asia Island Hotel" },
   { id: "foshan", name: "Family time", zh: "佛山 · 福州", emoji: "👵", dates: "Dec 29 to 31", who: "Roger + Helen in Foshan, Kody + Cindy in Fuzhou", stay: "Family organizes" },
-  { id: "guangzhou", name: "Guangzhou", zh: "广州", emoji: "🗼", dates: "Jan 1 to 5", who: "Everyone. Day trip to Yingxi Fenglin on Jan 2", stay: "The Protons Guangzhou (Jan 1 to 4)" },
+  { id: "guangzhou", name: "Guangzhou", zh: "广州", emoji: "🗼", dates: "Jan 1 to 5", who: "Everyone. Day trip to Yingxi Fenglin on Jan 4", stay: "The Protons Guangzhou (Jan 1 to 4)" },
 ];
 
 window.TRIP.flights = [
