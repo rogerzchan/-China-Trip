@@ -76,7 +76,8 @@ window.TRIP.checklist = [
       { id: "fuzhou", text: "Kody + Cindy: Shanghai to Fuzhou, Dec 29" },
       { id: "cruise", text: "Pearl River night cruise, Jan 1", note: "It's a public holiday, so it'll be busy." },
       { id: "trains", text: "Yingde trains for Mon Jan 4", note: "Guangzhou South ↔ Yingde West. Get changeable tickets in case of rain." },
-      { id: "spa24", text: "24 hour spa for Jan 4 night", note: "Still to decide which one." },
+      { id: "sis", text: "SiS couple shoot, Jan 1 morning", note: "Confirmed. Send them the style and time, and get the address." },
+      { id: "spa24", text: "24 hour spa for Jan 4 night", note: "Pick from the Guangzhou Jan 4 dropdown, then call about sleeping over and big suitcases." },
     ],
   },
 ];

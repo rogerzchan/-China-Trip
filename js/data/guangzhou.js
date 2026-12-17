@@ -46,15 +46,19 @@ window.TRIP.cities.guangzhou = {
   cut: [
     { name: "Shenzhen", why: "Not going. The day trip to Yingxi Fenglin takes that day" },
     { name: "Canton Tower bubble tram + Huacheng Square", why: "Taken out (Helen's notes). You still see the tower from Party Pier" },
-    { name: "Baiyun Mountain summit", why: "Taken out. Sun Jan 3 is Taotaoju and Dongshankou with all four of you instead" },
+    { name: "Baiyun Mountain summit", why: "Taken out. Sun Jan 3 is dim sum and Dongshankou with all four of you instead" },
+    { name: "Taotaoju", why: "Taken out: reviews say it's overrated with long queues. Better rated dim sum is in the Sun Jan 3 breakfast dropdown. It has branches everywhere if Cindy wants the red thing" },
+    { name: "YOMA Space 24 hour spa", why: "Taken out: reviews say it's overpriced (about ¥599 to ¥799 before the buffet and massages). Cheaper spas are in the Mon Jan 4 dropdown" },
+    { name: "Yongqingfang + Lychee Bay", why: "From your list. Fri Jan 1 is now the SiS shoot, so they're out unless you want them back" },
     { name: "Grandview Mall", why: "A big regular mall, the same brands you can get at home. Sun night dinner is still at Tiyu Xilu next door" },
     { name: "apM + Baima", why: "Taken out so Kinbo and Huimei get 3 hours each. Both are in the dropdown under those malls if you want to pop in" },
     { name: "Sunac Snow Park", why: "From your first list. It's far out in Huadu, so it's off the plan unless you want it" },
   ],
 
   decide: [
-    "Fri Jan 1, 11:00 to 18:00: what Roger + Helen do before Kody + Cindy land. Yongqingfang + Lychee Bay (from your list) would fit here",
-    "Jan 4 night: The Protons ends Jan 4. Is that the 24 hour spa night? Which spa?",
+    "SiS shoot, Fri Jan 1 morning: which style, the exact time, the studio address, and can the bags stay there during the shoot?",
+    "Sun Jan 3 breakfast: which dim sum place?",
+    "Jan 4 night: which 24 hour spa? Call about sleeping over and big suitcases",
     "Address still needed: the DJI store",
   ],
 
@@ -64,7 +68,7 @@ window.TRIP.cities.guangzhou = {
     lychee: { name: "Lychee Bay", zh: "荔枝湾涌", emoji: "🛶", blurb: "Canal next to Yongqingfang, pretty at night.", maps: "荔枝湾涌", ll: [23.1235, 113.232] },
     partypier: { name: "Party Pier", zh: "珠江琶醍", emoji: "🍻", blurb: "Riverside strip of bars, restaurants and markets with Canton Tower views. Free, open all day. Right by your hotel.", maps: "珠江琶醍", ll: [23.11043, 113.33423] },
     dongshankou: { name: "Dongshankou", zh: "东山口", emoji: "🛍️", blurb: "Shopping street of old villas turned into Chinese brand stores and cafes.", maps: "东山口 广州", ll: [23.12709, 113.29109] },
-    taotaoju: { name: "Taotaoju dim sum", zh: "陶陶居 北京路", emoji: "🥟", blurb: "Classic dim sum, with the red thing Cindy likes. 7th floor of Beijing Road Tianhe City (the old Yuehai Yangzhonghui), 168 Beijing Rd. Dinner sitting about 17:00 to 21:30. Phone 020 8370 0622.", maps: "陶陶居 北京路", address: "广州市越秀区北京路168号 北京路天河城7楼", ll: [23.1265, 113.2686] },
+    sis: { name: "SiS Photography", zh: "广州SiS摄影 橙白", emoji: "📸", blurb: "1000 sqm photo studio in Panyu for the couple shoot, run by 广州橙白摄影有限公司. Confirmed for Jan 1 morning. Address still to get from them on Xiaohongshu.", maps: "SiS摄影 番禺" },
     beijingrd: { name: "Beijing Road", zh: "北京路步行街", emoji: "🛍️", blurb: "The Times Square of Guangzhou. Best after 15:00.", maps: "北京路步行街", ll: [23.1253, 113.2685] },
     gaodi: { name: "Gaodi Street", zh: "高第街", emoji: "👟", blurb: "Old street known for shoes, right off Beijing Road.", maps: "高第街", ll: [23.12134, 113.26156] },
     dafo: { name: "Dafo Temple at night", zh: "大佛寺", emoji: "🛕", blurb: "1000 year old temple that looks like the bathhouse from Spirited Away when it's lit up at night. Free.", maps: "大佛寺 广州", ll: [23.12493, 113.26265] },
@@ -86,17 +90,20 @@ window.TRIP.cities.guangzhou = {
 
   days: [
     {
-      n: 1, date: "2027-01-01", label: "Fri Jan 1", title: "Dinner together → Dafo Temple → river cruise",
-      vibe: "New Year's Day: Roger + Helen have the day, then all four for dinner, the Spirited Away temple and the river cruise.",
-      highlights: ["dafo", "cruise"],
+      n: 1, date: "2027-01-01", label: "Fri Jan 1", title: "SiS photoshoot → dinner together → Dafo Temple → river cruise",
+      vibe: "New Year's Day: Roger + Helen's couple shoot in the morning, then all four for dinner, the Spirited Away temple and the river cruise.",
+      highlights: ["sis", "dafo", "cruise"],
       tips: [
+        "SiS is confirmed for the morning. Still to send them: the style you want and the exact time. Ask for the address, and whether the suitcases can sit at the studio during the shoot.",
+        "Panyu is on the way from Foshan, so go straight to the studio with the bags and check in after. Check in opens at 15:00.",
         "Kody + Cindy land at 17:10 and drop their bags at The Protons around 18:00.",
-        "Taotaoju is Sun Jan 3 breakfast and Beijing Road is Sat Jan 2 night, so all four of you get both.",
+        "Beijing Road is Sat Jan 2 night and Sun Jan 3 starts with dim sum, so all four of you get both.",
       ],
       schedule: [
-        { t: "Morning", title: "Roger + Helen to Guangzhou", note: "From Foshan. Kody + Cindy land later, at 17:10." },
-        { t: "10:30", title: "Drop bags at The Protons", place: "hotel", note: "Check in properly tonight." },
-        { t: "11:00", end: "18:00", title: "Open: Roger + Helen", note: "To decide. Yongqingfang + Lychee Bay would fit here. Kody + Cindy don't land until 17:10." },
+        { t: "09:00", title: "Roger + Helen: Didi from Foshan to SiS", note: "Straight to Panyu with the bags. Exact time depends on when the shoot starts.", go: [{ taxi: "About 45 min to Panyu" }] },
+        { t: "10:00", end: "14:00", title: "Couple photoshoot at SiS", place: "sis", note: "Confirmed for Jan 1 morning. Style and exact time still to send them. Shoots with makeup usually take 3 to 4 hours." },
+        { t: "14:00", title: "To The Protons", go: [{ taxi: "Didi about 35 min" }] },
+        { t: "15:00", end: "17:30", title: "Check in, rest", place: "hotel", note: "Check in opens at 15:00." },
         { t: "17:10", title: "Kody + Cindy land at Baiyun from Fuzhou", place: "can", note: "Didi to The Protons to drop bags, about 50 min. Should be there around 18:00." },
         { t: "18:30", title: "Everyone to dinner", go: [{ taxi: "Didi about 20 min from the hotel" }] },
         { t: "19:00", end: "20:15", meal: "Dinner together", area: "near Beijing Road", food: [
@@ -105,7 +112,7 @@ window.TRIP.cities.guangzhou = {
         ] },
         { t: "20:15", end: "20:45", title: "Dafo Temple at night", note: "1000 year old temple that looks like the Spirited Away bathhouse when it's lit up. Free.", place: "dafo", go: [{ walk: "5 min from Beijing Road" }] },
         { t: "21:00", end: "22:00", title: "Pearl River night cruise", place: "cruise", note: "About an hour on the river past the lit up bridges and Canton Tower. Check the last sailing when you book.", go: [{ walk: "About 10 min to Tianzi Pier" }] },
-        { t: "22:15", title: "Home, check in", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
+        { t: "22:15", title: "Home", place: "hotel", go: [{ taxi: "Didi about 20 min" }] },
       ],
     },
     {
@@ -143,22 +150,24 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Taotaoju → Leather Mall → Dongshankou → Tianhe",
+      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Dim sum → Leather Mall → Dongshankou → Tianhe",
       vibe: "Dim sum for breakfast, bags at the Leather Mall while Dongshankou is still waking up, a long afternoon of Chinese brands, home to drop the shopping, then dinner in Tianhe.",
-      highlights: ["taotaoju", "baiyunleather", "dongshankou", "tiyuxilu"],
+      highlights: ["baiyunleather", "dongshankou", "tiyuxilu"],
       tips: [
-        "Skip the hotel breakfast today: Taotaoju is breakfast. Sunday morning dim sum is busy, so get there before it opens and take a number.",
+        "Skip the hotel breakfast today: dim sum is breakfast. Pick a place from the dropdown the night before. Sunday mornings are busy everywhere, so get there before it opens and take a number.",
         "The Leather Mall opens at 09:00 but Dongshankou shops only get going around 10:30 to 11:00, so the morning goes to the mall.",
-        "Route: Beijing Road → north to the Leather Mall → southeast to Dongshankou → hotel → Tianhe. No doubling back.",
+        "Route: dim sum → north to the Leather Mall → southeast to Dongshankou → hotel → Tianhe. No doubling back.",
         "Bring cash for the Leather Mall and haggle. Skip the 1st floor.",
       ],
       schedule: [
-        { t: "08:15", title: "To Taotaoju", go: [{ taxi: "Didi about 20 min from the hotel" }] },
-        { t: "08:45", end: "10:00", meal: "Breakfast together", area: "on Beijing Road", food: [
-          { name: "Taotaoju", zh: "陶陶居 北京路", what: "From your list. Morning dim sum with all four of you, and the red thing Cindy likes. 7F, Beijing Road Tianhe City, 168 Beijing Rd. Opens 08:00 or 09:00 (sources differ).", maps: "陶陶居 北京路" },
-        ], also: ["taotaoju"] },
-        { t: "10:00", title: "To Baiyun Leather Mall", go: [{ taxi: "Didi about 20 min, north" }] },
-        { t: "10:30", end: "12:30", title: "Baiyun Leather Mall", place: "baiyunleather", note: "Huge wholesale mall for bags. Skip the 1st floor, go to 2nd and 3rd, and ask about the back rooms." },
+        { t: "08:15", title: "To dim sum", go: [{ taxi: "Didi 15 to 25 min from the hotel, depending on the pick" }] },
+        { t: "08:40", end: "10:15", meal: "Breakfast together", area: "dim sum, pick one", note: "Placeholder: choose from the dropdown the night before.", foodLabel: "Dim sum options", foodIcon: "🥟", food: [
+          { name: "Bei Yuan", zh: "北园酒家 小北路店", what: "The locals' pick. Old garden teahouse at 202 Xiaobei Rd, Yuexiu, on the way north to the Leather Mall (about 15 min after). Weekend morning tea is 09:00 to 10:30 only and numbers go out at 09:00, so be there by 08:40. No bookings.", maps: "北园酒家 小北路店" },
+          { name: "Nan Yuan", zh: "南园酒家 前进路", what: "Michelin Bib Gourmand 2026. Classical Cantonese garden at 142 Qianjin Rd, Haizhu, the closest to the hotel (about 15 min). Morning hours not confirmed, so check Amap the night before.", maps: "南园酒家 前进路" },
+          { name: "Hongtu Hall", zh: "宏图府 白天鹅宾馆", what: "Michelin one star, mostly dim sum, 2F of the White Swan Hotel on Shamian. The best rated, but the furthest west (about 25 min, then 25 min to the Leather Mall). Only hotel guests can book, so queue early.", maps: "白天鹅宾馆" },
+        ] },
+        { t: "10:15", title: "To Baiyun Leather Mall", go: [{ taxi: "Didi 15 to 30 min north, depending on where you ate" }] },
+        { t: "10:45", end: "12:30", title: "Baiyun Leather Mall", place: "baiyunleather", note: "Huge wholesale mall for bags. Skip the 1st floor, go to 2nd and 3rd, and ask about the back rooms." },
         { t: "12:30", title: "To Dongshankou", go: [{ taxi: "Didi about 25 min, southeast" }] },
         { t: "13:00", end: "16:30", title: "Dongshankou brand shopping", place: "dongshankou", note: "Old villas turned into Chinese brand stores and cafes. Lunch in a cafe first, then the brands.", foodLabel: "Chinese brands from your list", foodIcon: "🛍️", food: [
           { name: "Mason Prince", zh: "Mason Prince", what: "Chinese brand.", maps: "Mason Prince 东山口" },
@@ -190,6 +199,7 @@ window.TRIP.cities.guangzhou = {
         "Weather: check the forecast around Dec 29. If Jan 4 looks rainy and Jan 2 looks dry, swap this day with Sat Jan 2.",
         "Check out before you leave at 08:00 and leave the bags at the front desk. Nothing to carry today.",
         "Get the morning Didi driver's WeChat and book them for the 17:15 pickup.",
+        "Spa: no option says online whether it takes big suitcases. They all have lockers, but call ahead. Easy backup: ask The Protons to keep the suitcases until Tue, take just an overnight bag, and grab them on the way to the airport.",
       ],
       schedule: [
         { t: "07:15", title: "Quick hotel breakfast", place: "hotel", note: "Included." },
@@ -209,7 +219,12 @@ window.TRIP.cities.guangzhou = {
           { name: "Party Pier restaurants", zh: "珠江琶醍", what: "Lots of riverside restaurants and bars, a short walk from the hotel. Easiest after a long day, and the only Party Pier night now.", maps: "珠江琶醍" },
         ] },
         { t: "21:15", end: "21:45", title: "Party Pier at night", place: "partypier", note: "Riverside strip of bars and restaurants. Canton Tower is lit up across the water." },
-        { t: "22:00", title: "Pick up the bags, then the 24 hour spa", place: "hotel", note: "Which spa is still to decide.", go: [{ walk: "Short walk or Didi to the hotel" }] },
+        { t: "22:00", title: "Pick up the bags, then the 24 hour spa", place: "hotel", note: "Pick one from the dropdown. Call ahead about sleeping over, big suitcases and passport check in. Prices are from reviews, so check Dianping.", go: [{ walk: "Short walk or Didi to the hotel" }], foodLabel: "24 hour spa options", foodIcon: "♨️", food: [
+          { name: "Longhui International Spa", zh: "龙汇国际水疗 黄埔大道", what: "The closest, about 10 min. Huangpu Ave near Keyun Rd (Line 5). Big rest hall and buffet meals. Price and overnight rule not found, so call.", maps: "龙汇国际水疗 黄埔大道" },
+          { name: "Dalang Taosha", zh: "大浪淘沙 珠江新城店", what: "Classic local 24 hour bathhouse with a big seafood buffet and a rest hall for overnight. Xiancun Rd, Zhujiang New Town, about 15 min. Reported ¥200 to 300, but extras add up fast.", maps: "大浪淘沙 珠江新城店" },
+          { name: "No.9 Spa Club", zh: "九号行馆 林和西路", what: "About ¥300 to 400 with the buffet. Sleeping floor on 7F, plus private sleep rooms. 161 Linhe West Rd by Guangzhou East Station, about 20 min, and the closest to the airport.", maps: "九号行馆 林和西路" },
+          { name: "Longquan", zh: "龙之泉国际会所 黄埔", what: "The cheapest: reported about ¥178 to 200 for 24 hours with the buffet and overnight included. Huangpu district, about 30 min east, the furthest.", maps: "龙之泉国际会所" },
+        ] },
       ],
     },
     {
@@ -220,7 +235,7 @@ window.TRIP.cities.guangzhou = {
         "International flight: be at T2 by 14:30 for the 17:30 departure.",
       ],
       schedule: [
-        { t: "Morning", title: "Wake up at the spa, last dim sum", note: "Taotaoju has branches all over the city." },
+        { t: "Morning", title: "Wake up at the spa, last dim sum", note: "Whichever dim sum place you didn't pick on Sun." },
         { t: "13:30", title: "To Baiyun Airport T2", place: "can", go: [{ taxi: "Didi about 50 to 60 min" }] },
         { t: "14:30", title: "Check in, security, immigration", place: "can" },
         { t: "17:30", title: "CI 522 → Taipei → Vancouver → Toronto", note: "Lands Toronto T3 on Jan 6 at 05:45." },
