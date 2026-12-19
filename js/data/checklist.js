@@ -71,7 +71,7 @@ window.TRIP.checklist = [
     items: [
       { id: "driver", text: "Taiwan private driver for Dec 24", note: "Klook or KKday, about 10 hours for 4 people." },
       { id: "amei", text: "A-Mei Teahouse table, Dec 24" },
-      { id: "yugarden", text: "Yu Garden tickets, Dec 26", note: "Trip.com or WeChat, with your passport." },
+      { id: "yugarden", text: "Yu Garden night tour, Sat Dec 26, 18:00", note: "豫享山林 on the 上海豫园 WeChat mini program, with your passports." },
       { id: "yuhealth", text: "Yu Health spa, Dec 28", note: "021 6226 8933." },
       { id: "fuzhou", text: "Kody + Cindy: Shanghai to Fuzhou, Dec 29" },
       { id: "cruise", text: "Pearl River night cruise, Jan 1", note: "It's a public holiday, so it'll be busy." },

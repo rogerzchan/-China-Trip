@@ -47,7 +47,6 @@ window.TRIP.cities.guangzhou = {
     { name: "Shenzhen", why: "Not going. The day trip to Yingxi Fenglin takes that day" },
     { name: "Canton Tower bubble tram + Huacheng Square", why: "Taken out (Helen's notes). You still see the tower from Party Pier" },
     { name: "Baiyun Mountain summit", why: "Taken out. Sun Jan 3 is dim sum and Dongshankou with all four of you instead" },
-    { name: "Taotaoju", why: "Taken out: reviews say it's overrated with long queues. Better rated dim sum is in the Sun Jan 3 breakfast dropdown. It has branches everywhere if Cindy wants the red thing" },
     { name: "YOMA Space 24 hour spa", why: "Taken out: reviews say it's overpriced (about ¥599 to ¥799 before the buffet and massages). Cheaper spas are in the Mon Jan 4 dropdown" },
     { name: "Yongqingfang + Lychee Bay", why: "From your list. Fri Jan 1 is now the SiS shoot, so they're out unless you want them back" },
     { name: "Grandview Mall", why: "A big regular mall, the same brands you can get at home. Sun night dinner is still at Tiyu Xilu next door" },
@@ -69,6 +68,7 @@ window.TRIP.cities.guangzhou = {
     partypier: { name: "Party Pier", zh: "珠江琶醍", emoji: "🍻", blurb: "Riverside strip of bars, restaurants and markets with Canton Tower views. Free, open all day. Right by your hotel.", maps: "珠江琶醍", ll: [23.11043, 113.33423] },
     dongshankou: { name: "Dongshankou", zh: "东山口", emoji: "🛍️", blurb: "Shopping street of old villas turned into Chinese brand stores and cafes.", maps: "东山口 广州", ll: [23.12709, 113.29109] },
     sis: { name: "SiS Photography", zh: "广州SiS摄影 橙白", emoji: "📸", blurb: "1000 sqm photo studio in Panyu for the couple shoot, run by 广州橙白摄影有限公司. Confirmed for Jan 1 morning. Address still to get from them on Xiaohongshu.", maps: "SiS摄影 番禺" },
+    taotaoju: { name: "Taotaoju dim sum", zh: "陶陶居 北京路", emoji: "🥟", blurb: "Classic Cantonese dim sum, with the red thing Cindy likes. 7th floor of Beijing Road Tianhe City (the old Yuehai Yangzhonghui), 168 Beijing Rd. Phone 020 8370 0622.", maps: "陶陶居 北京路", address: "广州市越秀区北京路168号 北京路天河城7楼", ll: [23.1265, 113.2686] },
     beijingrd: { name: "Beijing Road", zh: "北京路步行街", emoji: "🛍️", blurb: "The Times Square of Guangzhou. Best after 15:00.", maps: "北京路步行街", ll: [23.1253, 113.2685] },
     gaodi: { name: "Gaodi Street", zh: "高第街", emoji: "👟", blurb: "Old street known for shoes, right off Beijing Road.", maps: "高第街", ll: [23.12134, 113.26156] },
     dafo: { name: "Dafo Temple at night", zh: "大佛寺", emoji: "🛕", blurb: "1000 year old temple that looks like the bathhouse from Spirited Away when it's lit up at night. Free.", maps: "大佛寺 广州", ll: [23.12493, 113.26265] },
@@ -150,18 +150,19 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Dim sum → Leather Mall → Dongshankou → Tianhe",
-      vibe: "Dim sum for breakfast, bags at the Leather Mall while Dongshankou is still waking up, a long afternoon of Chinese brands, home to drop the shopping, then dinner in Tianhe.",
-      highlights: ["baiyunleather", "dongshankou", "tiyuxilu"],
+      n: 3, date: "2027-01-03", label: "Sun Jan 3", title: "Taotaoju → Leather Mall → Dongshankou → Tianhe",
+      vibe: "Taotaoju dim sum for breakfast, bags at the Leather Mall while Dongshankou is still waking up, a long afternoon of Chinese brands, home to drop the shopping, then dinner in Tianhe.",
+      highlights: ["taotaoju", "baiyunleather", "dongshankou", "tiyuxilu"],
       tips: [
-        "Skip the hotel breakfast today: dim sum is breakfast. Pick a place from the dropdown the night before. Sunday mornings are busy everywhere, so get there before it opens and take a number.",
+        "Skip the hotel breakfast today: Taotaoju is breakfast. Sunday mornings are busy, so get there before it opens and take a number. Other dim sum options are in the dropdown if the queue is too long.",
         "The Leather Mall opens at 09:00 but Dongshankou shops only get going around 10:30 to 11:00, so the morning goes to the mall.",
-        "Route: dim sum → north to the Leather Mall → southeast to Dongshankou → hotel → Tianhe. No doubling back.",
+        "Route: Taotaoju on Beijing Rd → north to the Leather Mall → southeast to Dongshankou → hotel → Tianhe. No doubling back.",
         "Bring cash for the Leather Mall and haggle. Skip the 1st floor.",
       ],
       schedule: [
-        { t: "08:15", title: "To dim sum", go: [{ taxi: "Didi 15 to 25 min from the hotel, depending on the pick" }] },
-        { t: "08:40", end: "10:15", meal: "Breakfast together", area: "dim sum, pick one", note: "Placeholder: choose from the dropdown the night before.", foodLabel: "Dim sum options", foodIcon: "🥟", food: [
+        { t: "08:15", title: "To Taotaoju", go: [{ taxi: "Didi about 20 min from the hotel" }] },
+        { t: "08:40", end: "10:15", meal: "Breakfast together", area: "on Beijing Road", note: "Taotaoju, all four of you, and the red thing Cindy likes. Backups below if the queue is too long.", also: ["taotaoju"], foodLabel: "Taotaoju + backup dim sum", foodIcon: "🥟", food: [
+          { name: "Taotaoju", zh: "陶陶居 北京路", what: "The plan. 7F, Beijing Road Tianhe City, 168 Beijing Rd. Opens 08:00 or 09:00 (sources differ), about 15 min south of the Leather Mall.", maps: "陶陶居 北京路" },
           { name: "Bei Yuan", zh: "北园酒家 小北路店", what: "The locals' pick. Old garden teahouse at 202 Xiaobei Rd, Yuexiu, on the way north to the Leather Mall (about 15 min after). Weekend morning tea is 09:00 to 10:30 only and numbers go out at 09:00, so be there by 08:40. No bookings.", maps: "北园酒家 小北路店" },
           { name: "Nan Yuan", zh: "南园酒家 前进路", what: "Michelin Bib Gourmand 2026. Classical Cantonese garden at 142 Qianjin Rd, Haizhu, the closest to the hotel (about 15 min). Morning hours not confirmed, so check Amap the night before.", maps: "南园酒家 前进路" },
           { name: "Hongtu Hall", zh: "宏图府 白天鹅宾馆", what: "Michelin one star, mostly dim sum, 2F of the White Swan Hotel on Shamian. The best rated, but the furthest west (about 25 min, then 25 min to the Leather Mall). Only hotel guests can book, so queue early.", maps: "白天鹅宾馆" },
