@@ -301,3 +301,12 @@ code { font-size: 12px; background: #f0ede8; padding: 1px 5px; border-radius: 6p
 .ckProgress { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 12px; }
 .ckBar { height: 100%; background: var(--ok); transition: width .2s ease; }
 .ckLink { display: block; margin-top: 18px; font-size: 16px; }
+
+/* Camera */
+.camJump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.camWhen { margin: -4px 0 10px; }
+.camCard { margin-bottom: 10px; }
+.camName { font-weight: 700; font-size: 16px; }
+.camSteps { margin: 10px 0 2px; padding-left: 20px; }
+.camSteps li { margin-bottom: 6px; font-size: 15px; }
+.camTip { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin: 4px 0 0; }

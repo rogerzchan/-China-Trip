@@ -65,6 +65,7 @@
     closeSheet(true);
     if (!r.city) return renderHome();
     if (r.city === "checklist") return renderChecklist();
+    if (r.city === "camera") return renderCamera();
     const city = T.cities[r.city];
     if (!city) return renderPlanning(r.city);
     if (r.day === "info") return renderCity(city, "info");
@@ -88,7 +89,8 @@
         return `<a class="cityPill${c.id === active ? " active" : ""}${ready ? "" : " soon"}" href="#/${c.id}">${c.emoji} ${esc(c.name.split(" ")[0])}</a>`;
       })
       .join("") +
-      (T.checklist ? `<a class="cityPill${active === "checklist" ? " active" : ""}" href="#/checklist">✅ Checklist</a>` : "");
+      (T.checklist ? `<a class="cityPill${active === "checklist" ? " active" : ""}" href="#/checklist">✅ Checklist</a>` : "") +
+      (T.camera ? `<a class="cityPill${active === "camera" ? " active" : ""}" href="#/camera">📷 Camera</a>` : "");
     const act = nav.querySelector(".active");
     if (act) act.scrollIntoView({ inline: "center", block: "nearest" });
   }
@@ -191,6 +193,38 @@
         all.forEach((it) => localStorage.removeItem(packKey(it.id)));
         renderChecklist();
       }
+    };
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- camera cheat sheet ----------
+  function renderCamera() {
+    const c = T.camera;
+    document.documentElement.style.setProperty("--accent", "#d9483b");
+    document.documentElement.style.setProperty("--accent-soft", "#fbe9e6");
+    app.innerHTML = `
+      <section class="dayHead">
+        <div class="dayKicker">📷 ${esc(c.model)}</div>
+        <h1>Camera settings</h1>
+        <p class="muted">${esc(c.intro)}</p>
+      </section>
+      <div class="camJump">${c.presets.map((p, i) => `<a class="cityPill" href="#/camera" data-jump="cam${i}">${p.icon} ${esc(p.title.replace(/^\d+\.\s*/, ""))}</a>`).join("")}</div>
+      ${c.presets.map((p, i) => `
+        <h2 class="section-h" id="cam${i}">${p.icon} ${esc(p.title)}</h2>
+        <p class="small muted camWhen">${esc(p.when)}</p>
+        ${p.options.map((o) => `
+          <div class="card camCard">
+            <div class="camName">${esc(o.name)}</div>
+            <div class="small muted">${esc(o.why)}</div>
+            <ol class="camSteps">${o.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+          </div>`).join("")}
+        ${p.tip ? `<p class="small camTip">💡 ${esc(p.tip)}</p>` : ""}`).join("")}
+      <h2 class="section-h">✋ Every photo</h2>
+      <div class="card list">${c.tips.map((t) => `<div class="listRow"><div class="listMain">${esc(t)}</div></div>`).join("")}</div>
+      <div class="footer-space"></div>`;
+    app.onclick = (e) => {
+      const j = e.target.closest("[data-jump]");
+      if (j) { e.preventDefault(); const el = document.getElementById(j.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
     };
     window.scrollTo(0, 0);
   }
