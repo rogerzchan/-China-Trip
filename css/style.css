@@ -310,3 +310,10 @@ code { font-size: 12px; background: #f0ede8; padding: 1px 5px; border-radius: 6p
 .camSteps { margin: 10px 0 2px; padding-left: 20px; }
 .camSteps li { margin-bottom: 6px; font-size: 15px; }
 .camTip { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin: 4px 0 0; }
+.camQ { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.camQ:last-child { border-bottom: 0; }
+.camQ summary { font-weight: 650; font-size: 15.5px; cursor: pointer; }
+.camQ p { margin: 8px 0 0; font-size: 15px; }
+.camWhat { margin: 6px 0; font-size: 15px; }
+.camUse { margin: 4px 0 0; color: var(--ink); }
+.seg + .camTip { margin: 12px 0 14px; }

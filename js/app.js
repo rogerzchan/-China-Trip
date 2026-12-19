@@ -65,7 +65,7 @@
     closeSheet(true);
     if (!r.city) return renderHome();
     if (r.city === "checklist") return renderChecklist();
-    if (r.city === "camera") return renderCamera();
+    if (r.city === "camera") return renderCamera(r.day);
     const city = T.cities[r.city];
     if (!city) return renderPlanning(r.city);
     if (r.day === "info") return renderCity(city, "info");
@@ -198,8 +198,9 @@
   }
 
   // ---------- camera cheat sheet ----------
-  function renderCamera() {
+  function renderCamera(sub) {
     const c = T.camera;
+    sub = sub === "howto" || sub === "settings" ? sub : "presets";
     document.documentElement.style.setProperty("--accent", "#d9483b");
     document.documentElement.style.setProperty("--accent-soft", "#fbe9e6");
     app.innerHTML = `
@@ -208,7 +209,18 @@
         <h1>Camera settings</h1>
         <p class="muted">${esc(c.intro)}</p>
       </section>
-      <div class="camJump">${c.presets.map((p, i) => `<a class="cityPill" href="#/camera" data-jump="cam${i}">${p.icon} ${esc(p.title.replace(/^\d+\.\s*/, ""))}</a>`).join("")}</div>
+      <div class="seg" role="tablist">
+        <a role="tab" class="${sub === "presets" ? "on" : ""}" href="#/camera">Presets</a>
+        <a role="tab" class="${sub === "howto" ? "on" : ""}" href="#/camera/howto">How do I</a>
+        <a role="tab" class="${sub === "settings" ? "on" : ""}" href="#/camera/settings">Settings</a>
+      </div>
+      ${c.look ? `<p class="small camTip">🎞️ ${esc(c.look)}</p>` : ""}
+      ${sub === "howto" ? `
+        <div class="card list">${c.howto.map((h) => `<details class="camQ"><summary>${esc(h.q)}</summary><p>${esc(h.a)}</p>${h.why ? `<p class="small muted">${esc(h.why)}</p>` : ""}</details>`).join("")}</div>`
+      : sub === "settings" ? `
+        ${c.features.map((f) => `<div class="card camCard"><div class="camName">${esc(f.name)}</div><p class="camWhat">${esc(f.what)}</p><p class="small camUse">👉 ${esc(f.use)}</p></div>`).join("")}`
+      : `
+        <div class="camJump">${c.presets.map((p, i) => `<a class="cityPill" href="#/camera" data-jump="cam${i}">${p.icon} ${esc(p.title.replace(/^\d+\.\s*/, ""))}</a>`).join("")}</div>
       ${c.presets.map((p, i) => `
         <h2 class="section-h" id="cam${i}">${p.icon} ${esc(p.title)}</h2>
         <p class="small muted camWhen">${esc(p.when)}</p>
@@ -219,6 +231,7 @@
             <ol class="camSteps">${o.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
           </div>`).join("")}
         ${p.tip ? `<p class="small camTip">💡 ${esc(p.tip)}</p>` : ""}`).join("")}
+      `}
       <h2 class="section-h">✋ Every photo</h2>
       <div class="card list">${c.tips.map((t) => `<div class="listRow"><div class="listMain">${esc(t)}</div></div>`).join("")}</div>
       <div class="footer-space"></div>`;
