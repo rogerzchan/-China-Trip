@@ -48,7 +48,6 @@ window.TRIP.cities.taiwan = {
     "Master Kim Beef Noodle: what's the Chinese name or area? It slots in as a lunch",
     "Ai Nightclub on Wednesday night: yes or no",
     "Christmas Eve: Christmasland in Banqiao, or a sit down dinner back in Taipei",
-    "Book the Day 3 private driver on Klook or KKday",
     "MAYERINN: is breakfast included? Did the early arrival on Dec 22 work out?",
   ],
 
@@ -152,12 +151,13 @@ window.TRIP.cities.taiwan = {
       vibe: "Christmas Eve. Private driver to the waterfall, sky lanterns and the lantern town, then Christmas lights.",
       highlights: ["shifenfalls", "shifen", "jiufen", "amei", "christmasland"],
       tips: [
-        "Book a private driver on Klook or KKday for about 10 hours, for 4 people. Expect roughly US$220 to 320.",
+        "Driver booked on Klook (voucher in Roger's email). 8 hours are included, from 09:00 to 17:00. After that it's NT$600 per hour, paid to the driver in cash, so bring about NT$1,500.",
+        "The driver messages the day before. Reply, and confirm: skip Yehliu, drop off back at MAYERINN.",
         "Jiufen is often rainy in December. Bring umbrellas.",
       ],
       schedule: [
         { t: "07:45", title: "Breakfast", place: "hotel", note: "At the hotel if included, otherwise around Taipei Main." },
-        { t: "09:00", title: "Driver pickup at the hotel", place: "hotel", note: "Give the driver 台北市中正區忠孝西路一段50號 (MAYERINN)." },
+        { t: "09:00", title: "Driver pickup at the hotel", place: "hotel", note: "Meet at the ground floor entrance of Asia Plaza Tower 亞洲廣場大樓, not the 5F lobby. Booked on Klook: Shifen, Jiufen, skip Yehliu." },
         { t: "10:00", end: "10:45", title: "Shifen Waterfall", note: "Wide curtain waterfall, a short walk from the car park.", place: "shifenfalls" },
         { t: "11:00", end: "12:00", title: "Release sky lanterns", note: "Write your wishes on a sky lantern and let it go from the train tracks. About NT$250 to 300.", place: "shifen" },
         { t: "12:00", end: "13:00", meal: "Lunch", area: "on Shifen Old Street", food: [
@@ -174,8 +174,10 @@ window.TRIP.cities.taiwan = {
         ] },
         { t: "16:00", end: "17:00", title: "Tea at A-Mei Teahouse", note: "The red lantern teahouse people call the Spirited Away building. Tea with a view.", place: "amei" },
         { t: "17:00", end: "17:45", title: "Lanterns light up", place: "jiufen", note: "The red lanterns come on at dusk. Photos on the Shuqi Road steps 豎崎路." },
-        { t: "17:45", title: "Drive back", go: [{ taxi: "Driver, about 1 hour. Allow extra for Christmas Eve traffic" }] },
-        { t: "19:00", end: "21:30", title: "Christmasland + Christmas Eve dinner", place: "christmasland", note: "Huge free Christmas lights at New Taipei City Hall, light show every half hour. Ask the driver to drop you in Banqiao, or skip it and eat in Taipei.", foodLabel: "Dinner time around Banqiao Station", food: [
+        { t: "17:45", title: "Drive back to MAYERINN", note: "About 1 hour, more with Christmas Eve traffic. Pay the driver the overtime in cash (about 2 hours, NT$1,200).", go: [{ taxi: "Driver" }] },
+        { t: "18:45", title: "Drop off at the hotel", place: "hotel", note: "Drop your stuff, then straight out to Banqiao." },
+        { t: "19:00", title: "To Christmasland", go: [{ line: "BL", text: "BL12 Taipei Main → BL07 Banqiao, direct, ~10 min" }] },
+        { t: "19:15", end: "21:30", title: "Christmasland + Christmas Eve dinner", place: "christmasland", note: "Huge free Christmas lights at New Taipei City Hall, light show every half hour. Short walk from Banqiao Station.", foodLabel: "Dinner time around Banqiao Station", food: [
           { name: "Mega City Banqiao", zh: "板橋大遠百", what: "Big mall next to City Hall with floors of sit down restaurants. Easiest for 4 on Christmas Eve.", maps: "板橋大遠百" },
           { name: "Global Mall Banqiao Station", zh: "環球購物中心 板橋車站", what: "Restaurants and a food court inside Banqiao Station, right on your MRT home.", maps: "環球購物中心 板橋車站" },
         ] },

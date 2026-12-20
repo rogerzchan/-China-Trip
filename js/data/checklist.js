@@ -29,7 +29,7 @@ window.TRIP.checklist = [
     items: [
       { id: "esim", text: "eSIMs for Taiwan and China", note: "A Trip.com China eSIM routes abroad, so Google and Instagram work without a VPN." },
       { id: "apps-china", text: "China apps: Alipay, WeChat, Amap, Dianping, Rednote", note: "Log in to each one before you go." },
-      { id: "apps-tw", text: "Taiwan apps: Uber, Google Maps", note: "Klook or KKday for the Dec 24 driver." },
+      { id: "apps-tw", text: "Taiwan apps: Uber, Google Maps, Klook", note: "The Dec 24 driver voucher is in Klook." },
       { id: "translate", text: "Offline Chinese in a translate app", note: "Download it in Apple or Google Translate." },
       { id: "powerbank", text: "Power bank in carry on, never checked", note: "Chinese domestic flights (Dec 29, Jan 1) only allow ones with the 3C (CCC) mark. A Canadian one may be taken, so consider buying one in Shanghai." },
       { id: "adapter", text: "Plug adapter", note: "Taiwan uses Canadian plugs. China is 220V with mixed sockets: Canadian two pin plugs fit most, but bring a universal adapter." },
@@ -69,7 +69,7 @@ window.TRIP.checklist = [
   {
     icon: "📅", title: "Book before you go",
     items: [
-      { id: "driver", text: "Taiwan private driver for Dec 24", note: "Klook or KKday, about 10 hours for 4 people." },
+      { id: "driver", text: "Taiwan private driver for Dec 24", note: "Booked on Klook ✓ Bring about NT$1,500 cash for overtime." },
       { id: "amei", text: "A-Mei Teahouse table, Dec 24" },
       { id: "yugarden", text: "Yu Garden night tour, Sat Dec 26, 18:00", note: "豫享山林 on the 上海豫园 WeChat mini program, with your passports." },
       { id: "yuhealth", text: "Yu Health spa, Dec 28", note: "021 6226 8933." },
