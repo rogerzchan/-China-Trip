@@ -77,7 +77,7 @@ window.TRIP.checklist = [
       { id: "cruise", text: "Pearl River night cruise, Jan 1", note: "It's a public holiday, so it'll be busy." },
       { id: "trains", text: "Yingde trains for Mon Jan 4", note: "Guangzhou South ↔ Yingde West. Get changeable tickets in case of rain." },
       { id: "sis", text: "SiS couple shoot, Jan 1 morning", note: "Confirmed. Send them the style and time, and get the address." },
-      { id: "spa24", text: "24 hour spa for Jan 4 night", note: "Pick from the Guangzhou Jan 4 dropdown, then call about sleeping over and big suitcases." },
+      { id: "spa24", text: "YOMA Space for Jan 4 night", note: "24 hour package on Klook or at the door. Call 020 3447 9254 about big suitcases." },
     ],
   },
 ];

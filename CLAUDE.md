@@ -79,7 +79,7 @@ Each day also has `title`, `vibe`, `highlights` (place ids) and `tips`.
 - Jan 1 is a public holiday (Jan 1 to 3 off). Wholesale malls are expected to be open, but check
 - Jan 2: Kinbo → Huimei (3 hours each, nearby malls in dropdowns) → room → Beijing Road
 - Jan 3: Taotaoju breakfast (Roger asked for it back) → Baiyun Leather Mall → Dongshankou → room → Tiyu Xilu
-- Jan 4: check out, Yingxi Fenglin day trip, Party Pier, 24 hour spa night.
+- Jan 4: check out, Yingxi Fenglin day trip, Party Pier, night at YOMA Space (Pazhou, 5 min from the hotel).
   If the forecast around Dec 29 shows rain on Jan 4 but not Jan 2, swap those two days
 - Jan 5: CI 522 at 17:30 home
 

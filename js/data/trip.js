@@ -24,5 +24,5 @@ window.TRIP.flights = [
 
 window.TRIP.gaps = [
   "Kody + Cindy: which Shanghai airport for the 19:00 Fuzhou flight?",
-  "Jan 4 night: pick a 24 hour spa from the Guangzhou Jan 4 dropdown, then call about sleeping over and suitcases",
+  "Jan 4 night: YOMA Space. Buy a 24 hour package and call about big suitcases",
 ];

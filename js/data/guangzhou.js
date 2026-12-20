@@ -47,7 +47,6 @@ window.TRIP.cities.guangzhou = {
     { name: "Shenzhen", why: "Not going. The day trip to Yingxi Fenglin takes that day" },
     { name: "Canton Tower bubble tram + Huacheng Square", why: "Taken out (Helen's notes). You still see the tower from Party Pier" },
     { name: "Baiyun Mountain summit", why: "Taken out. Sun Jan 3 is dim sum and Dongshankou with all four of you instead" },
-    { name: "YOMA Space 24 hour spa", why: "Taken out: reviews say it's overpriced (about ¥599 to ¥799 before the buffet and massages). Cheaper spas are in the Mon Jan 4 dropdown" },
     { name: "Yongqingfang + Lychee Bay", why: "From your list. Fri Jan 1 is now the SiS shoot, so they're out unless you want them back" },
     { name: "Grandview Mall", why: "A big regular mall, the same brands you can get at home. Sun night dinner is still at Tiyu Xilu next door" },
     { name: "apM + Baima", why: "Taken out so Kinbo and Huimei get 3 hours each. Both are in the dropdown under those malls if you want to pop in" },
@@ -56,7 +55,7 @@ window.TRIP.cities.guangzhou = {
 
   decide: [
     "SiS shoot, Fri Jan 1 morning: which style, the exact time, the studio address, and can the bags stay there during the shoot?",
-    "Jan 4 night: which 24 hour spa? Call about sleeping over and big suitcases",
+    "Jan 4 night: YOMA Space. Call about big suitcases (020 3447 9254), or leave them at The Protons until Tue",
     "Address still needed: the DJI store",
   ],
 
@@ -67,6 +66,7 @@ window.TRIP.cities.guangzhou = {
     partypier: { name: "Party Pier", zh: "珠江琶醍", emoji: "🍻", blurb: "Riverside strip of bars, restaurants and markets with Canton Tower views. Free, open all day. Right by your hotel.", maps: "珠江琶醍", ll: [23.11043, 113.33423] },
     dongshankou: { name: "Dongshankou", zh: "东山口", emoji: "🛍️", blurb: "Shopping street of old villas turned into Chinese brand stores and cafes.", maps: "东山口 广州", ll: [23.12709, 113.29109] },
     sis: { name: "SiS Photography", zh: "广州SiS摄影 橙白", emoji: "📸", blurb: "1000 sqm photo studio in Panyu for the couple shoot, run by 广州橙白摄影有限公司. Confirmed for Jan 1 morning. Address still to get from them on Xiaohongshu.", maps: "SiS摄影 番禺" },
+    yoma: { name: "YOMA Space 24 hour spa", zh: "有马空间SPA 琶洲店", emoji: "♨️", blurb: "Upscale Japanese style 24 hour spa, one metro stop from The Protons. Packages of 12 or 24 hours let you sleep over in the rest area. Pricey: reviews say about ¥599 to 799 before extras. Phone 020 3447 9254.", maps: "有马空间SPA 琶洲店", address: "广州市海珠区新港东路618号 南丰汇", ll: [23.1006, 113.348] },
     taotaoju: { name: "Taotaoju dim sum", zh: "陶陶居 北京路", emoji: "🥟", blurb: "Classic Cantonese dim sum, with the red thing Cindy likes. 7th floor of Beijing Road Tianhe City (the old Yuehai Yangzhonghui), 168 Beijing Rd. Phone 020 8370 0622.", maps: "陶陶居 北京路", address: "广州市越秀区北京路168号 北京路天河城7楼", ll: [23.1265, 113.2686] },
     beijingrd: { name: "Beijing Road", zh: "北京路步行街", emoji: "🛍️", blurb: "The Times Square of Guangzhou. Best after 15:00.", maps: "北京路步行街", ll: [23.1253, 113.2685] },
     gaodi: { name: "Gaodi Street", zh: "高第街", emoji: "👟", blurb: "Old street known for shoes, right off Beijing Road.", maps: "高第街", ll: [23.12134, 113.26156] },
@@ -190,16 +190,16 @@ window.TRIP.cities.guangzhou = {
       ],
     },
     {
-      n: 4, date: "2027-01-04", label: "Mon Jan 4", title: "Check out → Yingxi Fenglin → Party Pier → spa",
+      n: 4, date: "2027-01-04", label: "Mon Jan 4", title: "Check out → Yingxi Fenglin → Party Pier → YOMA",
       plan: { title: "Yingxi Fenglin day trip plan", pdf: "docs/yingxi-day-trip.pdf", pages: [1, 2, 3, 4, 5, 6, 7].map((n) => `docs/yingxi/page-${n}.jpg`) },
-      vibe: "Check out and leave the bags, then the karst peaks and scooter loop from the video. Back around 20:00 for Party Pier, the bags and the 24 hour spa.",
-      highlights: ["yingxi", "gzsouth", "partypier"],
+      vibe: "Check out and leave the bags, then the karst peaks and scooter loop from the video. Back around 20:00 for Party Pier, the bags and a night at YOMA Space.",
+      highlights: ["yingxi", "gzsouth", "partypier", "yoma"],
       tips: [
         "Book both trains ahead (Guangzhou South ↔ Yingde West) for Mon Jan 4. Both tickets should say 广州南. Get ones you can change, in case of rain.",
         "Weather: check the forecast around Dec 29. If Jan 4 looks rainy and Jan 2 looks dry, swap this day with Sat Jan 2.",
         "Check out before you leave at 08:00 and leave the bags at the front desk. Nothing to carry today.",
         "Get the morning Didi driver's WeChat and book them for the 17:15 pickup.",
-        "Spa: no option says online whether it takes big suitcases. They all have lockers, but call ahead. Easy backup: ask The Protons to keep the suitcases until Tue, take just an overnight bag, and grab them on the way to the airport.",
+        "YOMA: call ahead about big suitcases. Easy backup: ask The Protons to keep the suitcases until Tue, take an overnight bag, and grab them on the way to the airport (YOMA is 5 min away).",
       ],
       schedule: [
         { t: "07:15", title: "Quick hotel breakfast", place: "hotel", note: "Included." },
@@ -219,7 +219,8 @@ window.TRIP.cities.guangzhou = {
           { name: "Party Pier restaurants", zh: "珠江琶醍", what: "Lots of riverside restaurants and bars, a short walk from the hotel. Easiest after a long day, and the only Party Pier night now.", maps: "珠江琶醍" },
         ] },
         { t: "21:15", end: "21:45", title: "Party Pier at night", place: "partypier", note: "Riverside strip of bars and restaurants. Canton Tower is lit up across the water." },
-        { t: "22:00", title: "Pick up the bags, then the 24 hour spa", place: "hotel", note: "Pick one from the dropdown. Call ahead about sleeping over, big suitcases and passport check in. Prices are from reviews, so check Dianping.", go: [{ walk: "Short walk or Didi to the hotel" }], foodLabel: "24 hour spa options", foodIcon: "♨️", food: [
+        { t: "22:00", title: "Pick up the bags at The Protons", place: "hotel", go: [{ walk: "Short walk or Didi from Party Pier" }] },
+        { t: "22:15", title: "YOMA Space for the night", place: "yoma", note: "Upscale 24 hour spa, sleep over in the rest area. Buy a 24 hour package (Klook sells them), and call ahead about big suitcases and passport check in.", go: [{ taxi: "Didi about 5 min, or Line 8 Modiesha → Xingang Dong, 1 stop" }], foodLabel: "Backup spas", foodIcon: "♨️", food: [
           { name: "Longhui International Spa", zh: "龙汇国际水疗 黄埔大道", what: "The closest, about 10 min. Huangpu Ave near Keyun Rd (Line 5). Big rest hall and buffet meals. Price and overnight rule not found, so call.", maps: "龙汇国际水疗 黄埔大道" },
           { name: "Dalang Taosha", zh: "大浪淘沙 珠江新城店", what: "Classic local 24 hour bathhouse with a big seafood buffet and a rest hall for overnight. Xiancun Rd, Zhujiang New Town, about 15 min. Reported ¥200 to 300, but extras add up fast.", maps: "大浪淘沙 珠江新城店" },
           { name: "No.9 Spa Club", zh: "九号行馆 林和西路", what: "About ¥300 to 400 with the buffet. Sleeping floor on 7F, plus private sleep rooms. 161 Linhe West Rd by Guangzhou East Station, about 20 min, and the closest to the airport.", maps: "九号行馆 林和西路" },
