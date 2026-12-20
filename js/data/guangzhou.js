@@ -56,7 +56,6 @@ window.TRIP.cities.guangzhou = {
 
   decide: [
     "SiS shoot, Fri Jan 1 morning: which style, the exact time, the studio address, and can the bags stay there during the shoot?",
-    "Sun Jan 3 breakfast: which dim sum place?",
     "Jan 4 night: which 24 hour spa? Call about sleeping over and big suitcases",
     "Address still needed: the DJI store",
   ],
