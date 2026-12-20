@@ -77,6 +77,7 @@ Each day also has `title`, `vibe`, `highlights` (place ids) and `tips`.
 
 **Guangzhou, Jan 1 to 5. Hotel: The Protons, 78 Pazhou Ave (Jan 1 to 4).**
 - Jan 1 is a public holiday (Jan 1 to 3 off). Wholesale malls are expected to be open, but check
+- Jan 1: Roger + Helen arrive from Foshan, couple time 10:30 to 17:30 (open block with ideas: Shamian, Yongqingfang, Hongtu Hall). Then dinner with Kody + Cindy near Beijing Road, Dafo Temple, Pearl River cruise around 21:30 from Tianzi Pier. The SiS photoshoot was cancelled
 - Jan 2: Kinbo → Huimei (3 hours each, nearby malls in dropdowns) → room → Beijing Road
 - Jan 3: Taotaoju breakfast (Roger asked for it back) → Baiyun Leather Mall → Dongshankou → room → Tiyu Xilu
 - Jan 4: check out, Yingxi Fenglin day trip, Party Pier, night at YOMA Space (Pazhou, 5 min from the hotel).
